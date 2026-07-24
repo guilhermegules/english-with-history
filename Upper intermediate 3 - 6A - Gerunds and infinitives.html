@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerunds and Infinitives Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active { border-b-4 border-emerald-500 text-emerald-700 font-semibold; }
+        .grammar-container h2 { margin-top: 2rem; margin-bottom: 1rem; font-size: 1.75rem; font-weight: 800; color: #111827; border-left: 6px solid #10b981; padding-left: 1rem; background: #f9fafb; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .grammar-container h3 { margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.35rem; font-weight: 700; color: #374151; display: flex; align-items: center; }
+        .grammar-container h3::before { content: "→"; margin-right: 0.5rem; color: #10b981; }
+        .grammar-container table { width: 100%; margin-bottom: 1.5rem; border-collapse: collapse; overflow: hidden; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .grammar-container th { background-color: #f3f4f6; color: #111827; font-weight: 700; border: 1px solid #d1d5db; padding: 0.75rem; text-align: left; }
+        .grammar-container td { border: 1px solid #d1d5db; padding: 0.75rem; text-align: left; background-color: white; }
+        .exercise-item { margin-bottom: 1rem; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #e5e7eb; }
+        .ex-input { border: 1px solid #d1d5db; border-radius: 0.375rem; padding: 0.3rem 0.6rem; width: 180px; margin: 0 0.5rem; transition: all 0.2s; }
+        .ex-wide { width: 100% !important; max-width: 400px; margin-top: 0.5rem; display: block; }
+        .ex-select { margin: 0 0.25rem; display: inline-block; vertical-align: middle; border: 1px solid #d1d5db; border-radius: 0.375rem; padding: 0.3rem 0.6rem; }
+        .ex-input.correct, .ex-select.correct { border-color: #10b981; background-color: #ecfdf5; }
+        .ex-input.incorrect, .ex-select.incorrect { border-color: #ef4444; background-color: #fef2f2; }
+        .ex-input.revealed, .ex-select.revealed { border-color: #3b82f6; background-color: #eff6ff; font-weight: 600; color: #1e40af; }
+        .justification { margin-top: 0.5rem; font-size: 0.875rem; color: #4b5563; padding-left: 1rem; border-left: 3px solid #6ee7b7; display: none; }
+        .control-btn { padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 600; transition: background-color 0.2s; margin-right: 0.5rem; color: white; margin-bottom: 0.5rem; }
+        .btn-check { background-color: #10b981; }
+        .btn-check:hover { background-color: #059669; }
+        .btn-show { background-color: #3b82f6; }
+        .btn-show:hover { background-color: #2563eb; }
+        .btn-toggle { background-color: #8b5cf6; }
+        .btn-toggle:hover { background-color: #7c3aed; }
+        .btn-erase { background-color: #6b7280; }
+        .btn-erase:hover { background-color: #4b5563; }
+        ul.lesson-list { list-style-type: none; margin-left: 0.5rem; margin-bottom: 1.5rem; }
+        ul.lesson-list li { margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; }
+        ul.lesson-list li::before { content: "•"; position: absolute; left: 0; color: #10b981; font-weight: bold; font-size: 1.2rem; }
+        
+        /* Highlight Classes */
+        .hl-gerund { color: #059669; font-weight: 800; text-decoration: underline; } /* Emerald */
+        .hl-infinitive { color: #2563eb; font-weight: 800; text-decoration: underline; } /* Blue */
+        .hl-base { color: #d97706; font-weight: 800; text-decoration: underline; } /* Amber */
+        .hl-trigger { color: #7c3aed; font-weight: 700; } /* Violet for prepositions/adjectives */
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+        <header class="text-center mb-8 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <h1 class="text-4xl font-black text-gray-900 tracking-tight">Gerunds and Infinitives Mastery</h1>
+            <p class="text-emerald-600 font-bold text-lg mt-2 uppercase tracking-widest">Level: B2 (Upper Intermediate)</p>
+        </header>
+
+        <div class="mb-8 border-b-2 border-gray-200">
+            <nav class="flex -mb-0.5">
+                <button id="tab-summary" class="w-1/2 py-4 text-lg transition-all" onclick="switchTab('summary')">📚 Grammar Lesson</button>
+                <button id="tab-exercises" class="w-1/2 py-4 text-lg transition-all" onclick="switchTab('exercises')">✍️ Practice Exercises</button>
+            </nav>
+        </div>
+
+        <main id="content-area">
+            <section id="section-summary" class="bg-white p-8 rounded-xl shadow-lg grammar-container leading-relaxed">
+                <p class="text-lg mb-6 italic text-gray-600">"Hello class! Today we are tackling one of the most important building blocks of natural English. It’s a topic that separates the intermediate learners from the truly advanced speakers."</p>
+                
+                <p class="mb-6">You probably know the <span class="hl-gerund">-ing</span> form as part of the Present Continuous ("I am eating"). But did you know it has a whole life outside of tenses? We call it the <strong>Gerund</strong> when it acts like a noun. Let’s explore the rules step by step!</p>
+
+                <h2 class="text-emerald-800">Part 1: The Gerund (-ing)</h2>
+                
+                <h3>1. When a verb is the SUBJECT of a sentence</h3>
+                <p class="mb-4">Imagine the activity itself is the "star" of the sentence. In this case, we use the <span class="hl-gerund">-ing</span> form at the very beginning.</p>
+                <ul class="lesson-list">
+                    <li><u><span class="hl-gerund">Swimming</span></u> <strong>is</strong> a great way to stay fit.</li>
+                    <li><u><span class="hl-gerund">Eating</span></u> healthy food <strong>makes</strong> a huge difference.</li>
+                    <li><u><span class="hl-gerund">Understanding</span></u> physics <strong>requires</strong> a lot of focus.</li>
+                    <li><u><span class="hl-gerund">Traveling</span></u> <strong>broadens</strong> your perspective.</li>
+                    <li><u><span class="hl-gerund">Working</span></u> from home <strong>has become</strong> very common.</li>
+                </ul>
+
+                <h3>2. After Prepositions</h3>
+                <p class="mb-4">This is a <strong>Strict Rule</strong>: If you see a preposition (<span class="hl-trigger">in, on, at, with, about, for...</span>), the following verb <strong>must</strong> be a gerund.</p>
+                <ul class="lesson-list">
+                    <li>I'm interested <span class="hl-trigger">in</span> <u><span class="hl-gerund">learning</span></u> more about AI.</li>
+                    <li>She's very good <span class="hl-trigger">at</span> <u><span class="hl-gerund">solving</span></u> problems.</li>
+                    <li>We talked <span class="hl-trigger">about</span> <u><span class="hl-gerund">moving</span></u> abroad.</li>
+                    <li>Wash your hands <span class="hl-trigger">before</span> <u><span class="hl-gerund">eating</span></u>.</li>
+                    <li>He apologized <span class="hl-trigger">for</span> <u><span class="hl-gerund">being</span></u> late.</li>
+                    <li>I look forward <span class="hl-trigger">to</span> <u><span class="hl-gerund">meeting</span></u> you!</li>
+                </ul>
+
+                <h3>3. After Specific "Gerund-Loving" Verbs</h3>
+                <p class="mb-4">Think of these verbs as having a "magnetic pull" towards the <span class="hl-gerund">-ing</span> form. Here are 15 you must memorize for B2:</p>
+                
+                <table>
+                    <thead><tr><th>Verb Trigger</th><th>Real-Life Example</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Admit</strong></td><td>They admitted <span class="hl-gerund">stealing</span> the money.</td></tr>
+                        <tr><td><strong>Avoid</strong></td><td>Avoid <span class="hl-gerund">making</span> too much noise.</td></tr>
+                        <tr><td><strong>Consider</strong></td><td>I'm considering <span class="hl-gerund">applying</span> for a job.</td></tr>
+                        <tr><td><strong>Deny</strong></td><td>He denied <span class="hl-gerund">breaking</span> the glass.</td></tr>
+                        <tr><td><strong>Enjoy</strong></td><td>I enjoy <span class="hl-gerund">reading</span> by the fireplace.</td></tr>
+                        <tr><td><strong>Finish</strong></td><td>Have you finished <span class="hl-gerund">writing</span> that?</td></tr>
+                        <tr><td><strong>Imagine</strong></td><td>Can you imagine <span class="hl-gerund">living</span> in Japan?</td></tr>
+                        <tr><td><strong>Involve</strong></td><td>The plan involves <span class="hl-gerund">traveling</span> by train.</td></tr>
+                        <tr><td><strong>Keep</strong></td><td>Keep <span class="hl-gerund">practicing</span> every single day!</td></tr>
+                        <tr><td><strong>Mind</strong></td><td>I don't mind <span class="hl-gerund">waiting</span> for you.</td></tr>
+                        <tr><td><strong>Postpone</strong></td><td>We postponed <span class="hl-gerund">buying</span> a car.</td></tr>
+                        <tr><td><strong>Practice</strong></td><td>You must practice <span class="hl-gerund">speaking</span>.</td></tr>
+                        <tr><td><strong>Risk</strong></td><td>Don't risk <span class="hl-gerund">losing</span> everything.</td></tr>
+                        <tr><td><strong>Suggest</strong></td><td>She suggested <span class="hl-gerund">going</span> to the park.</td></tr>
+                        <tr><td><strong>Miss</strong></td><td>I miss <span class="hl-gerund">hanging</span> out with them.</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 class="text-blue-800" style="border-left-color: #2563eb;">Part 2: The To-Infinitive</h2>
+                
+                <h3>1. After Adjectives</h3>
+                <p class="mb-4">We use the <span class="hl-infinitive">to-infinitive</span> to add detail after an adjective (<span class="hl-trigger">easy, hard, happy...</span>).</p>
+                <ul class="lesson-list">
+                    <li>It's <span class="hl-trigger">easy</span> <u><span class="hl-infinitive">to learn</span></u> if you focus.</li>
+                    <li>I was <span class="hl-trigger">surprised</span> <u><span class="hl-infinitive">to see</span></u> him.</li>
+                    <li>It is <span class="hl-trigger">important</span> <u><span class="hl-infinitive">to check</span></u> your work.</li>
+                    <li>She was <span class="hl-trigger">delighted</span> <u><span class="hl-infinitive">to receive</span></u> the call.</li>
+                    <li>It's <span class="hl-trigger">difficult</span> <u><span class="hl-infinitive">to understand</span></u> his accent.</li>
+                </ul>
+
+                <h3>2. After Question Words</h3>
+                <p class="mb-4">When using "connectors" like <span class="hl-trigger">what, where, how...</span>, we follow with a <span class="hl-infinitive">to-infinitive</span>.</p>
+                <ul class="lesson-list">
+                    <li>He didn't know <span class="hl-trigger">what</span> <u><span class="hl-infinitive">to do</span></u>.</li>
+                    <li>Tell me <span class="hl-trigger">where</span> <u><span class="hl-infinitive">to find</span></u> a good café.</li>
+                    <li>I'm not sure <span class="hl-trigger">how</span> <u><span class="hl-infinitive">to use</span></u> this app.</li>
+                    <li>Decide <span class="hl-trigger">when</span> <u><span class="hl-infinitive">to start</span></u>.</li>
+                    <li>She's learning <span class="hl-trigger">which</span> <u><span class="hl-infinitive">to pick</span></u>.</li>
+                </ul>
+
+                <h3>3. After Specific "Infinitive-Loving" Verbs</h3>
+                <table>
+                    <thead><tr><th>Verb Trigger</th><th>Real-Life Example</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Agree</strong></td><td>They agreed <span class="hl-infinitive">to help</span>.</td></tr>
+                        <tr><td><strong>Afford</strong></td><td>I can't afford <span class="hl-infinitive">to buy</span> that.</td></tr>
+                        <tr><td><strong>Decide</strong></td><td>We decided <span class="hl-infinitive">to leave</span>.</td></tr>
+                        <tr><td><strong>Deserve</strong></td><td>You deserve <span class="hl-infinitive">to be</span> happy.</td></tr>
+                        <tr><td><strong>Expect</strong></td><td>I expect <span class="hl-infinitive">to finish</span> soon.</td></tr>
+                        <tr><td><strong>Hope</strong></td><td>I hope <span class="hl-infinitive">to see</span> you.</td></tr>
+                        <tr><td><strong>Learn</strong></td><td>Learn <span class="hl-infinitive">to play</span> guitar.</td></tr>
+                        <tr><td><strong>Manage</strong></td><td>Did you manage <span class="hl-infinitive">to pass</span>?</td></tr>
+                        <tr><td><strong>Offer</strong></td><td>He offered <span class="hl-infinitive">to drive</span>.</td></tr>
+                        <tr><td><strong>Plan</strong></td><td>We plan <span class="hl-infinitive">to visit</span> London.</td></tr>
+                        <tr><td><strong>Promise</strong></td><td>I promise <span class="hl-infinitive">to call</span>.</td></tr>
+                        <tr><td><strong>Refuse</strong></td><td>She refused <span class="hl-infinitive">to talk</span>.</td></tr>
+                        <tr><td><strong>Seem</strong></td><td>You seem <span class="hl-infinitive">to be</span> tired.</td></tr>
+                        <tr><td><strong>Threaten</strong></td><td>They threatened <span class="hl-infinitive">to quit</span>.</td></tr>
+                        <tr><td><strong>Want</strong></td><td>I want <span class="hl-infinitive">to go</span> home.</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>4. To Express Purpose (The "Why")</h3>
+                <p class="mb-4">This is my favorite one! When you want to say "in order to," just use a <span class="hl-infinitive">to-infinitive</span>.</p>
+                <ul class="lesson-list">
+                    <li>I'm studying hard <u><span class="hl-infinitive">to get</span></u> a job in AI.</li>
+                    <li>She went to the bank <u><span class="hl-infinitive">to get</span></u> some cash.</li>
+                    <li>We use a map <u><span class="hl-infinitive">to find</span></u> the way.</li>
+                    <li>Work overtime <u><span class="hl-infinitive">to earn</span></u> more.</li>
+                </ul>
+
+                <h2 class="text-amber-800" style="border-left-color: #d97706;">Part 3: The Base Form (Bare Infinitive)</h2>
+                
+                <h3>1. After Modals & Auxiliaries</h3>
+                <p class="mb-4">No "to", no "-ing". Just the raw verb after words like <span class="hl-trigger">can, should, must, do, does, did...</span></p>
+                <ul class="lesson-list">
+                    <li>I <span class="hl-trigger">can</span> <span class="hl-base">speak</span> English.</li>
+                    <li>You <span class="hl-trigger">should</span> <span class="hl-base">study</span>.</li>
+                    <li>We <span class="hl-trigger">must</span> <span class="hl-base">leave</span>.</li>
+                    <li>He <span class="hl-trigger">doesn't</span> <span class="hl-base">like</span> milk.</li>
+                    <li><span class="hl-trigger">Did</span> you <span class="hl-base">go</span>?</li>
+                    <li>I <span class="hl-trigger">might</span> <span class="hl-base">stay</span>.</li>
+                    <li>You <span class="hl-trigger">could</span> <span class="hl-base">help</span>.</li>
+                    <li>They <span class="hl-trigger">will</span> <span class="hl-base">arrive</span>.</li>
+                    <li>She <span class="hl-trigger">may</span> <span class="hl-base">join</span>.</li>
+                    <li><span class="hl-trigger">Do</span> you <span class="hl-base">know</span>?</li>
+                </ul>
+
+                <h3>2. After 'Make' and 'Let'</h3>
+                <p class="mb-4">When forcing or allowing someone to do something:</p>
+                <ul class="lesson-list">
+                    <li>The teacher <span class="hl-trigger">makes</span> us <span class="hl-base">work</span> hard.</li>
+                    <li>My parents <span class="hl-trigger">let</span> me <span class="hl-base">go</span> out.</li>
+                    <li>Don't <span class="hl-trigger">make</span> her <span class="hl-base">cry</span>.</li>
+                    <li>Please <span class="hl-trigger">let</span> us <span class="hl-base">know</span>.</li>
+                </ul>
+            </section>
+
+            <section id="section-exercises" class="hidden space-y-12">
+                <!-- Exercises rendered by JS -->
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const exData = {
+            ex1: {
+                title: "Exercise 1: Gerunds as Subjects (Type the -ing form)",
+                type: "input",
+                items: [
+                    { id: 1, sentence: "___ (smoke) is strictly prohibited in the building.", ans: "Smoking", justification: "Gerund used as the subject of the sentence." },
+                    { id: 2, sentence: "___ (run) every morning has improved my health.", ans: "Running", justification: "Gerund used as the subject." },
+                    { id: 3, sentence: "___ (learn) a new language takes time and patience.", ans: "Learning", justification: "Gerund used as the subject." },
+                    { id: 4, sentence: "___ (travel) solo can be a life-changing experience.", ans: "Traveling", justification: "Gerund used as the subject." },
+                    { id: 5, sentence: "___ (wait) in long queues is quite frustrating.", ans: "Waiting", justification: "Gerund used as the subject." },
+                    { id: 6, sentence: "___ (cook) for friends is my favorite hobby.", ans: "Cooking", justification: "Gerund used as the subject." },
+                    { id: 7, sentence: "___ (drive) in heavy traffic makes me nervous.", ans: "Driving", justification: "Gerund used as the subject." },
+                    { id: 8, sentence: "___ (watch) documentaries is very educational.", ans: "Watching", justification: "Gerund used as the subject." },
+                    { id: 9, sentence: "___ (save) money now is important for the future.", ans: "Saving", justification: "Gerund used as the subject." },
+                    { id: 10, sentence: "___ (sleep) eight hours a night is essential.", ans: "Sleeping", justification: "Gerund used as the subject." },
+                    { id: 11, sentence: "___ (organize) a wedding is a huge task.", ans: "Organizing", justification: "Gerund used as the subject." },
+                    { id: 12, sentence: "___ (invest) in stocks involves some risk.", ans: "Investing", justification: "Gerund used as the subject." }
+                ]
+            },
+            ex2: {
+                title: "Exercise 2: Verbs after Prepositions (Select the correct option)",
+                type: "select",
+                items: [
+                    { id: 1, sentence: "She is afraid of ___ (fly).", options: ["to fly", "flying", "fly"], ans: "flying", justification: "After the preposition 'of', we use the Gerund." },
+                    { id: 2, sentence: "I'm looking forward to ___ (meet) you.", options: ["to meet", "meeting", "meet"], ans: "meeting", justification: "In this phrase, 'to' is a preposition, so it's followed by a Gerund." },
+                    { id: 3, sentence: "He is interested in ___ (buy) a new house.", options: ["to buy", "buying", "buy"], ans: "buying", justification: "After the preposition 'in'." },
+                    { id: 4, sentence: "They left without ___ (say) goodbye.", options: ["to say", "saying", "say"], ans: "saying", justification: "After the preposition 'without'." },
+                    { id: 5, sentence: "Thank you for ___ (help) me.", options: ["to help", "helping", "help"], ans: "helping", justification: "After the preposition 'for'." },
+                    { id: 6, sentence: "He succeeded in ___ (pass) the exam.", options: ["to pass", "passing", "pass"], ans: "passing", justification: "After the preposition 'in'." },
+                    { id: 7, sentence: "Are you thinking about ___ (move)?", options: ["to move", "moving", "move"], ans: "moving", justification: "After the preposition 'about'." },
+                    { id: 8, sentence: "He apologized for ___ (forget) her birthday.", options: ["to forget", "forgetting", "forget"], ans: "forgetting", justification: "After the preposition 'for'." },
+                    { id: 9, sentence: "I'm tired of ___ (wait) for the bus.", options: ["to wait", "waiting", "wait"], ans: "waiting", justification: "After the preposition 'of'." },
+                    { id: 10, sentence: "Instead of ___ (study), he went out.", options: ["to study", "studying", "study"], ans: "studying", justification: "After the preposition 'of'." },
+                    { id: 11, sentence: "She is good at ___ (draw).", options: ["to draw", "drawing", "draw"], ans: "drawing", justification: "After the preposition 'at'." },
+                    { id: 12, sentence: "How about ___ (go) to the park?", options: ["to go", "going", "go"], ans: "going", justification: "After the preposition 'about'." }
+                ]
+            },
+            ex3: {
+                title: "Exercise 3: Verbs + Gerund (Type the correct form)",
+                type: "input",
+                items: [
+                    { id: 1, sentence: "I enjoy ___ (listen) to podcasts.", ans: "listening", justification: "'Enjoy' is always followed by a Gerund." },
+                    { id: 2, sentence: "We should avoid ___ (make) the same mistakes.", ans: "making", justification: "'Avoid' takes a Gerund." },
+                    { id: 3, sentence: "He denied ___ (steal) the wallet.", ans: "stealing", justification: "'Deny' takes a Gerund." },
+                    { id: 4, sentence: "Would you mind ___ (open) the window?", ans: "opening", justification: "'Mind' takes a Gerund." },
+                    { id: 5, sentence: "I've finished ___ (clean) the kitchen.", ans: "cleaning", justification: "'Finish' takes a Gerund." },
+                    { id: 6, sentence: "She suggested ___ (take) a taxi.", ans: "taking", justification: "'Suggest' takes a Gerund." },
+                    { id: 7, sentence: "I can't imagine ___ (live) in a cold country.", ans: "living", justification: "'Imagine' takes a Gerund." },
+                    { id: 8, sentence: "They postponed ___ (buy) a house.", ans: "buying", justification: "'Postpone' takes a Gerund." },
+                    { id: 9, sentence: "Keep ___ (work) hard!", ans: "working", justification: "'Keep' takes a Gerund." },
+                    { id: 10, sentence: "He admitted ___ (be) wrong.", ans: "being", justification: "'Admit' takes a Gerund." },
+                    { id: 11, sentence: "I miss ___ (live) near the ocean.", ans: "living", justification: "'Miss' takes a Gerund." },
+                    { id: 12, sentence: "The job involves ___ (write) many reports.", ans: "writing", justification: "'Involve' takes a Gerund." }
+                ]
+            },
+            ex8: {
+                title: "Exercise 8: Error Correction (Type 'Correct' or provide the correction)",
+                type: "input",
+                isCorrection: true,
+                items: [
+                    { id: 1, sentence: "I'm interested to learn more.<br>___", ans: "learning", justification: "Should be 'interested in learning' (Preposition + Gerund)." },
+                    { id: 2, sentence: "Smoking is bad for you.<br>___", ans: "Correct", justification: "Gerund as subject is correct." },
+                    { id: 3, sentence: "She suggested to go to the beach.<br>___", ans: "going", justification: "'Suggest' must be followed by a Gerund." },
+                    { id: 4, sentence: "I want see that movie.<br>___", ans: "to see", justification: "'Want' needs a to-infinitive." },
+                    { id: 5, sentence: "Let me to help you.<br>___", ans: "help", justification: "'Let' is followed by the base form, not 'to'." },
+                    { id: 6, sentence: "I don't know what to do.<br>___", ans: "Correct", justification: "Question word + to-infinitive is correct." },
+                    { id: 7, sentence: "He is good at to solve problems.<br>___", ans: "solving", justification: "Preposition 'at' requires a Gerund." },
+                    { id: 8, sentence: "It's easy to understand.<br>___", ans: "Correct", justification: "Adjective + to-infinitive is correct." },
+                    { id: 9, sentence: "I look forward to see you.<br>___", ans: "seeing", justification: "'To' here is a preposition; it needs a Gerund." },
+                    { id: 10, sentence: "He makes me to cry.<br>___", ans: "cry", justification: "Active 'make' takes the base form." },
+                    { id: 11, sentence: "Avoid to make noise.<br>___", ans: "making", justification: "'Avoid' takes a Gerund." },
+                    { id: 12, sentence: "I went to the store to buy bread.<br>___", ans: "Correct", justification: "To-infinitive for purpose is correct." },
+                    { id: 13, sentence: "She is learning play guitar.<br>___", ans: "to play", justification: "'Learn' requires a to-infinitive." },
+                    { id: 14, sentence: "I can to speak Spanish.<br>___", ans: "speak", justification: "Modals (can) take the base form." },
+                    { id: 15, sentence: "Stop to talking!<br>___", ans: "talking", justification: "'Stop' here implies ending an activity, requiring a Gerund." },
+                    { id: 16, sentence: "It is important checking the facts.<br>___", ans: "to check", justification: "Adjective 'important' requires a to-infinitive." },
+                    { id: 17, sentence: "Imagine to travel to space.<br>___", ans: "travelling", justification: "'Imagine' takes a Gerund." },
+                    { id: 18, sentence: "They decided getting married.<br>___", ans: "to get", justification: "'Decide' takes a to-infinitive." },
+                    { id: 19, sentence: "Practice to listen every day.<br>___", ans: "listening", justification: "'Practice' takes a Gerund." },
+                    { id: 20, sentence: "I might to go out.<br>___", ans: "go", justification: "Modal 'might' takes the base form." }
+                ]
+            },
+            ex9: {
+                title: "Exercise 9: Comprehensive Review (Select the correct form)",
+                type: "select",
+                items: [
+                    { id: 1, sentence: "___ (Exercise) regularly is vital for health.", options: ["To exercise", "Exercise", "Exercising"], ans: "Exercising", justification: "Gerund used as the subject." },
+                    { id: 2, sentence: "She is afraid of ___ (lose) her job.", options: ["to lose", "lose", "losing"], ans: "losing", justification: "After the preposition 'of'." },
+                    { id: 3, sentence: "I want ___ (thank) you for everything.", options: ["to thank", "thank", "thanking"], ans: "to thank", justification: "'Want' requires a to-infinitive." },
+                    { id: 4, sentence: "He can ___ (speak) five languages.", options: ["to speak", "speak", "speaking"], ans: "speak", justification: "After the modal 'can'." },
+                    { id: 5, sentence: "They decided ___ (sell) their old car.", options: ["to sell", "sell", "selling"], ans: "to sell", justification: "'Decide' requires a to-infinitive." },
+                    { id: 6, sentence: "Stop ___ (make) so much noise!", options: ["to make", "make", "making"], ans: "making", justification: "Verb 'stop' + gerund for an ongoing action." },
+                    { id: 7, sentence: "I'm looking forward to ___ (meet) them.", options: ["to meet", "meet", "meeting"], ans: "meeting", justification: "'To' is a preposition here." },
+                    { id: 8, sentence: "It's difficult ___ (concentrate) with this noise.", options: ["to concentrate", "concentrate", "concentrating"], ans: "to concentrate", justification: "Adjective + to-infinitive." },
+                    { id: 9, sentence: "She made me ___ (promise) to stay.", options: ["to promise", "promise", "promising"], ans: "promise", justification: "After 'make' in active voice." },
+                    { id: 10, sentence: "He told me how ___ (fix) the bike.", options: ["to fix", "fix", "fixing"], ans: "to fix", justification: "Question word + to-infinitive." },
+                    { id: 11, sentence: "We must ___ (go) now.", options: ["to go", "go", "going"], ans: "go", justification: "After the modal 'must'." },
+                    { id: 12, sentence: "I enjoy ___ (swim) in the ocean.", options: ["to swim", "swim", "swimming"], ans: "swimming", justification: "'Enjoy' requires a gerund." },
+                    { id: 13, sentence: "They practiced ___ (play) the guitar.", options: ["to play", "play", "playing"], ans: "playing", justification: "'Practice' requires a gerund." },
+                    { id: 14, sentence: "I went there ___ (see) the exhibition.", options: ["to see", "see", "seeing"], ans: "to see", justification: "To-infinitive for purpose (in order to)." },
+                    { id: 15, sentence: "Please let her ___ (choose) her own path.", options: ["to choose", "choose", "choosing"], ans: "choose", justification: "After 'let' in active voice." },
+                    { id: 16, sentence: "___ (Talk) to her was a mistake.", options: ["To talk", "Talk", "Talking"], ans: "Talking", justification: "Gerund used as the subject." },
+                    { id: 17, sentence: "He admitted ___ (steal) the car.", options: ["to steal", "steal", "stealing"], ans: "stealing", justification: "'Admit' requires a gerund." },
+                    { id: 18, sentence: "Are you ready ___ (start)?", options: ["to start", "start", "starting"], ans: "to start", justification: "Adjective + to-infinitive." },
+                    { id: 19, sentence: "He doesn't know what ___ (wear) tonight.", options: ["to wear", "wear", "wearing"], ans: "to wear", justification: "Question word + to-infinitive." },
+                    { id: 20, sentence: "I'm tired of ___ (wait) for you.", options: ["to wait", "wait", "waiting"], ans: "waiting", justification: "After the preposition 'of'." }
+                ]
+            }
+        };
+
+        const justificationState = {};
+
+        function switchTab(activeTab) {
+            const summarySection = document.getElementById('section-summary');
+            const exercisesSection = document.getElementById('section-exercises');
+            const tabSummary = document.getElementById('tab-summary');
+            const tabExercises = document.getElementById('tab-exercises');
+            if (activeTab === 'summary') {
+                summarySection.classList.remove('hidden');
+                exercisesSection.classList.add('hidden');
+                tabSummary.classList.add('tab-active');
+                tabExercises.classList.remove('tab-active');
+            } else {
+                summarySection.classList.add('hidden');
+                exercisesSection.classList.remove('hidden');
+                tabSummary.classList.remove('tab-active');
+                tabExercises.classList.add('tab-active');
+            }
+        }
+
+        function clearFeedback(input) {
+            input.classList.remove('correct', 'incorrect', 'revealed');
+            const item = input.closest('.exercise-item');
+            if (item) {
+                const justification = item.querySelector('.justification');
+                if (justification && justificationState[input.closest('.exercise-container').id.replace('-container', '')] === false) {
+                    justification.style.display = 'none';
+                }
+            }
+        }
+
+        function checkAnswer(input, isRevealing = false, isJustificationVisible = false) {
+            const normalize = (str) => str ? str.toLowerCase().trim().replace(/['\s,.]/g, '') : "";
+            const correctAnswer = normalize(input.dataset.answer);
+            const userAnswer = normalize(input.value);
+            const item = input.closest('.exercise-item');
+            const justificationEl = item ? item.querySelector('.justification') : null;
+
+            input.classList.remove('correct', 'incorrect', 'revealed');
+            if (isRevealing) {
+                input.value = input.dataset.answer;
+                input.classList.add('revealed');
+            } else if (userAnswer === correctAnswer) {
+                input.classList.add('correct');
+            } else if (userAnswer !== "") {
+                input.classList.add('incorrect');
+            }
+            if (justificationEl) justificationEl.style.display = isJustificationVisible ? 'block' : 'none';
+        }
+
+        function checkExercise(exId, isRevealing = false) {
+            const container = document.getElementById(`${exId}-container`);
+            if (!container) return;
+            const isJustificationVisible = justificationState[exId];
+            container.querySelectorAll('.ex-input, .ex-select').forEach(input => {
+                checkAnswer(input, isRevealing, isJustificationVisible);
+            });
+        }
+
+        function eraseExercise(exId) {
+            const container = document.getElementById(`${exId}-container`);
+            if (!container) return;
+            container.querySelectorAll('.ex-input, .ex-select').forEach(input => {
+                input.value = '';
+                input.classList.remove('correct', 'incorrect', 'revealed');
+            });
+            container.querySelectorAll('.justification').forEach(el => el.style.display = 'none');
+            justificationState[exId] = false;
+        }
+
+        function toggleExerciseJustifications(exId) {
+            const container = document.getElementById(`${exId}-container`);
+            justificationState[exId] = !justificationState[exId];
+            const isVisible = justificationState[exId];
+            container.querySelectorAll('.justification').forEach(el => el.style.display = isVisible ? 'block' : 'none');
+        }
+
+        function controlExercise(exId, action) {
+            if (action === 'check') checkExercise(exId, false);
+            else if (action === 'show') checkExercise(exId, true);
+            else if (action === 'erase') eraseExercise(exId);
+            else if (action === 'toggle') toggleExerciseJustifications(exId);
+        }
+
+        function renderExercise(exKey) {
+            const data = exData[exKey];
+            const exercisesArea = document.getElementById('section-exercises');
+            if (!data) return;
+            
+            const wrapper = document.createElement('div');
+            wrapper.className = "bg-white p-6 rounded-xl shadow-md";
+            
+            let html = `<h2 class="text-xl font-bold mb-4 text-emerald-800">${data.title}</h2>`;
+            html += `<div id="${exKey}-container" class="exercise-container">`;
+            
+            data.items.forEach(item => {
+                let inputHtml;
+                if (data.type === 'select') {
+                    inputHtml = `<select class="ex-select" data-answer="${item.ans}" onchange="clearFeedback(this)">
+                        <option value="">Choose...</option>
+                        ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                    </select>`;
+                } else {
+                    const extraClass = data.isCorrection ? 'ex-wide' : '';
+                    inputHtml = `<input type="text" data-answer="${item.ans}" class="ex-input ${extraClass}" placeholder="Write correction here..." oninput="clearFeedback(this)">`;
+                }
+
+                const sentence = item.sentence.replace(/___/g, inputHtml);
+                html += `
+                <div class="exercise-item">
+                    <p>${item.id}. ${sentence}</p>
+                    <p class="justification">${item.justification}</p>
+                </div>`;
+            });
+
+            html += `</div>`;
+            html += `
+            <div class="mt-4 flex flex-wrap">
+                <button class="control-btn btn-check" onclick="controlExercise('${exKey}', 'check')">Check</button>
+                <button class="control-btn btn-show" onclick="controlExercise('${exKey}', 'show')">Show Answers</button>
+                <button class="control-btn btn-toggle" onclick="controlExercise('${exKey}', 'toggle')">Explanations</button>
+                <button class="control-btn btn-erase" onclick="controlExercise('${exKey}', 'erase')">Reset</button>
+            </div>`;
+            
+            wrapper.innerHTML = html;
+            exercisesArea.appendChild(wrapper);
+            justificationState[exKey] = false;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render all available exercises in the exData object
+            Object.keys(exData).forEach(key => renderExercise(key));
+            switchTab('summary');
+        });
+    </script>
+</body>
+</html>
