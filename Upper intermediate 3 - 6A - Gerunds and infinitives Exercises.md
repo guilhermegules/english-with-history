@@ -73,3 +73,53 @@
 12. How about going (go) to the park?
 
 > After the preposition 'about'.
+
+## Exercise 3: Verbs + Gerund (Type the correct form)
+
+1. I enjoy listening (listen) to podcasts.
+
+> 'Enjoy' is always followed by a Gerund.
+
+2. We should avoid making (make) the same mistakes.
+
+> 'Avoid' takes a Gerund.
+
+3. He denied stealing (steal) the wallet.
+
+> 'Deny' takes a Gerund.
+
+4. Would you mind opening (open) the window?
+
+> 'Mind' takes a Gerund.
+
+5. I've finished cleaning (clean) the kitchen.
+
+> 'Finish' takes a Gerund.
+
+6. She suggested taking (take) a taxi.
+
+> 'Suggest' takes a Gerund.
+
+7. I can't imagine living (live) in a cold country.
+
+> 'Imagine' takes a Gerund.
+
+8. They postponed buying (buy) a house.
+
+> 'Postpone' takes a Gerund.
+
+9. Keep working (work) hard!
+
+> 'Keep' takes a Gerund.
+
+10. He admitted being (be) wrong.
+
+> 'Admit' takes a Gerund.
+
+11. I miss living (live) near the ocean.
+
+> 'Miss' takes a Gerund.
+
+12. The job involves writing (write) many reports.
+
+> 'Involve' takes a Gerund.
