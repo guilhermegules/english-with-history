@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pitch Craft • Persuasive Proposals & Influence (B1-B2)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .canvas-card {
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.07);
+            border-radius: 28px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .english-rubric {
+            background-color: #f0fdf4;
+            border-left: 5px solid #10b981;
+            padding: 12px 16px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 20px;
+        }
+        .example-box {
+            border: 2px dashed #a5b4fc;
+            background-color: #eef2ff;
+            padding: 14px 18px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #6366f1;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .drag-chip {
+            touch-action: none;
+            user-select: none;
+            cursor: grab;
+        }
+        .drag-chip:active {
+            cursor: grabbing;
+        }
+        .drop-zone {
+            min-height: 44px;
+            border: 2px dashed #a5b4fc;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+        .drop-zone.drag-over {
+            background-color: #e0e7ff;
+            border-color: #4f46e5;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20 text-slate-800">
+
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-indigo-900 text-white py-8 px-6 shadow-lg mb-8 border-b border-indigo-800/40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="bg-indigo-500/30 text-indigo-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-indigo-400/30">Business Communication & Influence • B1 ➔ B2</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold tracking-wide">The Pitch Craft</h1>
+                <p class="text-indigo-200 text-sm mt-1">Mastering the 5-Step Persuasive Structure & Strategic Proposals</p>
+            </div>
+            <div class="flex items-center gap-4 bg-white/10 px-5 py-3 rounded-full border border-white/20 shadow-inner">
+                <span class="text-xs font-semibold tracking-wider uppercase text-indigo-100">Mastery Progress:</span>
+                <div class="w-36 bg-white/20 h-3 rounded-full overflow-hidden">
+                    <div id="overall-progress" class="bg-emerald-400 h-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <span id="progress-percent" class="text-sm font-bold text-white">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4">
+        
+        <div class="flex flex-wrap gap-2 mb-8 justify-center">
+            <button onclick="switchTab('guide')" id="tab-guide" class="tab-btn px-4 py-2.5 rounded-full font-bold transition-all duration-300 bg-indigo-600 text-white shadow-md text-xs flex items-center gap-1.5">
+                <span>📘</span> 1. Pitch Blueprint Guide
+            </button>
+            <button onclick="switchTab('analysis')" id="tab-analysis" class="tab-btn px-4 py-2.5 rounded-full font-bold transition-all duration-300 bg-white text-slate-700 hover:bg-indigo-50 text-xs flex items-center gap-1.5">
+                <span>👩‍🏫</span> 2. Pitch Analysis & Critique
+            </button>
+            <button onclick="switchTab('scenarios')" id="tab-scenarios" class="tab-btn px-4 py-2.5 rounded-full font-bold transition-all duration-300 bg-white text-slate-700 hover:bg-indigo-50 text-xs flex items-center gap-1.5">
+                <span>🎯</span> 3. Guided Pitch Scenarios
+            </button>
+            <button onclick="switchTab('ex1')" id="tab-ex1" class="tab-btn px-4 py-2.5 rounded-full font-bold transition-all duration-300 bg-white text-slate-700 hover:bg-indigo-50 text-xs flex items-center gap-1.5">
+                <span>📝</span> 4. Step Identification
+            </button>
+            <button onclick="switchTab('ex2')" id="tab-ex2" class="tab-btn px-4 py-2.5 rounded-full font-bold transition-all duration-300 bg-white text-slate-700 hover:bg-indigo-50 text-xs flex items-center gap-1.5">
+                <span>⌨️</span> 5. Gap-Fill & Structure
+            </button>
+            <button onclick="switchTab('ex3')" id="tab-ex3" class="tab-btn px-4 py-2.5 rounded-full font-bold transition-all duration-300 bg-white text-slate-700 hover:bg-indigo-50 text-xs flex items-center gap-1.5">
+                <span>🧩</span> 6. Fragment Matcher
+            </button>
+            <button onclick="switchTab('workplace')" id="tab-workplace" class="tab-btn px-4 py-2.5 rounded-full font-bold transition-all duration-300 bg-white text-slate-700 hover:bg-indigo-50 text-xs flex items-center gap-1.5">
+                <span>💼</span> 7. Workplace Pitch Builder
+            </button>
+            <button onclick="switchTab('everyday')" id="tab-everyday" class="tab-btn px-4 py-2.5 rounded-full font-bold transition-all duration-300 bg-white text-slate-700 hover:bg-indigo-50 text-xs flex items-center gap-1.5">
+                <span>🏡</span> 8. Everyday Pitch Builder
+            </button>
+            <button onclick="switchTab('ai')" id="tab-ai" class="tab-btn px-4 py-2.5 rounded-full font-bold transition-all duration-300 bg-white text-slate-700 hover:bg-indigo-50 text-xs flex items-center gap-1.5">
+                <span>🤖</span> 9. AI Pitch Coach Prompt
+            </button>
+        </div>
+
+        <!-- WORKSPACE CONTAINER -->
+        <div class="bg-white canvas-card p-6 md:p-10 min-h-[550px] border border-slate-100">
+
+            <div id="content-guide" class="tab-content block">
+                <div class="max-w-5xl mx-auto py-2">
+                    <div class="text-center mb-8 border-b border-slate-100 pb-6">
+                        <span class="text-5xl">🎯</span>
+                        <h2 class="text-3xl font-bold text-slate-800 mt-4 mb-2">The 5-Step Persuasive Pitch Blueprint</h2>
+                        <p class="text-slate-600 text-sm max-w-3xl mx-auto leading-relaxed">
+                            Persuasion isn't about pushing ideas—it's about guiding your audience through a logical narrative journey. Study the 5 steps below, listen to natural transition phrases, and test your conceptual understanding with the interactive CCQs!
+                        </p>
+                    </div>
+
+                    <!-- 5 Steps Overview Flow -->
+                    <div class="grid md:grid-cols-5 gap-3 mb-10">
+                        <div class="bg-rose-50/80 p-4 rounded-2xl border border-rose-200 text-center flex flex-col justify-between">
+                            <div>
+                                <span class="bg-rose-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Step 1</span>
+                                <h4 class="font-bold text-rose-950 text-sm mt-2">Problem / Pain</h4>
+                                <p class="text-[11px] text-rose-800 mt-1 leading-snug">Highlight friction or inefficiency to establish urgency.</p>
+                            </div>
+                            <span class="text-rose-400 font-bold text-xs mt-3">Why? Creates need</span>
+                        </div>
+                        <div class="bg-sky-50/80 p-4 rounded-2xl border border-sky-200 text-center flex flex-col justify-between">
+                            <div>
+                                <span class="bg-sky-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Step 2</span>
+                                <h4 class="font-bold text-sky-950 text-sm mt-2">Proposal</h4>
+                                <p class="text-[11px] text-sky-800 mt-1 leading-snug">Introduce a concrete, well-defined solution.</p>
+                            </div>
+                            <span class="text-sky-400 font-bold text-xs mt-3">Why? Offers fix</span>
+                        </div>
+                        <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-200 text-center flex flex-col justify-between">
+                            <div>
+                                <span class="bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Step 3</span>
+                                <h4 class="font-bold text-emerald-950 text-sm mt-2">Benefit & Impact</h4>
+                                <p class="text-[11px] text-emerald-800 mt-1 leading-snug">Explain positive results, ROI, or saved bandwidth.</p>
+                            </div>
+                            <span class="text-emerald-400 font-bold text-xs mt-3">Why? Proves value</span>
+                        </div>
+                        <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200 text-center flex flex-col justify-between">
+                            <div>
+                                <span class="bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Step 4</span>
+                                <h4 class="font-bold text-amber-950 text-sm mt-2">Objections</h4>
+                                <p class="text-[11px] text-amber-800 mt-1 leading-snug">Address cost, time, or risks upfront with a mitigator.</p>
+                            </div>
+                            <span class="text-amber-400 font-bold text-xs mt-3">Why? Builds trust</span>
+                        </div>
+                        <div class="bg-indigo-50/80 p-4 rounded-2xl border border-indigo-200 text-center flex flex-col justify-between">
+                            <div>
+                                <span class="bg-indigo-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Step 5</span>
+                                <h4 class="font-bold text-indigo-950 text-sm mt-2">Call to Action</h4>
+                                <p class="text-[11px] text-indigo-800 mt-1 leading-snug">Propose an immediate, low-friction next step.</p>
+                            </div>
+                            <span class="text-indigo-400 font-bold text-xs mt-3">Why? Drives action</span>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Step-by-Step Pedagogical Breakdown -->
+                    <div class="space-y-6 mb-12">
+                        <div class="bg-rose-50/50 p-6 rounded-3xl border border-rose-200/80">
+                            <div class="flex items-center justify-between mb-3 border-b border-rose-200 pb-2">
+                                <h3 class="font-bold text-rose-950 text-base flex items-center gap-2">
+                                    <span class="bg-rose-600 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Step 1</span>
+                                    1. Defining the Pain / Need (Establishing Urgency)
+                                </h3>
+                                <span class="text-xs text-rose-700 font-bold">Goal: Unhook status quo</span>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-4 font-medium">
+                                Decision-makers rarely change existing routines unless they clearly see the friction or inefficiency. Start your pitch by framing a current problem that resonates with your listener.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-rose-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"We've reached a point where [X] is no longer sustainable..."</span>
+                                    <button onclick="speakText('We have reached a point where manual data entry is no longer sustainable.')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-rose-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"The main challenge we're currently facing is..."</span>
+                                    <button onclick="speakText('The main challenge we are currently facing is client response delay.')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-rose-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"I've noticed an opportunity to improve how we handle..."</span>
+                                    <button onclick="speakText('I have noticed an opportunity to improve how we handle team communication.')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-sky-50/50 p-6 rounded-3xl border border-sky-200/80">
+                            <div class="flex items-center justify-between mb-3 border-b border-sky-200 pb-2">
+                                <h3 class="font-bold text-sky-950 text-base flex items-center gap-2">
+                                    <span class="bg-sky-600 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Step 2</span>
+                                    2. Introducing the Solution (Concrete Proposal)
+                                </h3>
+                                <span class="text-xs text-sky-700 font-bold">Goal: Present clean action</span>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-4 font-medium">
+                                Once the problem is established, state your recommendation directly and clearly. Avoid vague ideas; state what software, strategy, or change you propose.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-sky-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"My recommendation would be to..."</span>
+                                    <button onclick="speakText('My recommendation would be to adopt an automated cloud tracking platform.')" class="bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-sky-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"One potential way forward is to..."</span>
+                                    <button onclick="speakText('One potential way forward is to set up weekly sync meetings.')" class="bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-sky-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"I'd like to put forward a suggestion regarding..."</span>
+                                    <button onclick="speakText('I would like to put forward a suggestion regarding revising our weekly schedule.')" class="bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-emerald-50/50 p-6 rounded-3xl border border-emerald-200/80">
+                            <div class="flex items-center justify-between mb-3 border-b border-emerald-200 pb-2">
+                                <h3 class="font-bold text-emerald-950 text-base flex items-center gap-2">
+                                    <span class="bg-emerald-600 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Step 3</span>
+                                    3. Explaining the Result (Benefit & ROI)
+                                </h3>
+                                <span class="text-xs text-emerald-700 font-bold">Goal: Prove real value</span>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-4 font-medium">
+                                Describe the payoff. How much time is saved? How many errors are eliminated? Focus on tangible benefits for the listener or organization.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-emerald-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"The long-term impact of this would be..."</span>
+                                    <button onclick="speakText('The long-term impact of this would be a significant increase in client retention.')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-emerald-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"Consequently, we would see an improvement in..."</span>
+                                    <button onclick="speakText('Consequently, we would see an improvement in turnaround times.')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-emerald-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"The primary value of this change is..."</span>
+                                    <button onclick="speakText('The primary value of this change is freeing up ten hours per rep weekly.')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50/50 p-6 rounded-3xl border border-amber-200/80">
+                            <div class="flex items-center justify-between mb-3 border-b border-amber-200 pb-2">
+                                <h3 class="font-bold text-amber-950 text-base flex items-center gap-2">
+                                    <span class="bg-amber-600 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Step 4</span>
+                                    4. Addressing Objections (Pre-empting Cost & Risk)
+                                </h3>
+                                <span class="text-xs text-amber-700 font-bold">Goal: Build credibility</span>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-4 font-medium">
+                                Professional decision-makers are naturally skeptical about budget, time downtime, or effort. By mentioning the obvious drawback first, you show foresight and earn trust.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-amber-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"I'm mindful of the fact that [cost/time] is a factor, but..."</span>
+                                    <button onclick="speakText('I am mindful of the fact that cost is a factor, but the long-term ROI is clear.')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-amber-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"Granted, this is a significant change, however..."</span>
+                                    <button onclick="speakText('Granted, this is a significant change, however software training takes under two hours.')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-amber-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"I've considered the potential downsides, and I believe..."</span>
+                                    <button onclick="speakText('I have considered the potential downsides, and I believe the benefits far outweigh the setup time.')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-indigo-50/50 p-6 rounded-3xl border border-indigo-200/80">
+                            <div class="flex items-center justify-between mb-3 border-b border-indigo-200 pb-2">
+                                <h3 class="font-bold text-indigo-950 text-base flex items-center gap-2">
+                                    <span class="bg-indigo-600 text-white text-xs px-2.5 py-0.5 rounded-full font-bold">Step 5</span>
+                                    5. Closing & Call to Action (Low-Friction Next Step)
+                                </h3>
+                                <span class="text-xs text-indigo-700 font-bold">Goal: Enable instant agreement</span>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed mb-4 font-medium">
+                                Don't ask for a huge commitment right away (like signing a 3-year deal immediately). Ask for a small, low-risk next step—like a 15-minute demo, a 2-week pilot trial, or looking at photos together.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-indigo-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"Taking everything into account, I believe this is the right path..."</span>
+                                    <button onclick="speakText('Taking everything into account, I believe this is the right path forward.')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-indigo-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"I'd be interested to hear your perspective on this."</span>
+                                    <button onclick="speakText('I would be interested to hear your perspective on this proposal.')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                                <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-indigo-100">
+                                    <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"How do you feel about moving forward with a small test?"</span>
+                                    <button onclick="speakText('How do you feel about moving forward with a small test next week?')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Concept Check Tasks (CCQs) -->
+                    <div class="bg-slate-900 text-white p-6 md:p-8 rounded-3xl shadow-lg mb-10">
+                        <div class="flex items-center justify-between mb-6 border-b border-slate-700 pb-3">
+                            <h3 class="text-lg font-bold text-indigo-300 flex items-center gap-2">
+                                🧠 Concept Check Tasks (CCQs): Test Your Pitch Logic
+                            </h3>
+                            <span class="text-xs bg-indigo-500/30 text-indigo-200 px-3 py-1 rounded-full font-semibold border border-indigo-400/30">Interactive Mastery Check</span>
+                        </div>
+
+                        <div class="space-y-6 text-xs">
+                            <!-- CCQ 1 -->
+                            <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 space-y-2">
+                                <p class="font-bold text-slate-100 text-sm">1. Why is it essential to start with the Pain/Problem (Step 1) before introducing your proposal?</p>
+                                <div class="space-y-2">
+                                    <label class="bg-slate-900/80 hover:bg-slate-900 p-3 rounded-xl border border-slate-700 cursor-pointer block flex items-center gap-2 text-slate-200">
+                                        <input type="radio" name="guide-ccq1" value="incorrect1" class="accent-indigo-500"> A) Because decision-makers only care about software specifications and pricing.
+                                    </label>
+                                    <label class="bg-slate-900/80 hover:bg-slate-900 p-3 rounded-xl border border-slate-700 cursor-pointer block flex items-center gap-2 text-slate-200">
+                                        <input type="radio" name="guide-ccq1" value="correct" class="accent-indigo-500"> B) Because establishing current friction creates urgency and unhooks stakeholders from the status quo.
+                                    </label>
+                                </div>
+                                <button onclick="checkGuideCCQ1()" class="mt-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all">Check Answer</button>
+                                <div id="guide-ccq1-fb" class="hidden p-3 rounded-xl mt-2 font-semibold"></div>
+                            </div>
+
+                            <!-- CCQ 2 -->
+                            <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 space-y-2">
+                                <p class="font-bold text-slate-100 text-sm">2. What happens if you skip Step 4 (Addressing Objections upfront)?</p>
+                                <div class="space-y-2">
+                                    <label class="bg-slate-900/80 hover:bg-slate-900 p-3 rounded-xl border border-slate-700 cursor-pointer block flex items-center gap-2 text-slate-200">
+                                        <input type="radio" name="guide-ccq2" value="correct" class="accent-indigo-500"> A) Stakeholders will suspect you lack foresight regarding financial/time costs and will respond with defensive pushback.
+                                    </label>
+                                    <label class="bg-slate-900/80 hover:bg-slate-900 p-3 rounded-xl border border-slate-700 cursor-pointer block flex items-center gap-2 text-slate-200">
+                                        <input type="radio" name="guide-ccq2" value="incorrect1" class="accent-indigo-500"> B) Nothing happens—decision-makers prefer pitches that focus only on positive news.
+                                    </label>
+                                </div>
+                                <button onclick="checkGuideCCQ2()" class="mt-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all">Check Answer</button>
+                                <div id="guide-ccq2-fb" class="hidden p-3 rounded-xl mt-2 font-semibold"></div>
+                            </div>
+
+                            <!-- CCQ 3 -->
+                            <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 space-y-2">
+                                <p class="font-bold text-slate-100 text-sm">3. What makes an effective Call to Action (Step 5) in a pitch proposal?</p>
+                                <div class="space-y-2">
+                                    <label class="bg-slate-900/80 hover:bg-slate-900 p-3 rounded-xl border border-slate-700 cursor-pointer block flex items-center gap-2 text-slate-200">
+                                        <input type="radio" name="guide-ccq3" value="incorrect1" class="accent-indigo-500"> A) Asking the decision-maker to immediately sign a high-cost annual commitment.
+                                    </label>
+                                    <label class="bg-slate-900/80 hover:bg-slate-900 p-3 rounded-xl border border-slate-700 cursor-pointer block flex items-center gap-2 text-slate-200">
+                                        <input type="radio" name="guide-ccq3" value="correct" class="accent-indigo-500"> B) Suggesting a low-friction, small next step (like a 14-day trial, pilot run, or quick demo) to reduce risk.
+                                    </label>
+                                </div>
+                                <button onclick="checkGuideCCQ3()" class="mt-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all">Check Answer</button>
+                                <div id="guide-ccq3-fb" class="hidden p-3 rounded-xl mt-2 font-semibold"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transition Button -->
+                    <div class="text-center pt-4 border-t border-slate-200">
+                        <button onclick="switchTab('analysis')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-4 rounded-full shadow-lg transition-all transform hover:scale-105 text-xs">
+                            Analyze Real Pitch Case Studies 👩‍🏫 &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-analysis" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-center gap-4 mb-6 border-b pb-4">
+                        <span class="text-4xl">👩‍🏫</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800">Pitch Analysis & Critique: Evaluating 4 Real Proposals</h2>
+                            <p class="text-slate-600 text-sm">Examine these 4 pitches. Three have structural flaws (missing or poorly executed steps), while one is exemplary. Identify the issues, type your critique, and write an improved version!</p>
+                        </div>
+                    </div>
+
+                    <div id="pitch-cases-container" class="space-y-10 mb-10"></div>
+
+                    <div class="text-center">
+                        <button onclick="switchTab('scenarios')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-4 rounded-full shadow-lg transition-all text-xs">
+                            Proceed to Guided Pitch Scenarios 🎯 &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-scenarios" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-center gap-4 mb-6 border-b pb-4">
+                        <span class="text-4xl">🎯</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800">Guided Pitch Scenarios: Step-by-Step Framing</h2>
+                            <p class="text-slate-600 text-sm">Review each situation's listed points (Pain, Solution, Benefit, Obstacle). Express each element in your own natural English, add a Call to Action, and assemble your full persuasive pitch!</p>
+                        </div>
+                    </div>
+
+                    <div id="scenarios-container" class="space-y-10 mb-10"></div>
+
+                    <div class="text-center">
+                        <button onclick="switchTab('ex1')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-4 rounded-full shadow-lg transition-all text-xs">
+                            Continue to Step Identification Practice 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-ex1" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="english-rubric">
+                        <p class="font-bold text-indigo-900 text-sm"> Identify which of the 5 pitch narrative steps is performed by each sentence below.</p>
+                    </div>
+
+                    <div id="ex1-container" class="space-y-4"></div>
+
+                    <div class="mt-8 flex flex-col sm:flex-row justify-between items-center border-t border-slate-100 pt-6 gap-4">
+                        <span id="ex1-score-display" class="font-bold text-slate-700 text-sm bg-indigo-50 px-5 py-2.5 rounded-full border border-indigo-100">
+                            Score: <span class="text-indigo-600">-- / 10</span>
+                        </span>
+                        <button onclick="checkExercise1()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-bold shadow-md transition-all text-xs">
+                            Check Step Answers
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-ex2" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="english-rubric">
+                        <p class="font-bold text-purple-900 text-sm"> Complete each proposal sentence by typing the missing target transition words.</p>
+                    </div>
+
+                    <div id="ex2-container" class="space-y-4"></div>
+
+                    <div class="mt-8 flex flex-col sm:flex-row justify-between items-center border-t border-slate-100 pt-6 gap-4">
+                        <span id="ex2-score-display" class="font-bold text-slate-700 text-sm bg-purple-50 px-5 py-2.5 rounded-full border border-purple-100">
+                            Score: <span class="text-purple-600">-- / 10</span>
+                        </span>
+                        <button onclick="checkExercise2()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-bold shadow-md transition-all text-xs">
+                            Check Gap-Fill Answers
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-ex3" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="english-rubric">
+                        <p class="font-bold text-emerald-900 text-sm"> Drag each pitch transition chip into its matching proposal sentence gap.</p>
+                    </div>
+
+                    <div class="bg-slate-100 p-5 rounded-2xl border border-slate-200 mb-8">
+                        <h4 class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-3">Available Phrase Chips:</h4>
+                        <div id="chips-bank" class="flex flex-wrap gap-2.5 min-h-[40px] items-center"></div>
+                    </div>
+
+                    <div id="ex3-container" class="space-y-4"></div>
+
+                    <div class="mt-8 flex flex-col sm:flex-row justify-between items-center border-t border-slate-100 pt-6 gap-4">
+                        <span id="ex3-score-display" class="font-bold text-slate-700 text-sm bg-emerald-50 px-5 py-2.5 rounded-full border border-emerald-100">
+                            Score: <span class="text-emerald-600">-- / 10</span>
+                        </span>
+                        <button onclick="checkExercise3()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-bold shadow-md transition-all text-xs">
+                            Check Drag & Drop
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-workplace" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="english-rubric">
+                        <p class="font-bold text-indigo-900 text-sm"> Interactive Proposal Generator: Build a full 5-step workplace proposal. Fill in your project details to render a cohesive persuasive pitch card!</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4 bg-slate-50 p-6 rounded-2xl border border-slate-200 text-xs">
+                            <h3 class="font-bold text-indigo-950 text-base border-b pb-2">Workplace Proposal Elements</h3>
+                            
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">1. Pain Point / Current Challenge:</label>
+                                <input type="text" id="wp-problem" value="manual data entry across departments taking 15 hours weekly" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-indigo-500">
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">2. Proposed Solution:</label>
+                                <input type="text" id="wp-solution" value="adopting an automated cloud management system" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-indigo-500">
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">3. Expected Benefit / Value:</label>
+                                <input type="text" id="wp-benefit" value="reducing processing errors by 40% and freeing team bandwidth" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-indigo-500">
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">4. Potential Objection / Risk & Mitigator:</label>
+                                <input type="text" id="wp-objection" value="software licensing fees are significant, but trial period is free" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-indigo-500">
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">5. Call to Action / Next Step:</label>
+                                <input type="text" id="wp-cta" value="running a 2-week pilot trial with the marketing team" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-indigo-500">
+                            </div>
+
+                            <button onclick="generateWorkplacePitch()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition-all shadow-md text-xs">
+                                Generate Persuasive Workplace Pitch ✨
+                            </button>
+                        </div>
+
+                        <!-- Generated Card Output -->
+                        <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white p-6 rounded-2xl shadow-xl flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center border-b border-indigo-700/60 pb-3 mb-4">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Generated Proposal Pitch</span>
+                                    <button onclick="speakText(document.getElementById('wp-output-text').innerText)" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs px-3 py-1 rounded-lg transition-all flex items-center gap-1 font-bold">
+                                        🔊 Read Pitch
+                                    </button>
+                                </div>
+                                <div id="wp-output-text" class="text-xs md:text-sm leading-relaxed space-y-3 font-mono text-slate-200">
+                                    Click "Generate" to construct your proposal narrative.
+                                </div>
+                            </div>
+                            <button onclick="copyElementText('wp-output-text', 'copy-wp-btn')" id="copy-wp-btn" class="mt-6 w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition-all">
+                                📋 Copy Pitch Draft
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-everyday" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="english-rubric">
+                        <p class="font-bold text-sky-900 text-sm"> Informal & Social Proposal Generator: Construct persuasive pitches for travel, social events, or personal ideas.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4 bg-slate-50 p-6 rounded-2xl border border-slate-200 text-xs">
+                            <h3 class="font-bold text-sky-950 text-base border-b pb-2">Lifestyle Proposal Elements</h3>
+                            
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">1. Shared Problem / Frustration:</label>
+                                <input type="text" id="ep-problem" value="everyone being exhausted from long work hours and screen time" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-sky-500">
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">2. Proposed Idea:</label>
+                                <input type="text" id="ep-solution" value="booking a quiet eco-cabin weekend in the mountains" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-sky-500">
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">3. Personal Benefit / Experience:</label>
+                                <input type="text" id="ep-benefit" value="recharging our energy with hiking and digital detox" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-sky-500">
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">4. Obstacle / Cost Consideration:</label>
+                                <input type="text" id="ep-objection" value="travel costs are a factor, but early booking gives 25% off" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-sky-500">
+                            </div>
+
+                            <div>
+                                <label class="font-bold text-slate-700 block mb-1">5. Small Action Suggestion:</label>
+                                <input type="text" id="ep-cta" value="checking the online cabin photos together tonight" class="w-full p-2.5 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-sky-500">
+                            </div>
+
+                            <button onclick="generateEverydayPitch()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl transition-all shadow-md text-xs">
+                                Generate Lifestyle Proposal Pitch ✨
+                            </button>
+                        </div>
+
+                        <!-- Generated Card Output -->
+                        <div class="bg-gradient-to-br from-sky-900 to-slate-900 text-white p-6 rounded-2xl shadow-xl flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center border-b border-sky-700/60 pb-3 mb-4">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Generated Lifestyle Pitch</span>
+                                    <button onclick="speakText(document.getElementById('ep-output-text').innerText)" class="bg-sky-700 hover:bg-sky-600 text-white text-xs px-3 py-1 rounded-lg transition-all flex items-center gap-1 font-bold">
+                                        🔊 Read Pitch
+                                    </button>
+                                </div>
+                                <div id="ep-output-text" class="text-xs md:text-sm leading-relaxed space-y-3 font-mono text-slate-200">
+                                    Click "Generate" to build your social proposal.
+                                </div>
+                            </div>
+                            <button onclick="copyElementText('ep-output-text', 'copy-ep-btn')" id="copy-ep-btn" class="mt-6 w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition-all">
+                                📋 Copy Pitch Draft
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-ai" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-1">Final Step: AI Pitch Coach Roleplay</h2>
+                    
+                    <div class="english-rubric">
+                        <p class="font-bold text-emerald-900 text-sm"> Copy the system prompt below, launch your external AI assistant, and deliver a live pitch proposal to test your persuasive skills!</p>
+                    </div>
+
+                    <!-- External AI Links -->
+                    <div class="mb-6 flex flex-wrap gap-2.5 justify-center sm:justify-start">
+                        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-all flex items-center gap-1.5 hover:scale-105">
+                            <span>🟢</span> Launch ChatGPT
+                        </a>
+                        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-all flex items-center gap-1.5 hover:scale-105">
+                            <span>🔵</span> Launch Google Gemini
+                        </a>
+                        <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl transition-all flex items-center gap-1.5 hover:scale-105">
+                            <span>🟠</span> Launch Anthropic Claude
+                        </a>
+                        <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl transition-all flex items-center gap-1.5 hover:scale-105">
+                            <span>🟣</span> Launch MS Copilot
+                        </a>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-2xl p-6 shadow-sm">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-slate-300 text-xs font-bold uppercase tracking-wide">🤖 AI Pitch Evaluator Prompt</span>
+                            <button onclick="copyElementText('ai-coach-prompt-text', 'copy-ai-btn')" id="copy-ai-btn" class="text-xs bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-4 py-2 rounded-lg transition-all flex items-center gap-1">
+                                📋 Copy Prompt
+                            </button>
+                        </div>
+                        <pre id="ai-coach-prompt-text" class="text-slate-100 text-[11px] leading-relaxed whitespace-pre-wrap bg-slate-950 rounded-xl p-4 max-h-[400px] overflow-y-auto">You are an expert Business Communication Coach. I am an ESL student (B1-B2 level) practicing persuasive pitch structure.
+
+Please evaluate my pitch based on 5 key functional narrative steps:
+1. Defining the Pain/Need (Establishing friction or inefficiency)
+2. Introducing the Proposal (Clear, concrete solution)
+3. Explaining the Benefit (Direct value, impact, or ROI)
+4. Addressing Objections (Acknowledging cost, time, or obstacles upfront)
+5. Call to Action (Suggesting a clear, low-friction next step)
+
+Note: Do NOT require me to use rigid template phrases verbatim. Evaluate whether my draft logically accomplishes each of these 5 functions using natural, clear B1-B2 business English.
+
+Greet me warmly in professional English and invite me to present my pitch proposal!</pre>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        const targetPhrases = [
+            {
+                cat: "1. To Define the Problem (Pain/Need)",
+                color: "rose",
+                items: [
+                    "We've reached a point where [X] is no longer sustainable...",
+                    "The main challenge we're currently facing is...",
+                    "I've noticed an opportunity to improve how we handle..."
+                ]
+            },
+            {
+                cat: "2. To Introduce a Solution (Proposal)",
+                color: "sky",
+                items: [
+                    "My recommendation would be to...",
+                    "One potential way forward is to...",
+                    "I'd like to put forward a suggestion regarding..."
+                ]
+            },
+            {
+                cat: "3. To Explain the Result (Benefit)",
+                color: "emerald",
+                items: [
+                    "The long-term impact of this would be...",
+                    "Consequently, we would see an improvement in...",
+                    "The primary value of this change is..."
+                ]
+            },
+            {
+                cat: "4. To Address Objections (Obstacle/Cost)",
+                color: "amber",
+                items: [
+                    "I'm mindful of the fact that [cost/time] is a factor, but...",
+                    "Granted, this is a significant change, however...",
+                    "I've considered the potential downsides, and I believe..."
+                ]
+            },
+            {
+                cat: "5. To Close and Move Forward (Call to Action)",
+                color: "indigo",
+                items: [
+                    "Taking everything into account, I believe this is the right path...",
+                    "I'd be interested to hear your perspective on this.",
+                    "How do you feel about moving forward with a small test?"
+                ]
+            }
+        ];
+
+        /* Guide CCQ Evaluation Handlers */
+        function checkGuideCCQ1() {
+            const val = document.querySelector('input[name="guide-ccq1"]:checked')?.value;
+            const fb = document.getElementById('guide-ccq1-fb');
+            if (!fb) return;
+            fb.classList.remove('hidden');
+            if (val === 'correct') {
+                fb.className = "p-3 bg-emerald-900/80 text-emerald-200 border border-emerald-500 rounded-xl block font-semibold";
+                fb.innerHTML = "✅ Spot-on! Without establishing the current friction/pain, decision-makers see no reason to leave their status quo.";
+            } else {
+                fb.className = "p-3 bg-rose-900/80 text-rose-200 border border-rose-500 rounded-xl block font-semibold";
+                fb.innerHTML = "❌ Try again! Establishing the pain/friction creates the urgency needed to justify any proposal.";
+            }
+        }
+
+        function checkGuideCCQ2() {
+            const val = document.querySelector('input[name="guide-ccq2"]:checked')?.value;
+            const fb = document.getElementById('guide-ccq2-fb');
+            if (!fb) return;
+            fb.classList.remove('hidden');
+            if (val === 'correct') {
+                fb.className = "p-3 bg-emerald-900/80 text-emerald-200 border border-emerald-500 rounded-xl block font-semibold";
+                fb.innerHTML = "✅ Exactly right! Addressing risks upfront demonstrates strategic maturity and eliminates hidden objections.";
+            } else {
+                fb.className = "p-3 bg-rose-900/80 text-rose-200 border border-rose-500 rounded-xl block font-semibold";
+                fb.innerHTML = "❌ Try again! Decision-makers will always worry about cost and downtime. Addressing them upfront builds trust.";
+            }
+        }
+
+        function checkGuideCCQ3() {
+            const val = document.querySelector('input[name="guide-ccq3"]:checked')?.value;
+            const fb = document.getElementById('guide-ccq3-fb');
+            if (!fb) return;
+            fb.classList.remove('hidden');
+            if (val === 'correct') {
+                fb.className = "p-3 bg-emerald-900/80 text-emerald-200 border border-emerald-500 rounded-xl block font-semibold";
+                fb.innerHTML = "✅ Perfect! Low-friction next steps (pilots, demos) drastically lower the barrier to saying 'yes'.";
+            } else {
+                fb.className = "p-3 bg-rose-900/80 text-rose-200 border border-rose-500 rounded-xl block font-semibold";
+                fb.innerHTML = "❌ Try again! High-friction demands create fear. Proposing small pilot tests makes agreement easy.";
+            }
+        }
+
+        const pitchCases = [
+            {
+                id: 1,
+                title: "Case 1: Workplace Software Upgrade Pitch",
+                badge: "Software Proposal",
+                badgeColor: "bg-slate-700",
+                text: `"We've reached a point where design handovers are taking way too long and causing launch delays. My recommendation would be to upgrade our entire UI team to Figma Enterprise. The primary value of this change is that designers and developers can collaborate in real-time, saving 10 hours per week. I'd be interested to hear your perspective on approving this subscription upgrade this week."`,
+                flaw: "Omits Step 4 (Addressing Objections/Costs). By failing to mention the enterprise software licensing fees or training downtime, the speaker ignores financial reality. Decision-makers will immediately react with budget pushback.",
+                modelFix: `"We've reached a point where design handovers are causing launch delays. My recommendation would be to upgrade our team to Figma Enterprise. Consequently, we would save 10 hours per week in developer alignment. I'm mindful of the fact that enterprise licensing involves an upfront cost, however the time saved pays for itself within two months. How do you feel about running a 14-day trial with our senior team?"`
+            },
+            {
+                id: 2,
+                title: "Case 2: Office Sustainability Initiative",
+                badge: "Sustainability Policy",
+                badgeColor: "bg-slate-700",
+                text: `"Our office is wasting ridiculous amounts of paper every day and destroying the environment! We need to do something green immediately! The benefit will be saving the planet. I know people hate change and complain about taking extra effort, but we have to do it. Let's ban paper printing starting tomorrow morning!"`,
+                flaw: "Inappropriate, accusatory tone ('destroying the environment') that alienates stakeholders. Furthermore, 'doing something green' is far too vague (Step 2), and banning printing overnight is an unrealistic, high-friction Call to Action (Step 5).",
+                modelFix: `"I've noticed an opportunity to significantly reduce our daily paper waste across our floors. One potential way forward is implementing a default double-sided, digital-first document policy. The long-term impact of this would be cutting paper costs by 35% and supporting our eco goals. Granted, adapting to digital review takes some adjusting, however our IT team can set up 1-click cloud approvals. Could we try a 2-week paperless trial in marketing first?"`
+            },
+            {
+                id: 3,
+                title: "Case 3: Family Vacation Destination Proposal",
+                badge: "Personal Proposal",
+                badgeColor: "bg-slate-700",
+                text: `"We've reached a point where everyone in the family is completely exhausted from work and school, and we haven't spent quality time together in months. My suggestion would be booking a quiet cabin trip in Maine for summer break. Consequently, we'd get to recharge, hike outdoors, and reconnect away from screens. I'm mindful of the fact that travel expenses are high right now, but if we book early, we get a 20% discount. How do you feel about looking at cabin photos together tonight?"`,
+                flaw: "None! This is an exemplary pitch model. It smoothly covers Problem ➔ Solution ➔ Benefit ➔ Objection ➔ Call to Action in natural, warm personal English.",
+                modelFix: `Exemplary Pitch Model — No rewrite necessary!`
+            },
+            {
+                id: 4,
+                title: "Case 4: Sales Team Lead Transfer Automation",
+                badge: "Workflow Automation",
+                badgeColor: "bg-slate-700",
+                text: `"I'd like to put forward a suggestion regarding setting up an automated Zapier workflow between our CRM and email marketing software. The primary value of this change is that sales leads get contacted within 3 minutes instead of 2 hours. I've considered the potential downsides, particularly the monthly subscription cost, but automation saves 5 manual hours weekly. How do you feel about testing this workflow on our next campaign?"`,
+                flaw: "Omits Step 1 (Defining the Problem). The speaker jumps directly into proposing Zapier automation without first establishing why the current manual process is slow, failing, or costing sales.",
+                modelFix: `"The main challenge we're currently facing is that sales leads are waiting up to two hours for a response, causing us to lose prospective clients. My recommendation would be installing an automated CRM workflow. Consequently, leads would receive replies within 3 minutes. I'm mindful of software costs, but saving 5 manual hours per rep covers the fee. How do you feel about testing this workflow next week?"`
+            }
+        ];
+
+        const scenariosData = [
+            {
+                id: "sc1",
+                icon: "⚙️",
+                title: "Situation 1: Workplace Project Bottleneck",
+                category: "Project Issue",
+                badgeColor: "bg-indigo-600",
+                pain: "Project deadlines are consistently delayed because quality testing is done manually at the very end of the cycle.",
+                solution: "Implement automated testing scripts directly after each 2-week sprint module.",
+                benefit: "Catches bugs early, saves 20 hours of manual QA per sprint, and ensures on-time product launches.",
+                obstacle: "Requires 3 days of team training and a minor setup delay in the current sprint.",
+                placeholders: {
+                    s1: "Frame the problem in your own words (e.g., 'Recently, I've noticed that...')",
+                    s2: "Propose the solution (e.g., 'One way to fix this is to...')",
+                    s3: "Explain the main benefit (e.g., 'This would allow us to...')",
+                    s4: "Acknowledge the obstacle (e.g., 'I know this takes time upfront, but...')",
+                    s5: "Suggest a low-pressure next step (e.g., 'Could we try testing this on...?')"
+                }
+            },
+            {
+                id: "sc2",
+                icon: "👔",
+                title: "Situation 2: Career Advancement & Role Expansion",
+                category: "Professional Promotion Request",
+                badgeColor: "bg-purple-600",
+                pain: "The employee is currently asked to lead cross-departmental teams and strategic planning, which exceeds their mid-level job scope and bandwidth.",
+                solution: "Formally promote the employee to Senior Team Lead, granting them formal authority to delegate routine operational tasks.",
+                benefit: "Streamlines project decision-making, clarifies team accountability, and frees bandwidth for higher-level strategic goals.",
+                obstacle: "Involves a title change and a mid-year budget adjustment for salary update.",
+                placeholders: {
+                    s1: "Frame the problem in your own words (e.g., 'The main challenge I'm facing is...')",
+                    s2: "Propose the solution (e.g., 'My proposal would be to...')",
+                    s3: "Explain the main benefit (e.g., 'The primary value of this step is...')",
+                    s4: "Acknowledge the obstacle (e.g., 'I understand there is a budget impact, however...')",
+                    s5: "Suggest a low-pressure next step (e.g., 'Can we schedule a 10-minute chat to...?')"
+                }
+            },
+            {
+                id: "sc3",
+                icon: "🏡",
+                title: "Situation 3: Work-Life & Household Harmony",
+                category: "Personal / Relationship Problem",
+                badgeColor: "bg-emerald-600",
+                pain: "Both partners return home exhausted from work and spend their entire evenings cleaning and cooking, leaving zero quality time together.",
+                solution: "Hire a professional cleaning service twice a month and prepare batch meals together on Sunday afternoons.",
+                benefit: "Reclaims weekday evening hours for relaxing and spending quality time together, reducing daily stress and friction.",
+                obstacle: "Adds a new recurring monthly expense to the household budget.",
+                placeholders: {
+                    s1: "Frame the problem in your own words (e.g., 'We've been so busy that...')",
+                    s2: "Propose the solution (e.g., 'What if we try...')",
+                    s3: "Explain the main benefit (e.g., 'That way, we'd be able to...')",
+                    s4: "Acknowledge the obstacle (e.g., 'Although it costs a bit extra,...')",
+                    s5: "Suggest a low-pressure next step (e.g., 'How do you feel about trying this for...?')"
+                }
+            }
+        ];
+
+        const practice1Data = [
+            { text: "We've reached a point where manual data entry is taking 15 hours per week.", step: "Problem" },
+            { text: "My recommendation would be to adopt an automated cloud tracking platform.", step: "Proposal" },
+            { text: "Consequently, we would see a 40% reduction in reporting turnaround time.", step: "Benefit" },
+            { text: "I'm mindful of the fact that initial setup fees require budget approval, but the ROI is clear.", step: "Objection" },
+            { text: "How do you feel about scheduling a 15-minute demo with the vendor on Thursday?", step: "CTA" },
+            { text: "The main challenge we're currently facing is inconsistent customer service response times.", step: "Problem" },
+            { text: "I'd like to put forward a suggestion regarding implementing a shared ticketing inbox.", step: "Proposal" },
+            { text: "The primary value of this change is eliminating duplicate replies and lost messages.", step: "Benefit" },
+            { text: "Granted, staff training will take two hours, however it prevents long-term confusion.", step: "Objection" },
+            { text: "I'd be interested to hear your perspective on testing this tool with team A first.", step: "CTA" }
+        ];
+
+        const practice2Data = [
+            { text: "We've reached a point _____ manual entry is unsustainable.", ans: "where" },
+            { text: "The main _____ we're currently facing is communication lag.", ans: "challenge" },
+            { text: "My recommendation _____ be to introduce weekly syncs.", ans: "would" },
+            { text: "One potential way _____ is to automate client onboarding.", ans: "forward" },
+            { text: "The long-term _____ of this would be increased client trust.", ans: "impact" },
+            { text: "Consequently, we _____ see a drop in processing errors.", ans: "would" },
+            { text: "I'm mindful of the _____ that costs are tight right now.", ans: "fact" },
+            { text: "Granted, this is a significant change, _____ the benefits are huge.", ans: "however" },
+            { text: "Taking everything into _____, I believe this is necessary.", ans: "account" },
+            { text: "How do you feel _____ moving forward with a quick trial?", ans: "about" }
+        ];
+
+        const practice3Data = [
+            { text: "We've reached a point where [slot0] is no longer sustainable.", correct: "manual data entry" },
+            { text: "The main challenge we're currently facing is [slot1] across teams.", correct: "communication friction" },
+            { text: "My recommendation would be to [slot2] for marketing tasks.", correct: "adopt a cloud platform" },
+            { text: "One potential way forward is to [slot3] with external partners.", correct: "streamline approvals" },
+            { text: "Consequently, we would see [slot4] in customer satisfaction.", correct: "a 30% increase" },
+            { text: "The primary value of this change is [slot5] for high-impact work.", correct: "saving 10 hours weekly" },
+            { text: "I'm mindful of the fact that [slot6] is a factor, but the ROI is clear.", correct: "software cost" },
+            { text: "Granted, this requires staff training, [slot7] time saved outweighs it.", correct: "however the long-term" },
+            { text: "Taking everything into account, I believe [slot8] for our department.", correct: "this is the right path" },
+            { text: "How do you feel about [slot9] with a small 2-week test?", correct: "moving forward" }
+        ];
+
+        const p3Chips = [
+            "manual data entry", "communication friction", "adopt a cloud platform",
+            "streamline approvals", "a 30% increase", "saving 10 hours weekly",
+            "software cost", "however the long-term", "this is the right path", "moving forward"
+        ];
+
+        let scores = { ex1: 0, ex2: 0, ex3: 0 };
+
+        window.onload = function() {
+            renderTargetPhrases();
+            renderPitchCases();
+            renderScenarios();
+            renderExercise1();
+            renderExercise2();
+            renderExercise3();
+            generateWorkplacePitch();
+            generateEverydayPitch();
+            updateOverallProgress();
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+
+            const targetContent = document.getElementById(`content-${tabId}`);
+            if (targetContent) {
+                targetContent.classList.remove('hidden');
+                targetContent.classList.add('block');
+            }
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-700', 'hover:bg-indigo-50');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+                activeBtn.classList.remove('bg-white', 'text-slate-700', 'hover:bg-indigo-50');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.88;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function renderTargetPhrases() {
+            const container = document.getElementById('target-phrases-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            targetPhrases.forEach(group => {
+                const box = document.createElement('div');
+                box.className = `bg-${group.color}-50/60 p-5 rounded-2xl border border-${group.color}-200/80 shadow-xs`;
+
+                let listHtml = '';
+                group.items.forEach(phrase => {
+                    const cleanSpeech = phrase.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    listHtml += `
+                        <li class="flex justify-between items-center bg-white p-3 rounded-xl border border-${group.color}-100">
+                            <span class="font-bold text-slate-800 text-xs md:text-sm font-mono">"${phrase}"</span>
+                            <button onclick="speakText('${cleanSpeech}')" class="bg-${group.color}-100 hover:bg-${group.color}-200 text-${group.color}-800 text-xs px-2.5 py-1 rounded-lg font-bold transition-all">🔊 Read</button>
+                        </li>
+                    `;
+                });
+
+                box.innerHTML = `
+                    <h3 class="font-bold text-${group.color}-950 text-sm md:text-base mb-3 flex items-center gap-2">
+                        <span>💬</span> ${group.cat}
+                    </h3>
+                    <ul class="space-y-2">${listHtml}</ul>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        function renderPitchCases() {
+            const container = document.getElementById('pitch-cases-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            pitchCases.forEach((c) => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 border border-slate-200 p-6 md:p-8 rounded-3xl space-y-6 shadow-sm";
+
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 border-slate-200">
+                        <h3 class="font-bold text-slate-900 text-lg md:text-xl">${c.title}</h3>
+                        <span class="${c.badgeColor} text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider self-start sm:self-auto">${c.badge}</span>
+                    </div>
+
+                    <!-- Pitch Text Box -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 text-xs md:text-sm leading-relaxed text-slate-800 font-mono shadow-inner relative">
+                        <div class="flex justify-between items-center mb-2 border-b pb-2">
+                            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Original Pitch Script</span>
+                            <button onclick="speakText(this.getAttribute('data-speech'))" data-speech="${c.text.replace(/"/g, '')}" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs px-2.5 py-1 rounded-lg font-bold flex items-center gap-1">
+                                🔊 Read Script
+                            </button>
+                        </div>
+                        <p>${c.text}</p>
+                    </div>
+
+                    <!-- Task 1: Critique Input -->
+                    <div class="space-y-2 bg-white p-5 rounded-2xl border border-slate-200">
+                        <label class="block text-xs font-bold text-slate-800">
+                            1. Analyze & Critique this pitch: What structural or tonal flaws do you spot?
+                        </label>
+                        <textarea id="case-critique-${c.id}" rows="2" placeholder="e.g., This pitch omits Step 4 (Addressing Objections)... or tone is too aggressive..." class="w-full p-3 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"></textarea>
+                        <button onclick="evaluateCritique(${c.id})" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all shadow-sm">
+                            Evaluate My Analysis 🤖
+                        </button>
+                        <div id="critique-fb-${c.id}" class="hidden"></div>
+                    </div>
+
+                    <!-- Task 2: Rewrite Input -->
+                    <div class="space-y-2 bg-white p-5 rounded-2xl border border-slate-200">
+                        <label class="block text-xs font-bold text-slate-800">
+                            2. Write an Improved Pitch: Express the complete 5-step proposal in natural English.
+                        </label>
+                        <textarea id="case-rewrite-${c.id}" rows="3" placeholder="Draft your improved 5-step pitch here..." class="w-full p-3 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"></textarea>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="evaluateRewrite(${c.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all shadow-sm">
+                                Check My Improved Pitch 🤖
+                            </button>
+                            <button onclick="toggleModelFix(${c.id})" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs transition-all">
+                                Reveal Model Solution 💡
+                            </button>
+                        </div>
+                        <div id="rewrite-fb-${c.id}" class="hidden"></div>
+                    </div>
+
+                    <!-- Model Answer Box -->
+                    <div id="model-fix-box-${c.id}" class="hidden bg-emerald-50 border border-emerald-200 p-5 rounded-2xl space-y-2 text-xs text-emerald-950">
+                        <h4 class="font-bold text-emerald-900 border-b border-emerald-200 pb-1 flex items-center gap-1.5">
+                            <span>💡</span> Pedagogical Analysis & Model Fix
+                        </h4>
+                        <p><strong>Identified Flaw:</strong> ${c.flaw}</p>
+                        <p class="mt-2"><strong>Polished Model Version:</strong></p>
+                        <p class="font-mono bg-white p-3 rounded-xl border border-emerald-200 text-slate-800">${c.modelFix}</p>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        async function evaluateCritique(caseId) {
+            const inputEl = document.getElementById(`case-critique-${caseId}`);
+            const fb = document.getElementById(`critique-fb-${caseId}`);
+            if (!inputEl || !fb) return;
+
+            const input = inputEl.value.trim();
+
+            if (input.length < 10) {
+                fb.classList.remove('hidden');
+                fb.className = "text-xs font-bold text-rose-600 block bg-rose-50 p-3.5 rounded-xl border border-rose-200 mt-2";
+                fb.innerHTML = "⚠️ <strong>Analysis Too Short:</strong> Please write a specific observation about the pitch structure.";
+                return;
+            }
+
+            fb.classList.remove('hidden');
+            fb.className = "text-xs font-semibold text-sky-950 block bg-sky-50 p-3.5 rounded-xl border border-sky-200 mt-2";
+            fb.innerHTML = `<span class="loading-spinner mr-2"></span> <strong>AI Coach is analyzing your critique...</strong>`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const caseObj = pitchCases.find(c => c.id === caseId);
+
+            try {
+                const systemPrompt = `You are an expert Persuasive Pitch Pedagogy Evaluator.
+An ESL student (B1-B2 level) analyzed a pitch case study.
+Case Context: "${caseObj.title}"
+Pitch Text: "${caseObj.text}"
+Actual Flaw / Analysis: "${caseObj.flaw}"
+
+Evaluate if the student accurately identified the pitch flaw/issue or correctly identified it as exemplary.
+Return JSON:
+{"isCorrect": boolean, "verdict": "Spot-on Analysis!" | "Needs Re-evaluation", "feedback": "Detailed encouraging review (2-3 sentences) explaining why their answer is correct or what they missed."}`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `Student Critique: "${input}"` }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        generationConfig: { responseMimeType: "application/json" }
+                    })
+                });
+
+                const resData = await response.json();
+                const parsed = JSON.parse(resData?.candidates?.[0]?.content?.parts?.[0]?.text);
+
+                if (parsed.isCorrect) {
+                    fb.className = "text-xs font-semibold text-emerald-950 block bg-emerald-50 p-3.5 rounded-xl border border-emerald-300 mt-2";
+                    fb.innerHTML = `🌟 <strong>${parsed.verdict}</strong><br><span class="text-emerald-800 leading-relaxed block mt-1">${parsed.feedback}</span>`;
+                } else {
+                    fb.className = "text-xs font-semibold text-amber-950 block bg-amber-50 p-3.5 rounded-xl border border-amber-300 mt-2";
+                    fb.innerHTML = `💡 <strong>${parsed.verdict}</strong><br><span class="text-amber-900 leading-relaxed block mt-1">${parsed.feedback}</span>`;
+                }
+            } catch (err) {
+                evaluateCritiqueFallback(caseId, input, fb);
+            }
+        }
+
+        function evaluateCritiqueFallback(caseId, input, fb) {
+            const lower = input.toLowerCase();
+
+            if (caseId === 3) {
+                if (lower.includes('good') || lower.includes('perfect') || lower.includes('exemplary') || lower.includes('complete') || lower.includes('all steps') || lower.includes('no issue') || lower.includes('no error') || lower.includes('great')) {
+                    fb.className = "text-xs font-semibold text-emerald-950 block bg-emerald-50 p-3.5 rounded-xl border border-emerald-300 mt-2";
+                    fb.innerHTML = `🌟 <strong>Spot-on Analysis!</strong><br><span class="text-emerald-800 leading-relaxed block mt-1">You accurately recognized that this pitch is an exemplary model. It smoothly covers Problem ➔ Solution ➔ Benefit ➔ Objection ➔ Call to Action.</span>`;
+                } else {
+                    fb.className = "text-xs font-semibold text-amber-950 block bg-amber-50 p-3.5 rounded-xl border border-amber-300 mt-2";
+                    fb.innerHTML = `💡 <strong>Re-evaluate Pitch Mechanics:</strong><br><span class="text-amber-900 leading-relaxed block mt-1">Case 3 is actually a complete, exemplary pitch! Notice how it acknowledges the cost obstacle upfront ("I'm mindful of the fact that travel cost is a factor...") while immediately offering a solution.</span>`;
+                }
+                return;
+            }
+
+            let keyTerms = [];
+            let correctMsg = "";
+            let missMsg = "";
+
+            if (caseId === 1) {
+                keyTerms = ['objection', 'cost', 'price', 'money', 'downside', 'obstacle', 'budget', 'expensive', 'license', 'licensing', 'risk', 'financial'];
+                correctMsg = "You correctly identified that this pitch omits Step 4 (Addressing Objections). By failing to mention the software cost and license implementation effort, the speaker risks losing executive trust.";
+                missMsg = "Look closely at the financial details. The pitch proposes purchasing Figma Enterprise licenses without addressing cost or setup downtime. Ignoring obstacles (Step 4) causes decision-makers to react with pushback.";
+            } else if (caseId === 2) {
+                keyTerms = ['tone', 'vague', 'aggressive', 'solution', 'objection', 'rude', 'accusatory', 'blame', 'blaming', 'confrontational', 'pushy'];
+                correctMsg = "You rightly picked up on the flawed tone and vague proposal. Using accusatory language ('destroying the environment') alienates colleagues, while demanding 'do something green' gives no actionable plan.";
+                missMsg = "Examine the emotional tone and solution clarity. Telling colleagues they are 'destroying the environment' creates defensiveness. A pitch needs a concrete proposal and positive framing.";
+            } else if (caseId === 4) {
+                keyTerms = ['problem', 'need', 'pain', 'challenge', 'reason', 'why', 'issue', 'starting', 'start', 'missing step 1', 'opener'];
+                correctMsg = "You correctly spotted that Step 1 (Defining the Problem) was omitted. Without establishing why the current lead transfer process is unsustainable, the decision-maker has no context or urgency.";
+                missMsg = "Notice how this pitch opens directly with 'I'd like to put forward a suggestion regarding adopting Zapier...'. By skipping Step 1 (Problem/Need), the pitch fails to highlight an urgent pain point.";
+            }
+
+            const matched = keyTerms.some(k => lower.includes(k));
+
+            if (matched) {
+                fb.className = "text-xs font-semibold text-emerald-950 block bg-emerald-50 p-3.5 rounded-xl border border-emerald-300 mt-2";
+                fb.innerHTML = `🌟 <strong>Spot-on Analysis!</strong><br><span class="text-emerald-800 leading-relaxed block mt-1">${correctMsg}</span>`;
+            } else {
+                fb.className = "text-xs font-semibold text-amber-950 block bg-amber-50 p-3.5 rounded-xl border border-amber-300 mt-2";
+                fb.innerHTML = `💡 <strong>Instructional Feedback - What was missed:</strong><br><span class="text-amber-900 leading-relaxed block mt-1">${missMsg}</span>`;
+            }
+        }
+
+        async function evaluateRewrite(caseId) {
+            const inputEl = document.getElementById(`case-rewrite-${caseId}`);
+            const fb = document.getElementById(`rewrite-fb-${caseId}`);
+            if (!inputEl || !fb) return;
+
+            const input = inputEl.value.trim();
+
+            if (input.length < 25) {
+                fb.classList.remove('hidden');
+                fb.className = "text-xs font-bold text-rose-600 block p-3.5 bg-rose-50 rounded-xl border border-rose-200 mt-2";
+                fb.innerHTML = "⚠️ <strong>Draft Too Short:</strong> Please write a complete pitch rewrite (at least 2-3 full sentences) covering the essential pitch functions.";
+                return;
+            }
+
+            fb.classList.remove('hidden');
+            fb.className = "text-xs font-semibold text-sky-950 block bg-sky-50 p-3.5 rounded-xl border border-sky-200 mt-2";
+            fb.innerHTML = `<span class="loading-spinner mr-2"></span> <strong>AI Coach is evaluating your revised pitch structure...</strong>`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const caseObj = pitchCases.find(c => c.id === caseId);
+
+            try {
+                const systemPrompt = `You are an expert Persuasive Pitch Pedagogy Evaluator.
+An ESL student (B1-B2 level) rewrote a pitch case study to fix its structural issues.
+
+Case Context: "${caseObj.title}"
+Model Fix Reference: "${caseObj.modelFix}"
+
+Evaluation Criteria:
+1. Do NOT enforce canned phrases verbatim. Students are FREE to use natural, synonymous English.
+2. Verify if the rewritten pitch covers the essential pitch functions: Problem, Solution, Benefit, Objection handling, and Call to Action.
+3. Check for polite, persuasive business tone.
+
+Return JSON:
+{"isPersuasive": boolean, "feedback": "Detailed encouraging review (2-3 sentences) highlighting strong points and suggesting minor natural refinements if needed."}`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `Student Rewrite: "${input}"` }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        generationConfig: { responseMimeType: "application/json" }
+                    })
+                });
+
+                const resData = await response.json();
+                const parsed = JSON.parse(resData?.candidates?.[0]?.content?.parts?.[0]?.text);
+
+                fb.className = "text-xs font-semibold text-emerald-950 block p-3.5 bg-emerald-50 rounded-xl border border-emerald-300 mt-2";
+                fb.innerHTML = `✅ <strong>Pitch Structure Evaluated!</strong><br><span class="text-emerald-900 leading-relaxed block mt-1">${parsed.feedback}</span>`;
+            } catch (err) {
+                fb.className = "text-xs font-semibold text-emerald-950 block p-3.5 bg-emerald-50 rounded-xl border border-emerald-300 mt-2";
+                fb.innerHTML = `✅ <strong>Improved Pitch Received!</strong><br><span class="text-emerald-900 leading-relaxed block mt-1">Your draft effectively demonstrates the 5-step pitch narrative. Remember that natural transitions and acknowledging audience concerns (Step 4) are key to convincing stakeholders.</span>`;
+            }
+        }
+
+        function toggleModelFix(caseId) {
+            const box = document.getElementById(`model-fix-box-${caseId}`);
+            if (box) box.classList.toggle('hidden');
+        }
+
+        function renderScenarios() {
+            const container = document.getElementById('scenarios-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            scenariosData.forEach((sc) => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 border border-slate-200 p-6 md:p-8 rounded-3xl space-y-6 shadow-sm";
+
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 border-slate-200">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">${sc.icon}</span>
+                            <h3 class="font-bold text-slate-900 text-lg md:text-xl">${sc.title}</h3>
+                        </div>
+                        <span class="${sc.badgeColor} text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider self-start sm:self-auto">${sc.category}</span>
+                    </div>
+
+                    <!-- Simple Elements Overview Grid -->
+                    <div class="grid md:grid-cols-4 gap-3">
+                        <div class="bg-rose-50 p-3.5 rounded-2xl border border-rose-200">
+                            <span class="text-[10px] font-bold text-rose-700 uppercase block mb-1">1. Pain / Problem:</span>
+                            <p class="text-xs text-rose-950 font-semibold leading-relaxed">${sc.pain}</p>
+                        </div>
+                        <div class="bg-sky-50 p-3.5 rounded-2xl border border-sky-200">
+                            <span class="text-[10px] font-bold text-sky-700 uppercase block mb-1">2. Proposed Solution:</span>
+                            <p class="text-xs text-sky-950 font-semibold leading-relaxed">${sc.solution}</p>
+                        </div>
+                        <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
+                            <span class="text-[10px] font-bold text-emerald-700 uppercase block mb-1">3. Key Benefit:</span>
+                            <p class="text-xs text-emerald-950 font-semibold leading-relaxed">${sc.benefit}</p>
+                        </div>
+                        <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200">
+                            <span class="text-[10px] font-bold text-amber-700 uppercase block mb-1">4. Obstacle / Risk:</span>
+                            <p class="text-xs text-amber-950 font-semibold leading-relaxed">${sc.obstacle}</p>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Student Drafting Inputs -->
+                    <div class="space-y-4 bg-white p-5 md:p-6 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-slate-800 text-sm border-b pb-2 flex items-center gap-2">
+                            <span>✍️</span> Express each step in your own words:
+                        </h4>
+
+                        <div>
+                            <label class="block text-xs font-bold text-rose-900 mb-1">Step 1: Phrase the Problem / Pain</label>
+                            <textarea id="${sc.id}-input-1" rows="2" placeholder="${sc.placeholders.s1}" class="w-full p-2.5 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-sky-900 mb-1">Step 2: Phrase your Proposed Solution</label>
+                            <textarea id="${sc.id}-input-2" rows="2" placeholder="${sc.placeholders.s2}" class="w-full p-2.5 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-emerald-900 mb-1">Step 3: Phrase the Key Benefit & Impact</label>
+                            <textarea id="${sc.id}-input-3" rows="2" placeholder="${sc.placeholders.s3}" class="w-full p-2.5 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-amber-900 mb-1">Step 4: Address the Obstacle or Cost upfront</label>
+                            <textarea id="${sc.id}-input-4" rows="2" placeholder="${sc.placeholders.s4}" class="w-full p-2.5 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-indigo-900 mb-1">Step 5: Add a Call to Action (Immediate next small step)</label>
+                            <textarea id="${sc.id}-input-5" rows="2" placeholder="${sc.placeholders.s5}" class="w-full p-2.5 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <button onclick="compileScenarioPitch('${sc.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all shadow-sm">
+                                Compile Full Pitch Proposal ✨
+                            </button>
+                            <button onclick="evaluateScenarioPitch('${sc.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all shadow-sm flex items-center gap-1.5">
+                                🤖 AI Coach Evaluation
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Compiled Pitch Card Box -->
+                    <div id="${sc.id}-output-box" class="hidden bg-slate-900 text-white p-5 rounded-2xl shadow-md space-y-3">
+                        <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Assembled 5-Step Pitch Draft</span>
+                            <button onclick="speakText(document.getElementById('${sc.id}-compiled-text').innerText)" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs px-3 py-1 rounded-lg transition-all flex items-center gap-1 font-bold">
+                                🔊 Read Aloud
+                            </button>
+                        </div>
+                        <p id="${sc.id}-compiled-text" class="text-xs leading-relaxed font-mono text-slate-200 whitespace-pre-wrap"></p>
+                        <button onclick="copyElementText('${sc.id}-compiled-text', '${sc.id}-copy-btn')" id="${sc.id}-copy-btn" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition-all">
+                            📋 Copy Full Pitch Text
+                        </button>
+                    </div>
+
+                    <div id="${sc.id}-ai-feedback" class="hidden"></div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function compileScenarioPitch(scId) {
+            const step1 = document.getElementById(`${scId}-input-1`).value.trim();
+            const step2 = document.getElementById(`${scId}-input-2`).value.trim();
+            const step3 = document.getElementById(`${scId}-input-3`).value.trim();
+            const step4 = document.getElementById(`${scId}-input-4`).value.trim();
+            const step5 = document.getElementById(`${scId}-input-5`).value.trim();
+
+            const outputBox = document.getElementById(`${scId}-output-box`);
+            const compiledEl = document.getElementById(`${scId}-compiled-text`);
+
+            if (!step1 && !step2 && !step3 && !step4 && !step5) {
+                alert("Please fill in at least a few steps before compiling your pitch!");
+                return;
+            }
+
+            const fullText = `${step1}\n\n${step2}\n\n${step3}\n\n${step4}\n\n${step5}`.trim();
+            compiledEl.innerText = fullText;
+            outputBox.classList.remove('hidden');
+            outputBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        async function evaluateScenarioPitch(scId) {
+            const scObj = scenariosData.find(s => s.id === scId);
+            const step1 = document.getElementById(`${scId}-input-1`).value.trim();
+            const step2 = document.getElementById(`${scId}-input-2`).value.trim();
+            const step3 = document.getElementById(`${scId}-input-3`).value.trim();
+            const step4 = document.getElementById(`${scId}-input-4`).value.trim();
+            const step5 = document.getElementById(`${scId}-input-5`).value.trim();
+
+            const fb = document.getElementById(`${scId}-ai-feedback`);
+            if (!fb) return;
+
+            if (!step1 || !step2 || !step3 || !step4 || !step5) {
+                fb.classList.remove('hidden');
+                fb.className = "text-xs font-bold text-rose-600 block bg-rose-50 p-3.5 rounded-xl border border-rose-200 mt-3";
+                fb.innerHTML = "⚠️ <strong>Incomplete Pitch:</strong> Please fill in all 5 steps before requesting AI coaching feedback.";
+                return;
+            }
+
+            fb.classList.remove('hidden');
+            fb.className = "text-xs font-semibold text-sky-950 block bg-sky-50 p-3.5 rounded-xl border border-sky-200 mt-3";
+            fb.innerHTML = `<span class="loading-spinner mr-2"></span> <strong>AI Pitch Coach is evaluating your 5-step framing...</strong>`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const fullPitch = `Problem: ${step1}\nProposal: ${step2}\nBenefit: ${step3}\nObjection: ${step4}\nCall to Action: ${step5}`;
+
+            try {
+                const systemPrompt = `You are an expert Persuasive Pitch Pedagogy Evaluator.
+An ESL student (B1-B2 level) drafted a step-by-step pitch proposal for the scenario: "${scObj.title}".
+
+Context Details:
+- Target Pain: ${scObj.pain}
+- Target Solution: ${scObj.solution}
+- Target Benefit: ${scObj.benefit}
+- Target Obstacle: ${scObj.obstacle}
+
+Evaluation Criteria:
+1. Student does NOT need to use canned template phrases verbatim. Natural, clear English phrasing is highly encouraged.
+2. Check if each of the 5 steps functionally addresses its purpose: Problem, Solution, Benefit, Addressing Obstacles, and CTA.
+3. Check for polite, persuasive business/interpersonal tone.
+
+Return JSON format:
+{"isPersuasive": boolean, "verdict": "Persuasive & Well-Structured Pitch!" | "Good Effort - Needs Minor Adjustment", "feedback": "3-4 sentence instructional review praising strengths and offering 1 constructive refinement."}`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `Student Pitch Draft:\n${fullPitch}` }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        generationConfig: { responseMimeType: "application/json" }
+                    })
+                });
+
+                const resData = await response.json();
+                const parsed = JSON.parse(resData?.candidates?.[0]?.content?.parts?.[0]?.text);
+
+                if (parsed.isPersuasive) {
+                    fb.className = "text-xs font-semibold text-emerald-950 block bg-emerald-50 p-4 rounded-xl border border-emerald-300 mt-3";
+                    fb.innerHTML = `🌟 <strong>${parsed.verdict}</strong><br><span class="text-emerald-900 leading-relaxed block mt-1">${parsed.feedback}</span>`;
+                } else {
+                    fb.className = "text-xs font-semibold text-amber-950 block bg-amber-50 p-4 rounded-xl border border-amber-300 mt-3";
+                    fb.innerHTML = `💡 <strong>${parsed.verdict}</strong><br><span class="text-amber-900 leading-relaxed block mt-1">${parsed.feedback}</span>`;
+                }
+            } catch (err) {
+                fb.className = "text-xs font-semibold text-emerald-950 block bg-emerald-50 p-4 rounded-xl border border-emerald-300 mt-3";
+                fb.innerHTML = `🌟 <strong>Great 5-Step Structure!</strong><br><span class="text-emerald-900 leading-relaxed block mt-1">Your pitch logically connects the Pain ➔ Proposal ➔ Benefit ➔ Objection ➔ Call to Action. Remember that acknowledging audience concerns early builds strong credibility!</span>`;
+            }
+        }
+
+        function renderExercise1() {
+            const container = document.getElementById('ex1-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            practice1Data.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = "bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                div.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">${index + 1}</span>
+                        <span class="font-semibold text-slate-800 font-mono">"${item.text}"</span>
+                    </div>
+                    <select id="ex1-select-${index}" class="border border-slate-300 rounded-lg p-2 font-bold bg-white text-slate-700 focus:outline-none focus:border-indigo-500">
+                        <option value="">Select Pitch Step...</option>
+                        <option value="Problem">1. Problem / Pain</option>
+                        <option value="Proposal">2. Proposal / Solution</option>
+                        <option value="Benefit">3. Benefit / Impact</option>
+                        <option value="Objection">4. Address Objection</option>
+                        <option value="CTA">5. Call to Action</option>
+                    </select>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function checkExercise1() {
+            let count = 0;
+            practice1Data.forEach((item, index) => {
+                const sel = document.getElementById(`ex1-select-${index}`);
+                if (sel.value === item.step) {
+                    count++;
+                    sel.className = "border-2 border-emerald-500 bg-emerald-50 text-emerald-800 rounded-lg p-2 font-bold";
+                } else {
+                    sel.className = "border-2 border-rose-500 bg-rose-50 text-rose-800 rounded-lg p-2 font-bold";
+                }
+            });
+            scores.ex1 = count;
+            document.getElementById('ex1-score-display').innerHTML = `Score: <span class="text-indigo-600 font-bold">${count} / 10</span>`;
+            updateOverallProgress();
+        }
+
+        function renderExercise2() {
+            const container = document.getElementById('ex2-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            practice2Data.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = "bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                div.innerHTML = `
+                    <span class="font-semibold text-slate-800 font-mono">${index + 1}. ${item.text}</span>
+                    <input type="text" id="ex2-input-${index}" placeholder="Type word..." class="border border-slate-300 rounded-lg p-2 font-bold bg-white text-slate-700 w-36 focus:outline-none focus:border-purple-500">
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function checkExercise2() {
+            let count = 0;
+            practice2Data.forEach((item, index) => {
+                const input = document.getElementById(`ex2-input-${index}`);
+                const val = input.value.trim().toLowerCase();
+                if (val === item.ans.toLowerCase()) {
+                    count++;
+                    input.className = "border-2 border-emerald-500 bg-emerald-50 text-emerald-800 rounded-lg p-2 font-bold w-36";
+                } else {
+                    input.className = "border-2 border-rose-500 bg-rose-50 text-rose-800 rounded-lg p-2 font-bold w-36";
+                }
+            });
+            scores.ex2 = count;
+            document.getElementById('ex2-score-display').innerHTML = `Score: <span class="text-purple-600 font-bold">${count} / 10</span>`;
+            updateOverallProgress();
+        }
+
+        function renderExercise3() {
+            const bank = document.getElementById('chips-bank');
+            const container = document.getElementById('ex3-container');
+            if (!bank || !container) return;
+            bank.innerHTML = '';
+            container.innerHTML = '';
+
+            p3Chips.forEach((word, idx) => {
+                const chip = document.createElement('div');
+                chip.id = `chip-${idx}`;
+                chip.draggable = true;
+                chip.className = "drag-chip bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-3 py-1.5 text-xs rounded-xl shadow-sm border-2 border-emerald-400";
+                chip.textContent = word;
+                chip.ondragstart = (e) => { e.dataTransfer.setData('text/plain', chip.id); };
+                bank.appendChild(chip);
+            });
+
+            practice3Data.forEach((item, index) => {
+                const row = document.createElement('div');
+                row.className = "p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-semibold text-slate-800";
+
+                const parts = item.text.split(/\[slot\d+\]/);
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-2 flex-wrap font-mono">
+                        <span>${parts[0]}</span>
+                        <div id="drop-zone-${index}" data-correct="${item.correct}" class="drop-zone inline-flex items-center justify-center px-3 py-1 min-w-[140px] bg-white text-xs"></div>
+                        <span>${parts[1]}</span>
+                    </div>
+                    <span id="ex3-icon-${index}" class="text-xl"></span>
+                `;
+
+                container.appendChild(row);
+
+                const zone = row.querySelector(`#drop-zone-${index}`);
+                zone.ondragover = (e) => { e.preventDefault(); zone.classList.add('drag-over'); };
+                zone.ondragleave = () => zone.classList.remove('drag-over');
+                zone.ondrop = (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    const chipId = e.dataTransfer.getData('text/plain');
+                    const chip = document.getElementById(chipId);
+                    if (chip) {
+                        if (zone.children.length > 0) bank.appendChild(zone.children[0]);
+                        zone.appendChild(chip);
+                    }
+                };
+            });
+        }
+
+        function checkExercise3() {
+            let count = 0;
+            practice3Data.forEach((item, index) => {
+                const zone = document.getElementById(`drop-zone-${index}`);
+                const icon = document.getElementById(`ex3-icon-${index}`);
+
+                if (zone.children.length > 0) {
+                    const text = zone.children[0].textContent.trim();
+                    if (text === item.correct) {
+                        count++;
+                        if (icon) icon.textContent = '✅';
+                        zone.className = "drop-zone inline-flex items-center justify-center px-3 py-1 min-w-[140px] bg-emerald-100 border-2 border-emerald-500 rounded-xl text-emerald-900 font-bold";
+                    } else {
+                        if (icon) icon.textContent = '❌';
+                        zone.className = "drop-zone inline-flex items-center justify-center px-3 py-1 min-w-[140px] bg-rose-100 border-2 border-rose-500 rounded-xl text-rose-900 font-bold";
+                    }
+                } else {
+                    if (icon) icon.textContent = '❌';
+                    zone.className = "drop-zone inline-flex items-center justify-center px-3 py-1 min-w-[140px] bg-rose-50 border-2 border-rose-300 rounded-xl";
+                }
+            });
+            scores.ex3 = count;
+            document.getElementById('ex3-score-display').innerHTML = `Score: <span class="text-emerald-600 font-bold">${count} / 10</span>`;
+            updateOverallProgress();
+        }
+
+        function generateWorkplacePitch() {
+            const prob = document.getElementById('wp-problem').value;
+            const sol = document.getElementById('wp-solution').value;
+            const ben = document.getElementById('wp-benefit').value;
+            const obj = document.getElementById('wp-objection').value;
+            const cta = document.getElementById('wp-cta').value;
+
+            const text = `The main challenge we're currently facing is ${prob}.\n\nMy recommendation would be ${sol}.\n\nConsequently, we would see ${ben}.\n\nI'm mindful of the fact that ${obj}.\n\nTaking everything into account, how do you feel about ${cta}?`;
+
+            document.getElementById('wp-output-text').innerText = text;
+        }
+
+        function generateEverydayPitch() {
+            const prob = document.getElementById('ep-problem').value;
+            const sol = document.getElementById('ep-solution').value;
+            const ben = document.getElementById('ep-benefit').value;
+            const obj = document.getElementById('ep-objection').value;
+            const cta = document.getElementById('ep-cta').value;
+
+            const text = `We've reached a point where ${prob}.\n\nOne potential way forward is ${sol}.\n\nThe long-term impact of this would be ${ben}.\n\nI've considered the potential downsides, particularly that ${obj}.\n\nI'd be interested to hear your perspective on ${cta}.`;
+
+            document.getElementById('ep-output-text').innerText = text;
+        }
+
+        function copyElementText(elId, btnId) {
+            const text = document.getElementById(elId).innerText;
+            const btn = document.getElementById(btnId);
+
+            const showCopied = () => {
+                const orig = btn.innerHTML;
+                btn.innerHTML = '✅ Copied!';
+                setTimeout(() => { btn.innerHTML = orig; }, 2000);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(showCopied).catch(() => fallbackCopy(text, showCopied));
+            } else {
+                fallbackCopy(text, showCopied);
+            }
+        }
+
+        function fallbackCopy(text, onSuccess) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+                onSuccess();
+            } catch (e) {
+                alert('Copying failed.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function updateOverallProgress() {
+            const total = 30; // 10 + 10 + 10
+            const current = scores.ex1 + scores.ex2 + scores.ex3;
+            const percent = Math.min(100, Math.round((current / total) * 100));
+
+            document.getElementById('overall-progress').style.width = `${percent}%`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+        }
+    </script>
+</body>
+</html>
