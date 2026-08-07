@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Used To, Be Used To & Get Used To Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active { border-b-4 border-emerald-500 text-emerald-700 font-semibold; }
+        .grammar-container h2 { margin-top: 2rem; margin-bottom: 1rem; font-size: 1.75rem; font-weight: 800; color: #111827; border-left: 6px solid #10b981; padding-left: 1rem; background: #f9fafb; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .grammar-container h3 { margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.35rem; font-weight: 700; color: #374151; display: flex; align-items: center; }
+        .grammar-container h3::before { content: "→"; margin-right: 0.5rem; color: #10b981; }
+        .grammar-container table { width: 100%; margin-bottom: 1.5rem; border-collapse: collapse; overflow: hidden; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .grammar-container th { background-color: #f3f4f6; color: #111827; font-weight: 700; border: 1px solid #d1d5db; padding: 0.75rem; text-align: left; }
+        .grammar-container td { border: 1px solid #d1d5db; padding: 0.75rem; text-align: left; background-color: white; }
+        .exercise-item { margin-bottom: 1rem; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #e5e7eb; }
+        .ex-input { border: 1px solid #d1d5db; border-radius: 0.375rem; padding: 0.3rem 0.6rem; width: 220px; margin: 0 0.5rem; transition: all 0.2s; }
+        .ex-wide { width: 100% !important; max-width: 500px; margin-top: 0.5rem; display: block; }
+        .ex-select { margin: 0 0.25rem; display: inline-block; vertical-align: middle; border: 1px solid #d1d5db; border-radius: 0.375rem; padding: 0.3rem 0.6rem; }
+        .ex-input.correct, .ex-select.correct { border-color: #10b981; background-color: #ecfdf5; }
+        .ex-input.incorrect, .ex-select.incorrect { border-color: #ef4444; background-color: #fef2f2; }
+        .ex-input.revealed, .ex-select.revealed { border-color: #3b82f6; background-color: #eff6ff; font-weight: 600; color: #1e40af; }
+        .justification { margin-top: 0.5rem; font-size: 0.875rem; color: #4b5563; padding-left: 1rem; border-left: 3px solid #6ee7b7; display: none; }
+        .control-btn { padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 600; transition: background-color 0.2s; margin-right: 0.5rem; color: white; margin-bottom: 0.5rem; }
+        .btn-check { background-color: #10b981; }
+        .btn-check:hover { background-color: #059669; }
+        .btn-show { background-color: #3b82f6; }
+        .btn-show:hover { background-color: #2563eb; }
+        .btn-toggle { background-color: #8b5cf6; }
+        .btn-toggle:hover { background-color: #7c3aed; }
+        .btn-erase { background-color: #6b7280; }
+        .btn-erase:hover { background-color: #4b5563; }
+        ul.lesson-list { list-style-type: none; margin-left: 0.5rem; margin-bottom: 1.5rem; }
+        ul.lesson-list li { margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; }
+        ul.lesson-list li::before { content: "•"; position: absolute; left: 0; color: #10b981; font-weight: bold; font-size: 1.2rem; }
+        
+        .hl-emerald { color: #059669; font-weight: 800; text-decoration: underline; }
+        .hl-blue { color: #2563eb; font-weight: 800; text-decoration: underline; }
+        .hl-violet { color: #7c3aed; font-weight: 700; }
+        .hl-amber { color: #d97706; font-weight: 800; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+        <header class="text-center mb-8 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <h1 class="text-4xl font-black text-gray-900 tracking-tight underline decoration-emerald-500">The "Used To" Trinity</h1>
+            <p class="text-emerald-600 font-bold text-lg mt-2 uppercase tracking-widest">Mastering Past Habits and New Adaptations</p>
+        </header>
+
+        <div class="mb-8 border-b-2 border-gray-200">
+            <nav class="flex -mb-0.5">
+                <button id="tab-summary" class="w-1/2 py-4 text-lg transition-all" onclick="switchTab('summary')">👨‍🏫 Grammar Lesson</button>
+                <button id="tab-exercises" class="w-1/2 py-4 text-lg transition-all" onclick="switchTab('exercises')">📝 Practice Exercises</button>
+            </nav>
+        </div>
+
+        <main id="content-area">
+            <section id="section-summary" class="bg-white p-8 rounded-xl shadow-lg grammar-container leading-relaxed">
+                <p class="text-lg mb-6 italic text-gray-600">"Hello everyone! Today we are looking at three structures that look almost identical but live in completely different worlds. One belongs to your past, and the others belong to how you feel right now. Let’s untangle them!"</p>
+
+                <h2 class="text-emerald-800">1. Used to + Base Form (Past Habits & States)</h2>
+                <p class="mb-4">We use <strong>used to</strong> to talk about things that were true in the past, but <strong>are not true anymore</strong>. It is a fantastic alternative to the Past Simple because it explicitly shows that the habit has stopped.</p>
+                
+                <p class="mb-4"><strong>The Formula:</strong> <span class="hl-violet">Subject + used to + Base Verb</span></p>
+                
+                <ul class="lesson-list">
+                    <li>I <u><span class="hl-emerald">used to live</span></u> in London, but now I live in Tokyo.</li>
+                    <li>She <u><span class="hl-emerald">used to smoke</span></u> a pack a day before she quit.</li>
+                    <li>They <u><span class="hl-emerald">used to be</span></u> best friends in high school.</li>
+                    <li>We <u><span class="hl-emerald">used to spend</span></u> every summer at my grandmother's house.</li>
+                    <li>He <u><span class="hl-emerald">used to have</span></u> long hair when he was in a rock band.</li>
+                </ul>
+
+                <h3>Wait, what about "Would"?</h3>
+                <p class="mb-4">At the B2 level, you need to know that <strong>Would + Base Form</strong> also describes past habits. However, there is a catch! <strong>Would</strong> only works for <strong>actions</strong>, never for <strong>states</strong> (being, having, knowing).</p>
+                
+                <p class="mb-4"><strong>Examples of "Would" for habits (Actions only):</strong></p>
+                <ul class="lesson-list">
+                    <li>Every morning, my dad <u><span class="hl-emerald">would wake up</span></u> at 5 AM and make coffee.</li>
+                    <li>When we were kids, we <u><span class="hl-emerald">would play</span></u> hide and seek until sunset.</li>
+                    <li>On Sundays, she <u><span class="hl-emerald">would visit</span></u> her aunt in the countryside.</li>
+                    <li>He <u><span class="hl-emerald">would often bring</span></u> flowers to his wife on Fridays.</li>
+                </ul>
+
+                <p class="mb-4"><strong>Why you CAN'T use "Would" for States:</strong></p>
+                <p class="mb-2 italic text-gray-700">Look at these mistakes! If it is a state verb, "would" sounds unnatural or completely wrong:</p>
+                <ul class="lesson-list">
+                    <li><span class="text-red-500 font-bold">WRONG:</span> <s class="text-gray-400">They would be very rich.</s> → <span class="text-green-600 font-bold">CORRECT:</span> They <strong>used to be</strong> very rich.</li>
+                    <li><span class="text-red-500 font-bold">WRONG:</span> <s class="text-gray-400">He would have a small car.</s> → <span class="text-green-600 font-bold">CORRECT:</span> He <strong>used to have</strong> a small car.</li>
+                    <li><span class="text-red-500 font-bold">WRONG:</span> <s class="text-gray-400">I would know the answer.</s> → <span class="text-green-600 font-bold">CORRECT:</span> I <strong>used to know</strong> the answer.</li>
+                    <li><span class="text-red-500 font-bold">WRONG:</span> <s class="text-gray-400">She would love that show.</s> → <span class="text-green-600 font-bold">CORRECT:</span> She <strong>used to love</strong> that show.</li>
+                </ul>
+
+                <p class="mb-4"><strong>The Comparison: Action vs. State</strong></p>
+                <table>
+                    <thead><tr><th>Verb Type</th><th>With "Used To" (OK)</th><th>With "Would" (NOT OK)</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Action (Play)</strong></td><td>I <span class="hl-emerald">used to play</span> tennis.</td><td>I <span class="hl-emerald">would play</span> tennis. (Same meaning!)</td></tr>
+                        <tr><td><strong>State (Be)</strong></td><td>I <span class="hl-emerald">used to be</span> shy.</td><td><span class="text-red-500 underline"><s>I would be shy.</s></span></td></tr>
+                        <tr><td><strong>State (Have)</strong></td><td>He <span class="hl-emerald">used to have</span> a car.</td><td><span class="text-red-500 underline"><s>He would have a car.</s></span></td></tr>
+                        <tr><td><strong>State (Like)</strong></td><td>She <span class="hl-emerald">used to like</span> jazz.</td><td><span class="text-red-500 underline"><s>She would like jazz.</s></span></td></tr>
+                    </tbody>
+                </table>
+
+                <h2 class="text-amber-800">Action vs. State: The Imperative Test</h2>
+                <p class="mb-4 italic">"How do I know if a verb is a state or an action? Simple! Try giving an order (the Imperative) to someone."</p>
+                
+                <p class="mb-4"><strong>1. State Verbs (Cannot be obeyed instantly):</strong></p>
+                <ul class="lesson-list">
+                    <li><strong>"Know the answer!"</strong> → You can't just <em>do</em> knowing. You either know it or you don't.</li>
+                    <li><strong>"Believe me!"</strong> → You can't force your brain to suddenly believe. It's a state of mind.</li>
+                    <li><strong>"Seem tired!"</strong> → You can't <em>do</em> seeming. It's an appearance.</li>
+                    <li><strong>"Love me!"</strong> → This is a classic. You can't force the state of love.</li>
+                </ul>
+
+                <p class="mb-4"><strong>2. Action Verbs (Can be obeyed instantly):</strong></p>
+                <ul class="lesson-list">
+                    <li><strong>"Run!"</strong> → You can physically start moving your legs.</li>
+                    <li><strong>"Eat your dinner!"</strong> → You can pick up a fork and start chewing.</li>
+                    <li><strong>"Write your name!"</strong> → You can take a pen and perform the action.</li>
+                    <li><strong>"Dance!"</strong> → You can start moving to the rhythm immediately.</li>
+                </ul>
+
+                <p class="mb-4"><strong>Be careful!</strong> Some verbs are like chameleons. They change meaning! <br> 
+                - "I <strong>have</strong> a car" (State - possession). <br> 
+                - "I'm <strong>having</strong> dinner" (Action - eating).</p>
+
+                <h2 class="text-blue-800">2. Be Used to vs. Get Used to</h2>
+                <p class="mb-4">Now we leave the past and look at <strong>familiarity</strong>. This structure looks like the others, but it is followed by a <span class="hl-violet">Noun</span> or a <span class="hl-violet">Verb-ING</span>.</p>
+                
+                <p class="mb-4"><strong>The Brazilian Parallel:</strong></p>
+                <ul class="lesson-list">
+                    <li><strong>Be used to:</strong> "Estar acostumado". (A state of being comfortable with something).</li>
+                    <li><strong>Get used to:</strong> "Acostumar-se". (The process of becoming comfortable).</li>
+                </ul>
+
+                <p class="mb-4"><strong>The Formula:</strong> <span class="hl-violet">Subject + be/get + used to + [Noun / -ING]</span></p>
+                <p class="mb-4">Why -ING? Because in this structure, "to" is a <strong>preposition</strong>, and as we learned in our previous lesson, prepositions are followed by Gerunds!</p>
+
+                <ul class="lesson-list">
+                    <li>I <u><span class="hl-blue">am used to the heat</span></u> in Brazil. (Familiar state).</li>
+                    <li>It took me six months to <u><span class="hl-blue">get used to driving</span></u> on the left. (The process).</li>
+                    <li>She <u><span class="hl-blue">isn't used to waking up</span></u> early yet.</li>
+                    <li>Don't worry, you'll <u><span class="hl-blue">get used to the noise</span></u> soon.</li>
+                </ul>
+            </section>
+
+            <section id="section-exercises" class="hidden space-y-12">
+                <!-- JS will render these -->
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const exData = {
+            ex1: {
+                title: "Task 1: Paraphrasing Past Habits (Used to)",
+                type: "input",
+                items: [
+                    { id: 1, sentence: "When I was younger, I lived in a small village. (Paraphrase using 'used to')<br>I ___ in a small village.", ans: "used to live", justification: "Use 'used to + base form' for past habits or states." },
+                    { id: 2, sentence: "She was a vegetarian, but now she eats meat.<br>She ___ a vegetarian.", ans: "used to be", justification: "'Used to be' describes a past state." },
+                    { id: 3, sentence: "Did you go to the cinema every weekend when you were a teen?<br>Did you ___ to the cinema every weekend?", ans: "use to go", justification: "In questions, 'did' takes the 'd' away: 'did you use to...'" },
+                    { id: 4, sentence: "I didn't like broccoli as a child.<br>I didn't ___ broccoli.", ans: "use to like", justification: "In negatives, 'didn't' takes the 'd' away." },
+                    { id: 5, sentence: "We played soccer in the street every afternoon.<br>We ___ soccer in the street.", ans: "used to play", justification: "Past habitual action." },
+                    { id: 6, sentence: "He had a lot of money, but he lost it all.<br>He ___ a lot of money.", ans: "used to have", justification: "Past state of possession." },
+                    { id: 7, sentence: "My grandfather smoked a pipe.<br>My grandfather ___ a pipe.", ans: "used to smoke", justification: "Past habit." },
+                    { id: 8, sentence: "There were many trees here before the construction.<br>There ___ many trees here.", ans: "used to be", justification: "Past state of existence." },
+                    { id: 9, sentence: "I spent my summers at the beach.<br>I ___ my summers at the beach.", ans: "used to spend", justification: "Past habitual action." },
+                    { id: 10, sentence: "She spoke French fluently, but she forgot it.<br>She ___ French fluently.", ans: "used to speak", justification: "Past habitual ability/action." },
+                    { id: 11, sentence: "He worked at a bank.<br>He ___ at a bank.", ans: "used to work", justification: "Past habitual state/action." },
+                    { id: 12, sentence: "They traveled to Europe every year.<br>They ___ to Europe every year.", ans: "used to travel", justification: "Past habitual action." }
+                ]
+            },
+            ex2: {
+                title: "Task 2: Familiarity (Be used to)",
+                type: "input",
+                items: [
+                    { id: 1, sentence: "Living in a big city is normal for me now.<br>I ___ in a big city.", ans: "am used to living", justification: "'Be used to' + -ing for current familiarity." },
+                    { id: 2, sentence: "The cold weather doesn't bother her anymore.<br>She ___ the cold weather.", ans: "is used to", justification: "Can be followed by a noun." },
+                    { id: 3, sentence: "Is the noise still an issue for you?<br>___ the noise?", ans: "Are you used to", justification: "Question form of 'be used to'." },
+                    { id: 4, sentence: "I don't find it strange to work at night anymore.<br>I ___ at night.", ans: "am used to working", justification: "'Be used to' + -ing." },
+                    { id: 5, sentence: "He thinks driving on the left is fine now.<br>He ___ on the left.", ans: "is used to driving", justification: "'Be used to' + -ing." },
+                    { id: 6, sentence: "She is comfortable with spicy food.<br>She ___ spicy food.", ans: "is used to", justification: "'Be used to' + noun." },
+                    { id: 7, sentence: "They aren't comfortable with the new software yet.<br>They ___ the new software yet.", ans: "aren't used to", justification: "Negative familiarity." },
+                    { id: 8, sentence: "I'm okay with waking up at 5 AM.<br>I ___ up at 5 AM.", ans: "am used to waking", justification: "Remember the -ing after the 'to'!" },
+                    { id: 9, sentence: "Is it normal for him to walk to work?<br>___ to work?", ans: "Is he used to walking", justification: "Question form + -ing." },
+                    { id: 10, sentence: "We are comfortable with this routine.<br>We ___ this routine.", ans: "are used to", justification: "Familiar state." },
+                    { id: 11, sentence: "Using a Mac is easy for her now.<br>She ___ a Mac.", ans: "is used to using", justification: "'Be used to' + -ing." },
+                    { id: 12, sentence: "I'm not bothered by the crowds.<br>I ___ the crowds.", ans: "am used to", justification: "Familiarity with a noun." }
+                ]
+            },
+            ex3: {
+                title: "Task 3: Adaptation (Get used to)",
+                type: "input",
+                items: [
+                    { id: 1, sentence: "I'm slowly becoming comfortable with the new schedule.<br>I am ___ the new schedule.", ans: "getting used to", justification: "'Get used to' shows the process of adaptation." },
+                    { id: 2, sentence: "It was hard, but she eventually became comfortable with the heat.<br>She eventually ___ the heat.", ans: "got used to", justification: "Past tense of the adaptation process." },
+                    { id: 3, sentence: "You will eventually think this is normal.<br>You will ___ it.", ans: "get used to", justification: "Future adaptation." },
+                    { id: 4, sentence: "I'm finding it easier to speak English every day.<br>I am ___ English every day.", ans: "getting used to speaking", justification: "'Get used to' + -ing." },
+                    { id: 5, sentence: "He is learning to live without a car.<br>He is ___ without a car.", ans: "getting used to living", justification: "'Get used to' + -ing." },
+                    { id: 6, sentence: "Did it take long to become comfortable with the culture?<br>Did you ___ the culture quickly?", ans: "get used to", justification: "Process in question form." },
+                    { id: 7, sentence: "I can't seem to become comfortable with this mattress.<br>I can't ___ this mattress.", ans: "get used to", justification: "Struggling with the process." },
+                    { id: 8, sentence: "We are adapting to the new rules.<br>We are ___ the new rules.", ans: "getting used to", justification: "Current process." },
+                    { id: 9, sentence: "She finally became comfortable with her new glasses.<br>She finally ___ her new glasses.", ans: "got used to", justification: "Completed process." },
+                    { id: 10, sentence: "Will you ever become comfortable with the commute?<br>Will you ever ___ the commute?", ans: "get used to", justification: "Future adaptation." },
+                    { id: 11, sentence: "I'm beginning to find the accent easier.<br>I am ___ the accent.", ans: "getting used to", justification: "Starting the process." },
+                    { id: 12, sentence: "They are adapting to living together.<br>They are ___ together.", ans: "getting used to living", justification: "Process + -ing." }
+                ]
+            },
+            ex4: {
+                title: "Task 4: Get vs. Be (Dropdown)",
+                type: "select",
+                items: [
+                    { id: 1, sentence: "It took me months to ___ used to the weather here.", options: ["be", "get"], ans: "get", justification: "'Get' is for the process/transition." },
+                    { id: 2, sentence: "I've lived here for 10 years, so I ___ used to the weather.", options: ["am", "get"], ans: "am", justification: "'Am' is for the completed state of familiarity." },
+                    { id: 3, sentence: "Are you ___ used to your new job yet?", options: ["being", "getting"], ans: "getting", justification: "Continuous process of adaptation." },
+                    { id: 4, sentence: "I don't think I'll ever ___ used to waking up so early.", options: ["be", "get"], ans: "get", justification: "Future process." },
+                    { id: 5, sentence: "She ___ used to the noise; she doesn't even hear it anymore.", options: ["is", "gets"], ans: "is", justification: "Current state of familiarity." },
+                    { id: 6, sentence: "Don't worry, you'll soon ___ used to it.", options: ["be", "get"], ans: "get", justification: "Future transition." },
+                    { id: 7, sentence: "We ___ already used to the routine.", options: ["are", "get"], ans: "are", justification: "Current state." },
+                    { id: 8, sentence: "He couldn't ___ used to the food in China.", options: ["be", "get"], ans: "get", justification: "Failed process." },
+                    { id: 9, sentence: "___ you used to the time difference yet?", options: ["Are", "Get"], ans: "Are", justification: "State question." },
+                    { id: 10, sentence: "I'm still ___ used to using this phone.", options: ["am", "getting"], ans: "getting", justification: "Ongoing process." },
+                    { id: 11, sentence: "They ___ used to the silence in the countryside now.", options: ["are", "get"], ans: "are", justification: "State of being." },
+                    { id: 12, sentence: "How long did it take you to ___ used to it?", options: ["be", "get"], ans: "get", justification: "Time for a process." }
+                ]
+            },
+            ex5: {
+                title: "Task 5: Mixed Familiarity Input",
+                type: "input",
+                items: [
+                    { id: 1, sentence: "I (be/get) ___ the cold because I grew up in Canada.", ans: "am used to", justification: "State of familiarity." },
+                    { id: 2, sentence: "You'll (be/get) ___ the new interface after a few days.", ans: "get used to", justification: "Process/Future." },
+                    { id: 3, sentence: "She (not/be) ___ people speaking so fast.", ans: "isn't used to", justification: "Current state (negative)." },
+                    { id: 4, sentence: "I'm (be/get) ___ my new glasses.", ans: "getting used to", justification: "Process (continuous)." },
+                    { id: 5, sentence: "We (be) ___ the traffic in this city.", ans: "are used to", justification: "Current state." },
+                    { id: 6, sentence: "He (get) ___ working from home last year.", ans: "got used to", justification: "Past process." },
+                    { id: 7, sentence: "They (not/get) ___ the rules yet.", ans: "haven't got used to", justification: "Process (present perfect)." },
+                    { id: 8, sentence: "Are you (be) ___ the pressure of the job?", ans: "used to", justification: "State in question." },
+                    { id: 9, sentence: "I (get) ___ drinking tea instead of coffee.", ans: "am getting used to", justification: "Process + -ing." },
+                    { id: 10, sentence: "She (be) ___ having a lot of responsibility.", ans: "is used to", justification: "State + -ing." },
+                    { id: 11, sentence: "Will they ever (get) ___ the local customs?", ans: "get used to", justification: "Future process." },
+                    { id: 12, sentence: "He finally (get) ___ the idea.", ans: "got used to", justification: "Past process." }
+                ]
+            },
+            ex6: {
+                title: "Task 6: The Ultimate Mix (Used to vs Be/Get Used to)",
+                type: "input",
+                items: [
+                    { id: 1, sentence: "I ___ (live) in a flat, but now I have a house.", ans: "used to live", justification: "Past habit/state." },
+                    { id: 2, sentence: "I'm ___ (live) in this house now.", ans: "used to living", justification: "Current familiarity." },
+                    { id: 3, sentence: "It was hard ___ (drive) on the left at first.", ans: "getting used to driving", justification: "Process of adaptation." },
+                    { id: 4, sentence: "She ___ (smoke), but she quit years ago.", ans: "used to smoke", justification: "Past habit." },
+                    { id: 5, sentence: "I'm not ___ (wake) up so early!", ans: "used to waking", justification: "Current familiarity (negative)." },
+                    { id: 6, sentence: "We ___ (go) to the same beach every year.", ans: "used to go", justification: "Past habit." },
+                    { id: 7, sentence: "He's slowly ___ (eat) healthier food.", ans: "getting used to eating", justification: "Process + -ing." },
+                    { id: 8, sentence: "They ___ (be) very poor when they were young.", ans: "used to be", justification: "Past state." },
+                    { id: 9, sentence: "___ (have) a lot of free time when you were a student?", ans: "Did you use to have", justification: "Past state question." },
+                    { id: 10, sentence: "I ___ (the noise) in this neighborhood.", ans: "am used to", justification: "Current familiarity (noun)." },
+                    { id: 11, sentence: "You'll ___ (wear) a uniform at the new school.", ans: "get used to wearing", justification: "Future process + -ing." },
+                    { id: 12, sentence: "We ___ (not / like) each other, but now we are friends.", ans: "didn't use to like", justification: "Past state (negative)." }
+                ]
+            },
+            ex7: {
+                title: "Task 7: Error Correction (20 Items)",
+                type: "input",
+                isCorrection: true,
+                items: [
+                    { id: 1, sentence: "I would have a cat when I was little.<br>___", ans: "used to have", justification: "'Would' cannot be used for state verbs like 'have'." },
+                    { id: 2, sentence: "I am used to wake up early.<br>___", ans: "waking", justification: "'Be used to' must be followed by -ing." },
+                    { id: 3, sentence: "It took me a month to get used to the cold.<br>___", ans: "Correct", justification: "Correct use of 'get used to' + noun." },
+                    { id: 4, sentence: "I didn't used to like jazz.<br>___", ans: "use", justification: "In negatives, remove the 'd' after 'didn't'." },
+                    { id: 5, sentence: "Every summer we would visit my cousins.<br>___", ans: "Correct", justification: "Correct use of 'would' for past actions." },
+                    { id: 6, sentence: "She is getting use to the new rules.<br>___", ans: "used", justification: "It's always 'used to', even in 'get used to'." },
+                    { id: 7, sentence: "Are you used to the traffic yet?<br>___", ans: "Correct", justification: "Correct question form." },
+                    { id: 8, sentence: "I would be very shy in school.<br>___", ans: "used to be", justification: "'Be' is a state verb; use 'used to'." },
+                    { id: 9, sentence: "He used to playing soccer every day.<br>___", ans: "play", justification: "'Used to' (past habit) takes the base form." },
+                    { id: 10, sentence: "I'm not used to have so much work.<br>___", ans: "having", justification: "Needs -ing after 'be used to'." },
+                    { id: 11, sentence: "We would often go for long walks.<br>___", ans: "Correct", justification: "Correct use of 'would' for actions." },
+                    { id: 12, sentence: "Did you used to live here?<br>___", ans: "use", justification: "In questions, remove the 'd' after 'did'." },
+                    { id: 13, sentence: "I'll never get used to the noise.<br>___", ans: "Correct", justification: "Correct future process." },
+                    { id: 14, sentence: "I used to knowing him well.<br>___", ans: "know", justification: "'Used to' (past state) takes base form." },
+                    { id: 15, sentence: "She would love that song when she was a kid.<br>___", ans: "used to love", justification: "'Love' is a state verb; use 'used to'." },
+                    { id: 16, sentence: "He is used to drive in the rain.<br>___", ans: "driving", justification: "Needs -ing." },
+                    { id: 17, sentence: "I used to can speak Spanish.<br>___", ans: "could / used to be able to", justification: "You can't use 'used to' with 'can'. Use 'could' or 'used to be able to'." },
+                    { id: 18, sentence: "I got used to the new software quickly.<br>___", ans: "Correct", justification: "Correct past process." },
+                    { id: 19, sentence: "They wouldn't have a car back then.<br>___", ans: "didn't use to have", justification: "'Have' is state; use 'used to'." },
+                    { id: 20, sentence: "Are you getting used to the heat?<br>___", ans: "Correct", justification: "Correct process question." }
+                ]
+            }
+        };
+
+        const justificationState = {};
+
+        function switchTab(activeTab) {
+            const summarySection = document.getElementById('section-summary');
+            const exercisesSection = document.getElementById('section-exercises');
+            const tabSummary = document.getElementById('tab-summary');
+            const tabExercises = document.getElementById('tab-exercises');
+            if (activeTab === 'summary') {
+                summarySection.classList.remove('hidden');
+                exercisesSection.classList.add('hidden');
+                tabSummary.classList.add('tab-active');
+                tabExercises.classList.remove('tab-active');
+            } else {
+                summarySection.classList.add('hidden');
+                exercisesSection.classList.remove('hidden');
+                tabSummary.classList.remove('tab-active');
+                tabExercises.classList.add('tab-active');
+            }
+        }
+
+        function clearFeedback(input) {
+            input.classList.remove('correct', 'incorrect', 'revealed');
+            const item = input.closest('.exercise-item');
+            if (item) {
+                const justification = item.querySelector('.justification');
+                if (justification && justificationState[input.closest('.exercise-container').id.replace('-container', '')] === false) {
+                    justification.style.display = 'none';
+                }
+            }
+        }
+
+        function checkAnswer(input, isRevealing = false, isJustificationVisible = false) {
+            const normalize = (str) => str ? str.toLowerCase().trim().replace(/['\s,.]/g, '') : "";
+            const correctAnswer = normalize(input.dataset.answer);
+            const userAnswer = normalize(input.value);
+            const item = input.closest('.exercise-item');
+            const justificationEl = item ? item.querySelector('.justification') : null;
+
+            input.classList.remove('correct', 'incorrect', 'revealed');
+            if (isRevealing) {
+                input.value = input.dataset.answer;
+                input.classList.add('revealed');
+            } else if (userAnswer === correctAnswer) {
+                input.classList.add('correct');
+            } else if (userAnswer !== "") {
+                input.classList.add('incorrect');
+            }
+            if (justificationEl) justificationEl.style.display = isJustificationVisible ? 'block' : 'none';
+        }
+
+        function checkExercise(exId, isRevealing = false) {
+            const container = document.getElementById(`${exId}-container`);
+            if (!container) return;
+            const isJustificationVisible = justificationState[exId];
+            container.querySelectorAll('.ex-input, .ex-select').forEach(input => {
+                checkAnswer(input, isRevealing, isJustificationVisible);
+            });
+        }
+
+        function eraseExercise(exId) {
+            const container = document.getElementById(`${exId}-container`);
+            if (!container) return;
+            container.querySelectorAll('.ex-input, .ex-select').forEach(input => {
+                input.value = '';
+                input.classList.remove('correct', 'incorrect', 'revealed');
+            });
+            container.querySelectorAll('.justification').forEach(el => el.style.display = 'none');
+            justificationState[exId] = false;
+        }
+
+        function toggleExerciseJustifications(exId) {
+            const container = document.getElementById(`${exId}-container`);
+            justificationState[exId] = !justificationState[exId];
+            const isVisible = justificationState[exId];
+            container.querySelectorAll('.justification').forEach(el => el.style.display = isVisible ? 'block' : 'none');
+        }
+
+        function controlExercise(exId, action) {
+            if (action === 'check') checkExercise(exId, false);
+            else if (action === 'show') checkExercise(exId, true);
+            else if (action === 'erase') eraseExercise(exId);
+            else if (action === 'toggle') toggleExerciseJustifications(exId);
+        }
+
+        function renderExercise(exKey) {
+            const data = exData[exKey];
+            const exercisesArea = document.getElementById('section-exercises');
+            if (!data) return;
+            
+            const wrapper = document.createElement('div');
+            wrapper.className = "bg-white p-6 rounded-xl shadow-md";
+            
+            let html = `<h2 class="text-xl font-bold mb-4 text-emerald-800">${data.title}</h2>`;
+            html += `<div id="${exKey}-container" class="exercise-container">`;
+            
+            data.items.forEach(item => {
+                let inputHtml;
+                if (data.type === 'select') {
+                    inputHtml = `<select class="ex-select" data-answer="${item.ans}" onchange="clearFeedback(this)">
+                        <option value="">Choose...</option>
+                        ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                    </select>`;
+                } else {
+                    const extraClass = data.isCorrection ? 'ex-wide' : '';
+                    inputHtml = `<input type="text" data-answer="${item.ans}" class="ex-input ${extraClass}" placeholder="Type answer here..." oninput="clearFeedback(this)">`;
+                }
+
+                const sentence = item.sentence.replace(/___/g, inputHtml);
+                html += `
+                <div class="exercise-item">
+                    <p>${item.id}. ${sentence}</p>
+                    <p class="justification">${item.justification}</p>
+                </div>`;
+            });
+
+            html += `</div>`;
+            html += `
+            <div class="mt-4 flex flex-wrap">
+                <button class="control-btn btn-check" onclick="controlExercise('${exKey}', 'check')">Check</button>
+                <button class="control-btn btn-show" onclick="controlExercise('${exKey}', 'show')">Show Answers</button>
+                <button class="control-btn btn-toggle" onclick="controlExercise('${exKey}', 'toggle')">Explanations</button>
+                <button class="control-btn btn-erase" onclick="controlExercise('${exKey}', 'erase')">Reset</button>
+            </div>`;
+            
+            wrapper.innerHTML = html;
+            exercisesArea.appendChild(wrapper);
+            justificationState[exKey] = false;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            Object.keys(exData).forEach(key => renderExercise(key));
+            switchTab('summary');
+        });
+    </script>
+</body>
+</html>
