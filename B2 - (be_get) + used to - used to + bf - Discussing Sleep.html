@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Lexis & Habitual Grammar Mastery Canvas (B1/B2)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .canvas-card {
+            background-color: #1e293b;
+            box-shadow: 0 10px 40px rgba(15, 23, 42, 0.6);
+            border-radius: 28px;
+        }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .chat-bubble-ai {
+            border-bottom-left-radius: 4px;
+        }
+        .chat-bubble-user {
+            border-bottom-right-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20 text-slate-100">
+
+    <header class="bg-gradient-to-r from-slate-950 via-indigo-950 to-purple-950 text-white py-8 px-6 shadow-2xl border-b border-indigo-900/40 mb-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="bg-indigo-500/20 text-indigo-300 text-xs font-bold px-3 py-1 rounded-full border border-indigo-500/30 uppercase tracking-widest">Level B1 / B2 English Mastery</span>
+                    <span class="bg-amber-500/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-500/30 uppercase tracking-widest">AI Interactive Studio</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold tracking-wide flex items-center gap-3">
+                    <span>🌙</span> Sleep Lexis & Habitual Grammar Canvas
+                </h1>
+                <p class="text-indigo-200/80 text-sm mt-1">Vocabulary of Sleep & Mastery of <em>used to</em>, <em>would</em> & <em>be/get used to</em></p>
+            </div>
+            <div class="flex items-center gap-4 bg-slate-900/80 px-6 py-3.5 rounded-2xl border border-indigo-500/20 shadow-inner backdrop-blur-md">
+                <span class="text-xs font-semibold tracking-wider uppercase text-indigo-300">Portfolio Score:</span>
+                <div class="w-36 bg-slate-800 h-3.5 rounded-full overflow-hidden p-0.5 border border-slate-700">
+                    <div id="overall-progress" class="bg-gradient-to-r from-amber-400 to-indigo-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <span id="progress-percent" class="text-base font-extrabold text-amber-300">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4">
+        
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8 justify-center">
+            <button onclick="switchTab('intro')" id="tab-intro" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 bg-indigo-600 text-white shadow-lg flex items-center gap-2 border border-indigo-500">
+                <span>📘</span> 1. Grammar & Lexis Guide
+            </button>
+            <button onclick="switchTab('studio')" id="tab-studio" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2 border border-slate-700">
+                <span>⚡</span> 2. AI Sleep Studio & Audio
+            </button>
+            <button onclick="switchTab('teacher')" id="tab-teacher" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2 border border-slate-700">
+                <span>👩‍🏫</span> 3. Guided Case Studies
+            </button>
+            <button onclick="switchTab('ex1')" id="tab-ex1" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2 border border-slate-700">
+                <span>📝</span> Ex 1 (15 MCQs)
+            </button>
+            <button onclick="switchTab('ex2')" id="tab-ex2" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2 border border-slate-700">
+                <span>🔍</span> Ex 2 (15 Spot Errors)
+            </button>
+            <button onclick="switchTab('ex3')" id="tab-ex3" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2 border border-slate-700">
+                <span>🧩</span> Ex 3 (15 Rephrasing)
+            </button>
+            <button onclick="switchTab('ex4')" id="tab-ex4" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2 border border-slate-700">
+                <span>🤖</span> Ex 4 (15 Free Writing)
+            </button>
+            <button onclick="switchTab('ex5')" id="tab-ex5" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-2 border border-slate-700">
+                <span>💬</span> Ex 5 (AI Roleplay Partner)
+            </button>
+        </div>
+
+        <!-- CANVAS WORKSPACE -->
+        <div class="canvas-card p-5 sm:p-8 md:p-10 min-h-[600px] border border-slate-800">
+
+            <div id="content-intro" class="tab-content block">
+                <div class="max-w-5xl mx-auto py-2">
+                    <div class="text-center mb-10">
+                        <span class="text-5xl">🛌</span>
+                        <h2 class="text-3xl font-bold text-amber-300 mt-4 mb-2">Sleep Lexis & Habitual Structures (B1/B2 Guide)</h2>
+                        <p class="text-slate-300 text-base max-w-3xl mx-auto">Master vocabulary describing sleep routines and scientific facts, alongside subtle grammar contrasts between past habits (<em>used to / would</em>) and developing familiarity (<em>be/get used to</em>).</p>
+                    </div>
+
+                    <!-- GRAMMAR SECTION 1: PAST HABITS VS STATES -->
+                    <div class="bg-slate-900 rounded-3xl p-6 md:p-8 mb-8 border border-indigo-900/60 shadow-lg">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="bg-indigo-500/20 p-2.5 rounded-xl text-2xl">⏳</span>
+                            <div>
+                                <h3 class="text-xl font-bold text-indigo-300">1. Past Habits vs Past States: "Used to" vs "Would"</h3>
+                                <p class="text-xs text-slate-400">Describing things that were true in the past but are not true anymore.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6 text-xs sm:text-sm">
+                            <div class="bg-slate-800/80 p-5 rounded-2xl border border-indigo-500/30 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="bg-indigo-500/30 text-indigo-200 font-bold px-3 py-1 rounded-lg text-xs uppercase">used to + infinitive</span>
+                                    <span class="text-emerald-400 font-bold text-xs">Actions & States</span>
+                                </div>
+                                <p class="text-slate-300 leading-relaxed">Use for <strong>past habits/repeated actions</strong> AND <strong>past states</strong> (feelings, possession, locations, opinions).</p>
+                                <div class="bg-slate-950 p-3 rounded-xl border border-slate-700 text-slate-200">
+                                    ✅ <em>"I <strong>used to suffer</strong> from insomnia when I worked night shifts."</em> (State)
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-xl border border-slate-700 text-slate-200">
+                                    ✅ <em>"When I was young, I <strong>used to sleepwalk</strong> during full moons."</em> (Repeated Action)
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-800/80 p-5 rounded-2xl border border-amber-500/30 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="bg-amber-500/30 text-amber-200 font-bold px-3 py-1 rounded-lg text-xs uppercase">would + base verb</span>
+                                    <span class="text-amber-400 font-bold text-xs">Repeated Actions ONLY</span>
+                                </div>
+                                <p class="text-slate-300 leading-relaxed">Use ONLY for <strong>past repeated routine actions</strong>. Never use "would" for past states (be, live, possess, feel)!</p>
+                                <div class="bg-slate-950 p-3 rounded-xl border border-slate-700 text-slate-200">
+                                    ✅ <em>"Every bedtime, my mother <strong>would read</strong> me a fairy tale."</em> (Action)
+                                </div>
+                                <div class="bg-rose-950/60 p-3 rounded-xl border border-rose-800/50 text-rose-200 font-medium">
+                                    ❌ <em>"I <s>would be</s> a light sleeper when I was a child."</em> ➔ Use <strong>used to be</strong>!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRAMMAR SECTION 2: BE / GET USED TO -->
+                    <div class="bg-slate-900 rounded-3xl p-6 md:p-8 mb-8 border border-purple-900/60 shadow-lg">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="bg-purple-500/20 p-2.5 rounded-xl text-2xl">🔄</span>
+                            <div>
+                                <h3 class="text-xl font-bold text-purple-300">2. Familiarity & Adaptation: "be used to" vs "get used to"</h3>
+                                <p class="text-xs text-slate-400">Always followed by a NOUN, PRONOUN, or VERB+-ING!</p>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6 text-xs sm:text-sm">
+                            <div class="bg-slate-800/80 p-5 rounded-2xl border border-purple-500/30 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="bg-purple-500/30 text-purple-200 font-bold px-3 py-1 rounded-lg text-xs uppercase">be used to + Noun / Verb-ing</span>
+                                    <span class="text-indigo-300 font-bold text-xs">A State (Already Normal)</span>
+                                </div>
+                                <p class="text-slate-300 leading-relaxed">You are accustomed to something. It is no longer new or strange to you.</p>
+                                <div class="bg-slate-950 p-3 rounded-xl border border-slate-700 text-slate-200">
+                                    ✅ <em>"I <strong>am used to sleeping</strong> with a thick duvet even in summer."</em>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-800/80 p-5 rounded-2xl border border-cyan-500/30 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="bg-cyan-500/30 text-cyan-200 font-bold px-3 py-1 rounded-lg text-xs uppercase">get used to + Noun / Verb-ing</span>
+                                    <span class="text-cyan-300 font-bold text-xs">A Process (Becoming Normal)</span>
+                                </div>
+                                <p class="text-slate-300 leading-relaxed">The process of becoming familiar with a new situation over time.</p>
+                                <div class="bg-slate-950 p-3 rounded-xl border border-slate-700 text-slate-200">
+                                    ✅ <em>"It took me two weeks to <strong>get used to changing</strong> time zones after flying."</em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLEEP LEXICON BANK -->
+                    <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 rounded-3xl p-6 md:p-8 border border-slate-700 shadow-xl mb-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="bg-amber-500/20 p-2.5 rounded-xl text-2xl">📖</span>
+                            <h3 class="text-xl font-bold text-amber-300">Sleep Vocabulary Bank (from Coursebook)</h3>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-amber-300 block text-base mb-1">sleep like a log</strong>
+                                <span class="text-slate-300">Sleep very deeply and soundly without waking up.</span>
+                            </div>
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-amber-300 block text-base mb-1">light sleeper</strong>
+                                <span class="text-slate-300">A person who wakes up easily at small sounds.</span>
+                            </div>
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-amber-300 block text-base mb-1">have a nap / post-lunch dip</strong>
+                                <span class="text-slate-300">Short sleep during daytime, often due to afternoon tiredness.</span>
+                            </div>
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-amber-300 block text-base mb-1">fast asleep</strong>
+                                <span class="text-slate-300">Completely asleep (deep sleep state).</span>
+                            </div>
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-amber-300 block text-base mb-1">duvet & blanket</strong>
+                                <span class="text-slate-300">Bed covers; duvets are thick/filled, blankets are woven.</span>
+                            </div>
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-amber-300 block text-base mb-1">insomnia & sleeping pills</strong>
+                                <span class="text-slate-300">Inability to sleep; medication taken to induce sedation.</span>
+                            </div>
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-amber-300 block text-base mb-1">oversleep</strong>
+                                <span class="text-slate-300">Sleep longer than intended and miss an alarm/event.</span>
+                            </div>
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-amber-300 block text-base mb-1">snore & yawn</strong>
+                                <span class="text-slate-300">Loud breathing while sleeping / opening mouth wide when tired.</span>
+                            </div>
+                            <div class="bg-slate-800/90 p-3.5 rounded-xl border border-slate-700">
+                                <strong class="text-amber-300 block text-base mb-1">jet lag</strong>
+                                <span class="text-slate-300">Tiredness from traveling across multiple time zones.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="switchTab('studio')" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold px-8 py-4 rounded-2xl shadow-xl transition-all transform hover:scale-105">
+                            Try AI Sleep Studio & Audio Studio ⚡
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-studio" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-8">
+                        <span class="text-5xl">⚡</span>
+                        <h2 class="text-3xl font-bold text-slate-100 mt-2 mb-1">AI Sleep Studio & Audio Transformer</h2>
+                        <p class="text-slate-400 text-sm max-w-2xl mx-auto">Type any sentence about sleep or past routines. Gemini AI will convert it across <strong>used to</strong>, <strong>would</strong>, and <strong>be/get used to</strong> structures, synthesize spoken audio via Gemini TTS, and draw the scene!</p>
+                    </div>
+
+                    <!-- Interactive Input Card -->
+                    <div class="bg-slate-900/90 rounded-3xl p-6 border border-slate-800 shadow-sm space-y-4 mb-8">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Preset Sleep Sentences:</label>
+                            <select id="studio-preset-select" onchange="applyPresetSentence()" class="w-full border border-slate-700 rounded-xl p-3 text-xs sm:text-sm font-semibold bg-slate-800 text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="">-- Or choose a sample routine --</option>
+                                <option value="I often drink warm milk and read a book before sleeping.">Routine: I read a book before sleeping.</option>
+                                <option value="I had difficulty sleeping in the noisy city when I moved there.">Adaptation: I had difficulty sleeping in the noisy city.</option>
+                                <option value="My grandmother always sang lullabies to me when I had nightmares.">Childhood Habit: My grandma sang lullabies when I had nightmares.</option>
+                                <option value="I was a light sleeper who woke up at any small sound.">Past State: I was a light sleeper who woke up easily.</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Custom Sentence Input:</label>
+                            <input type="text" id="studio-input-sentence" placeholder="e.g., I woke up early every morning to go jogging..." class="w-full border border-slate-700 bg-slate-800 rounded-xl p-3.5 text-sm font-semibold text-slate-100 focus:outline-none focus:border-indigo-500 transition-all">
+                        </div>
+
+                        <button onclick="transformSentenceWithGemini()" id="btn-studio-transform" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                            <span>✨</span> Analyze & Transform with Gemini AI
+                        </button>
+                    </div>
+
+                    <!-- Output Panel -->
+                    <div id="studio-output-panel" class="hidden space-y-6">
+                        <div class="bg-slate-900 border border-indigo-900/50 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                            <div class="flex justify-between items-center mb-3">
+                                <span id="studio-inversion-badge" class="bg-indigo-500/20 text-indigo-300 text-xs font-bold px-3 py-1 rounded-full border border-indigo-500/30 uppercase tracking-wider">Grammar Transformation</span>
+                                <button onclick="copyStudioInversion()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 transition-all flex items-center gap-1">
+                                    <span>📋</span> Copy
+                                </button>
+                            </div>
+                            
+                            <h3 id="studio-inversion-text" class="text-xl sm:text-2xl font-bold text-amber-300 leading-snug my-4">--</h3>
+
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="speakStudioText()" id="btn-studio-tts" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-all shadow-md">
+                                    <span>🔊</span> Listen (Gemini TTS)
+                                </button>
+                                <button onclick="generateStudioImagen()" id="btn-studio-imagen" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-all shadow-md">
+                                    <span>🎨</span> Visualize Scene (Imagen 4.0)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Imagen Result Container -->
+                        <div id="studio-imagen-container" class="hidden"></div>
+
+                        <!-- Structural Conversions -->
+                        <div class="bg-slate-900 rounded-3xl p-6 border border-slate-800 space-y-4">
+                            <h4 class="font-bold text-slate-200 text-base flex items-center gap-2">
+                                <span>🛠️</span> Structural Conversions & Rules
+                            </h4>
+                            <div id="studio-conversions-container" class="space-y-3 text-xs sm:text-sm"></div>
+                            <div id="studio-register-advice" class="p-4 bg-indigo-950/60 rounded-2xl border border-indigo-900/50 text-indigo-200 font-medium text-xs sm:text-sm"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-teacher" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-center gap-4 mb-6 border-b border-slate-800 pb-4">
+                        <span class="text-4xl">👩‍🏫</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-100">Teacher's Guided Transformations</h2>
+                            <p class="text-slate-400 text-sm">Analyze how sleep habits and familiarity structures operate in context. Click each item to inspect grammar mechanics.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 mb-8" id="guided-solutions-container">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="switchTab('ex1')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-4 rounded-2xl shadow-lg transition-all">
+                            Start Exercise 1 (Multiple Choice) 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-ex1" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 gap-2">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+                                <span>📝</span> Exercise 1: Sleep Lexis & Grammar MCQs
+                            </h2>
+                            <p class="text-slate-400 text-sm mt-1">Select the correct vocabulary word OR grammar form and identify the category (15 Items).</p>
+                        </div>
+                        <span class="bg-indigo-950 border border-indigo-800 text-indigo-300 text-xs font-bold px-3 py-1.5 rounded-full">15 Questions</span>
+                    </div>
+
+                    <div id="ex1-container" class="space-y-6">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <div class="mt-10 flex flex-col sm:flex-row justify-between items-center border-t border-slate-800 pt-6 gap-4">
+                        <span id="ex1-score-display" class="font-bold text-slate-300 text-lg bg-slate-900 px-5 py-2.5 rounded-2xl border border-slate-800">
+                            Score: <span class="text-amber-300">-- / 15</span>
+                        </span>
+                        <button onclick="checkExercise1()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3.5 rounded-xl font-bold shadow-md transition-all w-full sm:w-auto">
+                            Check Exercise 1 Answers
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-ex2" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 gap-2">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+                                <span>🔍</span> Exercise 2: Spot the Flaw & AI Evaluator
+                            </h2>
+                            <p class="text-slate-400 text-sm mt-1">Identify the sleep lexis or habitual grammar error in each sentence, type the correction, and select the rule category (15 Items).</p>
+                        </div>
+                        <div class="bg-indigo-950 border border-indigo-800 px-3 py-1.5 rounded-full flex items-center gap-2 text-xs font-bold text-indigo-300">
+                            <span class="relative flex h-2.5 w-2.5">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
+                            </span>
+                            Gemini AI Evaluator
+                        </div>
+                    </div>
+
+                    <div id="ex2-container" class="space-y-6">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <div class="mt-10 flex flex-col sm:flex-row justify-between items-center border-t border-slate-800 pt-6 gap-4">
+                        <span id="ex2-score-display" class="font-bold text-slate-300 text-lg bg-slate-900 px-5 py-2.5 rounded-2xl border border-slate-800">
+                            Score: <span class="text-amber-300">-- / 15</span>
+                        </span>
+                        <button onclick="checkExercise2WithGemini()" id="btn-eval-ex2" class="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3.5 rounded-xl font-bold shadow-md transition-all w-full sm:w-auto flex items-center justify-center gap-2">
+                            <span>✨</span> Evaluate All with Gemini AI
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-ex3" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 gap-2">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+                                <span>🧩</span> Exercise 3: Sentence Rephrasing & Cloze
+                            </h2>
+                            <p class="text-slate-400 text-sm mt-1">Rephrase sentences using sleep vocabulary or target grammar (<em>used to</em>, <em>would</em>, <em>be/get used to</em>) by filling in the exact missing word(s) (15 Items).</p>
+                        </div>
+                        <span class="bg-indigo-950 border border-indigo-800 text-indigo-300 text-xs font-bold px-3 py-1.5 rounded-full">15 Questions</span>
+                    </div>
+
+                    <div id="ex3-container" class="space-y-4">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <div class="mt-10 flex flex-col sm:flex-row justify-between items-center border-t border-slate-800 pt-6 gap-4">
+                        <span id="ex3-score-display" class="font-bold text-slate-300 text-lg bg-slate-900 px-5 py-2.5 rounded-2xl border border-slate-800">
+                            Score: <span class="text-amber-300">-- / 15</span>
+                        </span>
+                        <button onclick="checkExercise3()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3.5 rounded-xl font-bold shadow-md transition-all w-full sm:w-auto">
+                            Check Exercise 3 Answers
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-ex4" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-4 gap-2">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+                                <span>🤖</span> Exercise 4: AI-Evaluated Free Writing
+                            </h2>
+                            <p class="text-slate-400 text-sm mt-1">Compose original B1/B2 sentences describing sleep habits or past routines under specific constraints (15 Items).</p>
+                        </div>
+                        <div class="bg-indigo-950 border border-indigo-800 px-3 py-1.5 rounded-full flex items-center gap-2 text-xs font-bold text-indigo-300">
+                            <span class="relative flex h-2.5 w-2.5">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
+                            </span>
+                            Gemini 3 Flash Evaluator
+                        </div>
+                    </div>
+
+                    <div id="ex4-container" class="space-y-6">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <div class="mt-10 flex flex-col sm:flex-row justify-between items-center border-t border-slate-800 pt-6 gap-4">
+                        <span id="ex4-score-display" class="font-bold text-slate-300 text-lg bg-slate-900 px-5 py-2.5 rounded-2xl border border-slate-800">
+                            Evaluated: <span class="text-amber-300">-- / 15</span>
+                        </span>
+                        <button onclick="checkExercise4WithGemini()" id="btn-eval-ex4" class="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3.5 rounded-xl font-bold shadow-md transition-all w-full sm:w-auto flex items-center justify-center gap-2">
+                            <span>✨</span> Evaluate All with Gemini AI
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-ex5" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-6 border-b border-slate-800 pb-4">
+                        <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+                            <span>💬</span> Exercise 5: Interactive AI Roleplay Partner
+                        </h2>
+                        <p class="text-slate-400 text-sm mt-1">Practice sleep vocabulary and habitual grammar live with an AI partner. The AI provides real-time grammar feedback and keeps the conversation flowing!</p>
+                    </div>
+
+                    <!-- Persona Selector -->
+                    <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                        <div id="card-model-corp" onclick="selectChatModel('doctor')" class="p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-950/40 cursor-pointer transition-all hover:shadow-md relative overflow-hidden">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-3xl">🩺</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-100 text-base">Dr. Neil Stanley (Sleep Expert)</h3>
+                                    <span class="text-[11px] font-bold text-indigo-300 bg-indigo-900/60 px-2.5 py-0.5 rounded-full">Sleep Hygiene & Adaptations</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">Discusses sleep routines, insomnia, jet lag, and getting used to new habits. Uses <em>be/get used to + verb-ing</em>.</p>
+                            <div class="mt-3 text-[11px] font-bold text-indigo-400 flex items-center gap-1">
+                                <span id="badge-corp-active">● Active Partner</span>
+                            </div>
+                        </div>
+
+                        <div id="card-model-hist" onclick="selectChatModel('friend')" class="p-5 rounded-2xl border-2 border-slate-800 bg-slate-900/40 cursor-pointer transition-all hover:shadow-md relative overflow-hidden">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-3xl">🧸</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-100 text-base">Nostalgic Childhood Friend</h3>
+                                    <span class="text-[11px] font-bold text-purple-300 bg-purple-900/60 px-2.5 py-0.5 rounded-full">Past Habits & Memories</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">Reminisces about childhood bedtime routines, fear of the dark, nightmares, and sleepovers. Uses <em>used to</em> & <em>would</em>.</p>
+                            <div class="mt-3 text-[11px] font-bold text-slate-500 flex items-center gap-1">
+                                <span id="badge-hist-active" class="hidden text-amber-400">● Active Partner</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Container -->
+                    <div class="border border-slate-800 rounded-3xl overflow-hidden bg-slate-950 shadow-inner">
+                        <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center border-b border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <span id="chat-avatar" class="text-2xl">🩺</span>
+                                <div>
+                                    <h4 id="chat-partner-title" class="font-bold text-sm text-white">Dr. Neil Stanley (Sleep Expert)</h4>
+                                    <p id="chat-partner-sub" class="text-[11px] text-indigo-300">Ready to discuss your sleep hygiene and habits</p>
+                                </div>
+                            </div>
+                            <button onclick="resetChat()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 transition-all text-slate-300">
+                                🔄 Restart Chat
+                            </button>
+                        </div>
+
+                        <div id="chat-messages" class="p-4 sm:p-6 h-[380px] overflow-y-auto space-y-4">
+                            <!-- JS Filled -->
+                        </div>
+
+                        <div class="px-4 py-2.5 bg-slate-900 border-t border-slate-800 flex items-center gap-2 overflow-x-auto text-xs whitespace-nowrap">
+                            <span class="font-bold text-slate-400 text-[11px] uppercase">Starters:</span>
+                            <div id="chat-starters-container" class="flex gap-2">
+                                <!-- JS Filled -->
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-900 border-t border-slate-800 flex gap-3 items-center">
+                            <input type="text" id="chat-input" onkeydown="if(event.key==='Enter') sendChatMessage()" placeholder="Type response using sleep vocabulary or used to / would..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 text-slate-100 font-medium">
+                            <button onclick="sendChatMessage()" id="btn-chat-send" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md text-sm flex items-center gap-2">
+                                <span>Send</span> 🚀
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden transition-opacity duration-300">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 max-w-md text-center shadow-2xl mx-4">
+                <span class="text-7xl block animate-bounce">🏆</span>
+                <h3 class="text-3xl font-bold text-amber-300 mt-4 mb-2">Sleep & Grammar Portfolio Mastered!</h3>
+                <p class="text-slate-300 mb-6 text-sm leading-relaxed">Congratulations! You have mastered English sleep vocabulary, past habits (used to/would), and familiarity structures (be/get used to) at B1/B2 level!</p>
+                <button onclick="closeModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3.5 rounded-2xl w-full transition-all shadow-md">
+                    Return to Canvas
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        
+        let scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0 };
+        let answered = { ex1: false, ex2: false, ex3: false, ex4: false };
+
+        let currentChatModel = 'doctor'; // 'doctor' or 'friend'
+        let chatHistoryDoctor = [];
+        let chatHistoryFriend = [];
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            const targetContent = document.getElementById(`content-${tabId}`);
+            if (targetContent) {
+                targetContent.classList.remove('hidden');
+                targetContent.classList.add('block');
+            }
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-lg');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-lg');
+                activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const guidedLessons = [
+            {
+                id: 1,
+                sentence: "Childhood routine: <em>When I was ten, my father <strong>would read</strong> me a bedtime story every night.</em>",
+                type: "Past Repeated Action ('would')",
+                structure: "would + base verb (read)",
+                desc: "'Would' expresses a predictable, repeated past routine action in narrative contexts."
+            },
+            {
+                id: 2,
+                sentence: "Past state contrast: <em>I <strong>used to suffer</strong> from severe insomnia, but now I sleep like a log.</em>",
+                type: "Past State ('used to')",
+                structure: "used to + base verb (suffer)",
+                desc: "Insomnia is a state/condition. You CANNOT say 'I would suffer from insomnia' for past states!"
+            },
+            {
+                id: 3,
+                sentence: "Developing habit: <em>After moving to London, it took me months to <strong>get used to sleeping</strong> under a thick duvet.</em>",
+                type: "Process of Familiarity ('get used to')",
+                structure: "get used to + Verb-ing (sleeping)",
+                desc: "'Get used to' signifies adapting to a new experience. Always follow with a verb+ing or noun."
+            },
+            {
+                id: 4,
+                sentence: "Current habituated state: <em>Dr. Stanley <strong>is used to waking up</strong> at 6:00 a.m. without an alarm.</em>",
+                type: "State of Familiarity ('be used to')",
+                structure: "be used to + Verb-ing (waking)",
+                desc: "'Be used to' means it is already a comfortable, normal habit for the subject."
+            },
+            {
+                id: 5,
+                sentence: "Overcoming jet lag: <em>Flight attendants <strong>are used to dealing with</strong> jet lag on long-haul flights.</em>",
+                type: "State of Familiarity + Sleep Lexis",
+                structure: "are used to + dealing with (Verb-ing)",
+                desc: "Combines B2 familiarity grammar with 'jet lag' vocabulary."
+            }
+        ];
+
+        const ex1Questions = [
+            {
+                id: 1,
+                sentence: "When I lived in the countryside, I ________ go for a walk under the stars every evening.",
+                options: [{ val: "A", text: "would" }, { val: "B", text: "am used to" }, { val: "C", text: "got used to" }],
+                correctOpt: "A",
+                correctRule: "Past Repeated Action",
+                ruleReason: "'Would' describes repeated past routines."
+            },
+            {
+                id: 2,
+                sentence: "I didn't hear my alarm clock this morning, so I ________ and missed my 9:00 a.m. class.",
+                options: [{ val: "A", text: "overslept" }, { val: "B", text: "snored" }, { val: "C", text: "sleepwalked" }],
+                correctOpt: "A",
+                correctRule: "Sleep Vocabulary",
+                ruleReason: "'Oversleep' means to sleep past the intended wake time."
+            },
+            {
+                id: 3,
+                sentence: "It took me a long time to ________ sleeping with the air conditioner on.",
+                options: [{ val: "A", text: "get used to" }, { val: "B", text: "used to" }, { val: "C", text: "would" }],
+                correctOpt: "A",
+                correctRule: "Process of Adaptation",
+                ruleReason: "'Get used to + verb-ing' expresses adapting over time."
+            },
+            {
+                id: 4,
+                sentence: "My roommate makes a noise as loud as 100 decibels when he sleeps because he ________.",
+                options: [{ val: "A", text: "snores" }, { val: "B", text: "yawns" }, { val: "C", text: "has a nap" }],
+                correctOpt: "A",
+                correctRule: "Sleep Vocabulary",
+                ruleReason: "Snoring produces loud breathing noise during sleep."
+            },
+            {
+                id: 5,
+                sentence: "My grandfather ________ be terrified of the dark when he was a little boy.",
+                options: [{ val: "A", text: "used to" }, { val: "B", text: "would" }, { val: "C", text: "is used to" }],
+                correctOpt: "A",
+                correctRule: "Past State",
+                ruleReason: "'Be terrified' is a state, so only 'used to' is correct (not 'would')."
+            },
+            {
+                id: 6,
+                sentence: "If you feel a 'post-lunch dip' around 2:00 p.m., taking a 20-minute ________ can help.",
+                options: [{ val: "A", text: "nap" }, { val: "B", text: "duvet" }, { val: "C", text: "insomnia" }],
+                correctOpt: "A",
+                correctRule: "Sleep Vocabulary",
+                ruleReason: "A nap is a brief daytime sleep."
+            },
+            {
+                id: 7,
+                sentence: "Are you ________ waking up at 5:00 a.m. for your new early shift?",
+                options: [{ val: "A", text: "used to" }, { val: "B", text: "use to" }, { val: "C", text: "would" }],
+                correctOpt: "A",
+                correctRule: "State of Familiarity",
+                ruleReason: "'Are you used to + verb-ing' asks about current familiarity."
+            },
+            {
+                id: 8,
+                sentence: "Someone who wakes up at the slightest rustle or noise is a ________.",
+                options: [{ val: "A", text: "light sleeper" }, { val: "B", text: "fast asleep" }, { val: "C", text: "sleepwalker" }],
+                correctOpt: "A",
+                correctRule: "Sleep Vocabulary",
+                ruleReason: "A light sleeper wakes up very easily."
+            },
+            {
+                id: 9,
+                sentence: "Before I bought this new mattress, I ________ have severe back pain every morning.",
+                options: [{ val: "A", text: "used to" }, { val: "B", text: "would" }, { val: "C", text: "was used to" }],
+                correctOpt: "A",
+                correctRule: "Past State",
+                ruleReason: "'Have back pain' is a past state, requiring 'used to'."
+            },
+            {
+                id: 10,
+                sentence: "Flying across multiple time zones often causes extreme fatigue known as ________.",
+                options: [{ val: "A", text: "jet lag" }, { val: "B", text: "insomnia" }, { val: "C", text: "sedation" }],
+                correctOpt: "A",
+                correctRule: "Sleep Vocabulary",
+                ruleReason: "Jet lag is tiredness caused by time zone changes."
+            },
+            {
+                id: 11,
+                sentence: "I didn't hear the thunderstorm last night because I was sleeping like a ________.",
+                options: [{ val: "A", text: "log" }, { val: "B", text: "pillow" }, { val: "C", text: "duvet" }],
+                correctOpt: "A",
+                correctRule: "Sleep Lexis Idiom",
+                ruleReason: "'Sleep like a log' means sleeping very deeply."
+            },
+            {
+                id: 12,
+                sentence: "She isn't used to ________ under heavy blankets during hot summer nights.",
+                options: [{ val: "A", text: "sleeping" }, { val: "B", text: "sleep" }, { val: "C", text: "slept" }],
+                correctOpt: "A",
+                correctRule: "Familiarity Grammar",
+                ruleReason: "'be used to' requires the -ing verb form."
+            },
+            {
+                id: 13,
+                sentence: "Taking ________ pills might sedate you, but it doesn't provide natural restorative sleep.",
+                options: [{ val: "A", text: "sleeping" }, { val: "B", text: "yawning" }, { val: "C", text: "snoring" }],
+                correctOpt: "A",
+                correctRule: "Sleep Vocabulary",
+                ruleReason: "Sleeping pills are medication used to induce sleep."
+            },
+            {
+                id: 14,
+                sentence: "When we were kids, my brother and I ________ build pillow forts on rainy weekends.",
+                options: [{ val: "A", text: "would" }, { val: "B", text: "are used to" }, { val: "C", text: "got used to" }],
+                correctOpt: "A",
+                correctRule: "Past Repeated Action",
+                ruleReason: "'Would' expresses past routine actions."
+            },
+            {
+                id: 15,
+                sentence: "If you don't wash your duvet every six months, it can collect thousands of dust ________.",
+                options: [{ val: "A", text: "mites" }, { val: "B", text: "pills" }, { val: "C", text: "laps" }],
+                correctOpt: "A",
+                correctRule: "Sleep Facts Vocabulary",
+                ruleReason: "Dust mites are microscopic organisms living in bed covers."
+            }
+        ];
+
+        const ex2Questions = [
+            {
+                id: 1,
+                errorStr: "When I was young, I would live in a small house near the forest.",
+                correctAnswers: [
+                    "When I was young, I used to live in a small house near the forest.",
+                    "When I was young I used to live in a small house near the forest."
+                ],
+                rule: "Past State",
+                explanation: "'Live' is a state verb! Never use 'would' for past states; use 'used to live'."
+            },
+            {
+                id: 2,
+                errorStr: "I am not used to sleep in total darkness.",
+                correctAnswers: [
+                    "I am not used to sleeping in total darkness.",
+                    "I'm not used to sleeping in total darkness."
+                ],
+                rule: "State of Familiarity",
+                explanation: "'be used to' must be followed by a verb+ing ('sleeping')."
+            },
+            {
+                id: 3,
+                errorStr: "He overslept his alarm and missed his flight because he slept like a tree.",
+                correctAnswers: [
+                    "He overslept his alarm and missed his flight because he slept like a log.",
+                    "He overslept and missed his flight because he slept like a log."
+                ],
+                rule: "Sleep Lexis Idiom",
+                explanation: "The correct idiom is 'sleep like a log' (not 'like a tree')."
+            },
+            {
+                id: 4,
+                errorStr: "It took me three weeks to used to the noisy city traffic.",
+                correctAnswers: [
+                    "It took me three weeks to get used to the noisy city traffic.",
+                    "It took me three weeks to get used to city traffic."
+                ],
+                rule: "Process of Adaptation",
+                explanation: "After 'to' in the adaptation pattern, use 'get used to + noun'."
+            },
+            {
+                id: 5,
+                errorStr: "My grandmother would have five cats when she was a teenager.",
+                correctAnswers: [
+                    "My grandmother used to have five cats when she was a teenager.",
+                    "My grandma used to have five cats when she was a teenager."
+                ],
+                rule: "Past State",
+                explanation: "Possession ('have') is a state verb. Use 'used to have' instead of 'would have'."
+            },
+            {
+                id: 6,
+                errorStr: "If you suffer from insomnia, taking a heavy coffee before bed will help.",
+                correctAnswers: [
+                    "If you suffer from insomnia, avoiding coffee before bed will help.",
+                    "If you suffer from insomnia, taking sleeping pills before bed will help."
+                ],
+                rule: "Sleep Vocabulary",
+                explanation: "Coffee causes alertness. To treat insomnia, one takes sleeping pills or avoids caffeine."
+            },
+            {
+                id: 7,
+                errorStr: "Are you get used to working night shifts yet?",
+                correctAnswers: [
+                    "Are you getting used to working night shifts yet?",
+                    "Have you got used to working night shifts yet?"
+                ],
+                rule: "Process of Adaptation",
+                explanation: "In the continuous present form, use 'Are you getting used to...'."
+            },
+            {
+                id: 8,
+                errorStr: "Every night before bed, my grandpa used drink a cup of warm chamomile tea.",
+                correctAnswers: [
+                    "Every night before bed, my grandpa used to drink a cup of warm chamomile tea.",
+                    "Every night before bed, my grandpa would drink a cup of warm chamomile tea."
+                ],
+                rule: "Past Habit",
+                explanation: "Missing 'to'! Use 'used to drink' or 'would drink'."
+            },
+            {
+                id: 9,
+                errorStr: "I had a terrible nightmare last night and woke up fast asleep.",
+                correctAnswers: [
+                    "I had a terrible nightmare last night and woke up in a cold sweat.",
+                    "I had a terrible nightmare last night and was wide awake."
+                ],
+                rule: "Sleep Vocabulary",
+                explanation: "You can't wake up 'fast asleep'. 'Fast asleep' means deep unconscious sleep."
+            },
+            {
+                id: 10,
+                errorStr: "She wasn't use to wearing a sleep mask over her eyes.",
+                correctAnswers: [
+                    "She wasn't used to wearing a sleep mask over her eyes.",
+                    "She was not used to wearing a sleep mask over her eyes."
+                ],
+                rule: "State of Familiarity",
+                explanation: "The adjective form requires a 'd': 'wasn't used to'."
+            },
+            {
+                id: 11,
+                errorStr: "I slept so deeply that I didn't hear my wife snoring like a pneumatic hammer.",
+                correctAnswers: [
+                    "I slept so deeply that I didn't hear my wife snoring like a pneumatic drill.",
+                    "I slept so deeply that I didn't hear my wife snoring."
+                ],
+                rule: "Coursebook Fact Lexis",
+                explanation: "The text compares snoring noise level (100 dB) to a 'pneumatic drill'."
+            },
+            {
+                id: 12,
+                errorStr: "When I was a student, I would be a very light sleeper.",
+                correctAnswers: [
+                    "When I was a student, I used to be a very light sleeper.",
+                    "When I was a student I used to be a very light sleeper."
+                ],
+                rule: "Past State",
+                explanation: "'Be' is a state verb; 'would be' is incorrect for past states."
+            },
+            {
+                id: 13,
+                errorStr: "Jet lag is when you get out of bed and walk around while sleeping.",
+                correctAnswers: [
+                    "Sleepwalking is when you get out of bed and walk around while sleeping.",
+                    "Somnambulism is when you get out of bed and walk around while sleeping."
+                ],
+                rule: "Sleep Vocabulary",
+                explanation: "Walking while sleeping is 'sleepwalking' (not jet lag)."
+            },
+            {
+                id: 14,
+                errorStr: "Will you ever get used to live in a colder climate?",
+                correctAnswers: [
+                    "Will you ever get used to living in a colder climate?",
+                    "Will you ever get used to living in cold weather?"
+                ],
+                rule: "Familiarity Grammar",
+                explanation: "'get used to' requires the verb+ing form ('living')."
+            },
+            {
+                id: 15,
+                errorStr: "I used to sleeping for eight hours every single night.",
+                correctAnswers: [
+                    "I used to sleep for eight hours every single night.",
+                    "I am used to sleeping for eight hours every single night."
+                ],
+                rule: "Past Habit vs State of Familiarity",
+                explanation: "'used to' (past habit) takes base infinitive ('sleep')."
+            }
+        ];
+
+        const ex3Questions = [
+            { id: 1, sentence: "I normally sleep very deeply. ➔ I usually sleep like a ________.", correct: "log" },
+            { id: 2, sentence: "When I was young, my mother read to me every night. ➔ When I was young, my mother ________ read to me every night.", correct: "would" },
+            { id: 3, sentence: "I didn't have a habit of sleeping late, but now I do. ➔ I didn't ________ to sleep late in the past.", correct: "use" },
+            { id: 4, sentence: "It is becoming normal for me to wake up at 6 a.m. ➔ I am getting ________ to waking up at 6 a.m.", correct: "used" },
+            { id: 5, sentence: "A short sleep in the afternoon is common in Spain. ➔ Having a ________ after lunch is common in Spain.", correct: "nap" },
+            { id: 6, sentence: "She wakes up at any small sound. ➔ She is a ________ sleeper.", correct: "light" },
+            { id: 7, sentence: "He slept past his alarm clock time. ➔ He ________ and missed his train.", correct: "overslept" },
+            { id: 8, sentence: "I am familiar with sleeping with the window open. ➔ I ________ used to sleeping with the window open.", correct: "am" },
+            { id: 9, sentence: "My brother used to walk in his sleep as a child. ➔ My brother used to ________ when he was younger.", correct: "sleepwalk" },
+            { id: 10, sentence: "I felt terrible after crossing 10 time zones. ➔ I suffered from severe ________ lag.", correct: "jet" },
+            { id: 11, sentence: "In winter, I prefer a thick feather bedding. ➔ In winter, I prefer a warm ________.", correct: "duvet" },
+            { id: 12, sentence: "Did you ________ to have nightmares when you watched horror movies?", correct: "use" },
+            { id: 13, sentence: "The noise of his breathing while sleeping woke me up. ➔ His loud ________ kept me awake.", correct: "snoring" },
+            { id: 14, sentence: "It took me a month to get used ________ sleeping on a hard mattress.", correct: "to" },
+            { id: 15, sentence: "Every summer, we ________ pitch a tent and sleep under the stars.", correct: "would" }
+        ];
+
+        const ex4Prompts = [
+            { id: 1, scenario: "Describe a repeated bedtime action from your childhood.", ruleConstraint: "Must use 'would + base verb'", target: "Past Habit" },
+            { id: 2, scenario: "State a past feeling or condition about sleep that is no longer true.", ruleConstraint: "Must use 'used to + base verb'", target: "Past State" },
+            { id: 3, scenario: "Describe an uncomfortable new sleeping situation you are currently adapting to.", ruleConstraint: "Must use 'getting used to + verb-ing'", target: "Process of Adaptation" },
+            { id: 4, scenario: "Describe something about your sleep environment that is completely normal for you.", ruleConstraint: "Must use 'am/is/are used to + verb-ing/noun'", target: "Current State of Familiarity" },
+            { id: 5, scenario: "Describe a situation where you overslept an important event.", ruleConstraint: "Must use the word 'overslept' or 'set the alarm'", target: "Sleep Lexis" },
+            { id: 6, scenario: "Explain how you feel when suffering from jet lag after travel.", ruleConstraint: "Must include 'jet lag' and a past tense", target: "Sleep Lexis" },
+            { id: 7, scenario: "Describe someone in your family who sleeps very deeply.", ruleConstraint: "Must use the idiom 'sleep like a log'", target: "Sleep Lexis" },
+            { id: 8, scenario: "Describe a habit you didn't have in the past.", ruleConstraint: "Must use 'didn't use to'", target: "Negative Past Habit" },
+            { id: 9, scenario: "Describe how a light sleeper reacts to small noises.", ruleConstraint: "Must use 'light sleeper'", target: "Sleep Lexis" },
+            { id: 10, scenario: "Describe your afternoon energy level around 2:00 p.m.", ruleConstraint: "Must include 'post-lunch dip' or 'nap'", target: "Sleep Lexis" },
+            { id: 11, scenario: "Describe how you felt the first time you slept in a hotel.", ruleConstraint: "Must use 'wasn't used to + verb-ing'", target: "Past Unfamiliarity" },
+            { id: 12, scenario: "Describe a recurring scary dream from your past.", ruleConstraint: "Must use 'nightmares' and 'used to'", target: "Past State/Habit" },
+            { id: 13, scenario: "Speculate on how long it takes a night-shift worker to adapt.", ruleConstraint: "Must use 'will get used to'", target: "Future Familiarity" },
+            { id: 14, scenario: "Describe what keeps you awake at night when stressed.", ruleConstraint: "Must use 'keep me awake'", target: "Sleep Lexis" },
+            { id: 15, scenario: "Describe your ideal winter bedding setup.", ruleConstraint: "Must use 'duvet' or 'pillow'", target: "Sleep Lexis" }
+        ];
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcm16, sampleRate = 24000) {
+            const numChannels = 1;
+            const byteRate = sampleRate * numChannels * 2;
+            const blockAlign = numChannels * 2;
+            const dataSize = pcm16.length * 2;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            function writeString(offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+
+            writeString(0, 'RIFF');
+            view.setUint32(4, 36 + dataSize, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, 16, true);
+            writeString(36, 'data');
+            view.setUint32(40, dataSize, true);
+
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(44 + i * 2, pcm16[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        async function speakTextGemini(text, voiceName = 'Kore', btnElement = null) {
+            if (!text) return;
+            let origHtml = '';
+            if (btnElement) {
+                origHtml = btnElement.innerHTML;
+                btnElement.disabled = true;
+                btnElement.innerHTML = `<span>⏳ Synthesizing...</span>`;
+            }
+
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: `Say clearly in a warm, articulate B1/B2 English teacher tone: ${text}` }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceName } }
+                    }
+                }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, payload);
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const base64Data = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType || "audio/L16;rate=24000";
+
+                if (base64Data) {
+                    let sampleRate = 24000;
+                    const rateMatch = mimeType.match(/rate=(\d+)/);
+                    if (rateMatch && rateMatch[1]) {
+                        sampleRate = parseInt(rateMatch[1], 10);
+                    }
+                    const pcmBuffer = base64ToArrayBuffer(base64Data);
+                    const pcm16 = new Int16Array(pcmBuffer);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    const audio = new Audio(audioUrl);
+                    audio.play();
+                }
+            } catch (err) {
+                console.error("TTS generation error:", err);
+            } finally {
+                if (btnElement) {
+                    btnElement.disabled = false;
+                    btnElement.innerHTML = origHtml;
+                }
+            }
+        }
+
+        let currentStudioResult = null;
+
+        function applyPresetSentence() {
+            const select = document.getElementById('studio-preset-select');
+            if (select.value) {
+                document.getElementById('studio-input-sentence').value = select.value;
+            }
+        }
+
+        async function transformSentenceWithGemini() {
+            const inputVal = document.getElementById('studio-input-sentence').value.trim();
+            if (!inputVal) return;
+
+            const btn = document.getElementById('btn-studio-transform');
+            btn.disabled = true;
+            btn.innerHTML = `<span>⏳</span> Analyzing with Gemini AI...`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `You are an expert B1/B2 English teacher specializing in Sleep Vocabulary and Habitual Structures (used to, would, be/get used to).
+Analyze the provided sentence and convert it across target habitual and familiarity structures.
+
+Instructions:
+1. "usedToForm": Convert to 'used to + infinitive' (or explain if invalid).
+2. "wouldForm": Convert to 'would + base verb' (or explicitly state if INVALID because it's a state verb).
+3. "beGetUsedToForm": Convert to 'be/get used to + verb-ing/noun'.
+4. "sleepLexis": Identify any sleep vocabulary used or suggest a relevant sleep term.
+5. "teacherAdvice": Advice on when to use each structure.
+
+Respond strictly in JSON format:
+- "usedToForm": string
+- "wouldForm": string
+- "beGetUsedToForm": string
+- "sleepLexis": string
+- "teacherAdvice": string`;
+
+            const payload = {
+                contents: [{ parts: [{ text: `Original Sentence: "${inputVal}"` }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: { responseMimeType: "application/json" }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, payload);
+                const result = await response.json();
+                const aiData = JSON.parse(result.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+
+                currentStudioResult = aiData;
+                currentStudioResult.original = inputVal;
+
+                document.getElementById('studio-inversion-badge').textContent = "Habitual & Sleep Transformation";
+                document.getElementById('studio-inversion-text').textContent = aiData.usedToForm || inputVal;
+
+                const conversionsContainer = document.getElementById('studio-conversions-container');
+                conversionsContainer.innerHTML = `
+                    <div class="bg-slate-800 p-3 rounded-xl border border-indigo-500/30 text-slate-200">
+                        <strong class="text-indigo-300 block mb-1">1. Past Habit/State (used to):</strong>
+                        ${escapeHTML(aiData.usedToForm || 'N/A')}
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded-xl border border-amber-500/30 text-slate-200">
+                        <strong class="text-amber-300 block mb-1">2. Repeated Routine (would):</strong>
+                        ${escapeHTML(aiData.wouldForm || 'N/A')}
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded-xl border border-purple-500/30 text-slate-200">
+                        <strong class="text-purple-300 block mb-1">3. Familiarity (be/get used to):</strong>
+                        ${escapeHTML(aiData.beGetUsedToForm || 'N/A')}
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded-xl border border-emerald-500/30 text-slate-200">
+                        <strong class="text-emerald-300 block mb-1">4. Relevant Sleep Lexis:</strong>
+                        ${escapeHTML(aiData.sleepLexis || 'N/A')}
+                    </div>
+                `;
+
+                document.getElementById('studio-register-advice').innerHTML = `<strong>👩‍🏫 Teacher Note:</strong> ${escapeHTML(aiData.teacherAdvice || "Practice contrasting habits and familiarity!")}`;
+                document.getElementById('studio-output-panel').classList.remove('hidden');
+                document.getElementById('studio-imagen-container').classList.add('hidden');
+            } catch (err) {
+                alert("Error connecting to Gemini AI. Please try again.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>✨</span> Analyze & Transform with Gemini AI`;
+            }
+        }
+
+        function speakStudioText() {
+            if (currentStudioResult && currentStudioResult.usedToForm) {
+                speakTextGemini(currentStudioResult.usedToForm, 'Kore', document.getElementById('btn-studio-tts'));
+            }
+        }
+
+        function copyStudioInversion() {
+            if (currentStudioResult && currentStudioResult.usedToForm) {
+                const text = currentStudioResult.usedToForm;
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert("Copied transformation to clipboard!");
+            }
+        }
+
+        async function generateStudioImagen() {
+            if (!currentStudioResult || !currentStudioResult.original) return;
+
+            const container = document.getElementById('studio-imagen-container');
+            const btn = document.getElementById('btn-studio-imagen');
+
+            container.classList.remove('hidden');
+            container.innerHTML = `
+                <div class="p-6 bg-slate-900 border border-slate-800 rounded-3xl flex flex-col items-center justify-center gap-3 text-center shimmer">
+                    <span class="text-3xl animate-bounce">🎨</span>
+                    <p class="text-xs font-bold text-indigo-300">Gemini Imagen 4.0 is generating a peaceful sleep scene illustration...</p>
+                </div>
+            `;
+
+            btn.disabled = true;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+            const payload = {
+                instances: [{ prompt: `A cozy, high quality atmospheric illustration depicting this sleep scenario: ${currentStudioResult.original}. Soft moonlight, peaceful night ambiance, detailed artistic style.` }],
+                parameters: { sampleCount: 1 }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, payload);
+                const result = await response.json();
+                if (result.predictions && result.predictions[0]?.bytesBase64Encoded) {
+                    const imgUrl = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                    container.innerHTML = `
+                        <div class="bg-slate-900 rounded-3xl p-4 border border-slate-800 shadow-xl space-y-2">
+                            <img src="${imgUrl}" alt="AI Visualized Sleep Scene" class="w-full h-72 object-cover rounded-2xl">
+                            <div class="flex justify-between items-center px-2 text-[11px] text-slate-400 font-semibold">
+                                <span>🎨 Imagen 4.0 Sleep Scene Illustration</span>
+                                <span class="text-amber-300 font-mono">Cozy Bedroom Ambiance</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `<p class="text-xs text-rose-400 font-bold p-4 bg-slate-900 rounded-2xl text-center">Could not generate image scene.</p>`;
+                }
+            } catch (err) {
+                container.innerHTML = `<p class="text-xs text-rose-400 font-bold p-4 bg-slate-900 rounded-2xl text-center">Imagen service currently unavailable.</p>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function renderTeacherAnalysis() {
+            const container = document.getElementById('guided-solutions-container');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            guidedLessons.forEach((item, index) => {
+                const details = document.createElement('details');
+                details.className = "group border border-slate-800 bg-slate-900/60 rounded-2xl p-4 transition-all hover:bg-slate-900 cursor-pointer [&_summary::-webkit-details-marker]:hidden";
+                details.innerHTML = `
+                    <summary class="flex justify-between items-center font-bold text-slate-200">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-indigo-900/80 text-indigo-300 font-bold rounded-full w-7 h-7 flex items-center justify-center text-xs border border-indigo-700">${index + 1}</span>
+                            <p class="text-sm md:text-base">${item.sentence}</p>
+                        </div>
+                        <span class="ml-4 flex-shrink-0 bg-slate-800 p-1 rounded-full border border-slate-700 text-xs text-slate-400 transition-transform group-open:-rotate-180">
+                            ▼
+                        </span>
+                    </summary>
+                    <div class="mt-3 pl-10 border-t border-slate-800 pt-3 text-xs md:text-sm text-slate-300 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="bg-indigo-600 text-white text-[11px] px-2.5 py-0.5 rounded-md font-bold">${item.type}</span>
+                                <span class="font-mono text-xs bg-slate-800 text-amber-300 px-2 py-0.5 rounded-md font-semibold border border-slate-700">${item.structure}</span>
+                            </div>
+                            <button onclick="event.stopPropagation(); speakTextGemini('${item.sentence.replace(/<[^>]*>/g, '')}', 'Kore', this)" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-300 px-3 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1">
+                                🔊 Listen (TTS)
+                            </button>
+                        </div>
+                        <p class="leading-relaxed text-slate-300 font-medium">${item.desc}</p>
+                    </div>
+                `;
+                container.appendChild(details);
+            });
+        }
+
+        function renderExercise1() {
+            const container = document.getElementById('ex1-container');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            ex1Questions.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "p-5 md:p-6 bg-slate-900/80 rounded-2xl border border-slate-800 transition-all hover:border-slate-700";
+
+                let optionsHTML = '';
+                item.options.forEach(opt => {
+                    optionsHTML += `
+                        <label class="flex items-center gap-3 p-3 bg-slate-950 rounded-xl border border-slate-800 cursor-pointer hover:border-indigo-500 transition-all">
+                            <input type="radio" name="ex1-q${index}" value="${opt.val}" class="accent-indigo-500 h-4 w-4">
+                            <span class="text-xs sm:text-sm font-bold text-slate-200">${opt.val}) ${opt.text}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-start gap-3">
+                                <span class="bg-indigo-900/80 text-indigo-300 font-bold rounded-full w-7 h-7 flex items-center justify-center text-xs mt-0.5 border border-indigo-700">${index + 1}</span>
+                                <h4 class="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed">${item.sentence}</h4>
+                            </div>
+                            <span id="ex1-feedback-icon-${index}" class="text-2xl"></span>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            ${optionsHTML}
+                        </div>
+
+                        <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <div class="text-xs text-slate-400 font-bold">
+                                🕵️‍♂️ Select Grammar/Vocabulary Category:
+                            </div>
+                            <select id="ex1-rule-${index}" class="border border-slate-800 rounded-lg p-2 bg-slate-900 text-xs font-semibold text-slate-200 w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="">-- Choose Category --</option>
+                                <option value="Past Repeated Action">Past Repeated Action (would)</option>
+                                <option value="Past State">Past State (used to)</option>
+                                <option value="Process of Adaptation">Process of Adaptation (get used to)</option>
+                                <option value="State of Familiarity">State of Familiarity (be used to)</option>
+                                <option value="Familiarity Grammar">Familiarity Verb Pattern (-ing)</option>
+                                <option value="Sleep Vocabulary">Sleep Vocabulary</option>
+                                <option value="Sleep Lexis Idiom">Sleep Lexis Idiom</option>
+                                <option value="Sleep Facts Vocabulary">Sleep Facts Vocabulary</option>
+                            </select>
+                        </div>
+                        
+                        <div id="ex1-explanation-${index}" class="hidden p-3 text-xs font-semibold rounded-lg border mt-1"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkExercise1() {
+            let correctCount = 0;
+            
+            ex1Questions.forEach((item, index) => {
+                const selectedRadio = document.querySelector(`input[name="ex1-q${index}"]:checked`);
+                const ruleSelect = document.getElementById(`ex1-rule-${index}`);
+                const feedbackIcon = document.getElementById(`ex1-feedback-icon-${index}`);
+                const explanationDiv = document.getElementById(`ex1-explanation-${index}`);
+                
+                let qCorrect = (selectedRadio && selectedRadio.value === item.correctOpt && ruleSelect.value === item.correctRule);
+
+                if (qCorrect) {
+                    correctCount++;
+                    feedbackIcon.textContent = '✅';
+                    explanationDiv.className = "p-3 bg-emerald-950/80 text-emerald-200 text-xs font-semibold rounded-lg border border-emerald-800 mt-1 block";
+                    explanationDiv.innerHTML = `<strong>Correct!</strong> Option ${item.correctOpt} categorized as ${item.correctRule} is perfect. (${item.ruleReason})`;
+                } else {
+                    feedbackIcon.textContent = '❌';
+                    explanationDiv.className = "p-3 bg-rose-950/80 text-rose-200 text-xs font-semibold rounded-lg border border-rose-800 mt-1 block";
+                    explanationDiv.innerHTML = `<strong>Incorrect.</strong> Correct answer: Option <strong>${item.correctOpt}</strong> categorized as <strong>${item.correctRule}</strong>. (${item.ruleReason})`;
+                }
+            });
+
+            scores.ex1 = correctCount;
+            answered.ex1 = true;
+            document.getElementById('ex1-score-display').innerHTML = `Score: <span class="text-amber-300 font-bold">${correctCount} / 15</span>`;
+            updateOverallProgress();
+        }
+
+        function renderExercise2() {
+            const container = document.getElementById('ex2-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            ex2Questions.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "p-5 md:p-6 bg-slate-900/80 rounded-2xl border border-slate-800 transition-all hover:border-slate-700";
+
+                card.innerHTML = `
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-start gap-3">
+                                <span class="bg-indigo-900/80 text-indigo-300 font-bold rounded-full w-7 h-7 flex items-center justify-center text-xs mt-0.5 border border-indigo-700">${index + 1}</span>
+                                <div>
+                                    <h4 class="text-sm sm:text-base text-rose-400 font-semibold leading-relaxed">"${item.errorStr}"</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Correct the error and type the complete revised sentence.</p>
+                                </div>
+                            </div>
+                            <span id="ex2-feedback-icon-${index}" class="text-2xl"></span>
+                        </div>
+
+                        <input type="text" id="ex2-input-${index}" placeholder="Type complete corrected sentence..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs sm:text-sm font-semibold text-slate-100 focus:outline-none focus:border-indigo-500 transition-all">
+
+                        <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <div class="text-xs text-slate-400 font-bold">
+                                🕵️‍♂️ Select Rule Category:
+                            </div>
+                            <select id="ex2-rule-${index}" class="border border-slate-800 rounded-lg p-2 bg-slate-900 text-xs font-semibold text-slate-200 w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="">-- Choose Category --</option>
+                                <option value="Past State">Past State (used to vs would)</option>
+                                <option value="Past Habit">Past Habit (used to / would)</option>
+                                <option value="State of Familiarity">State of Familiarity (be used to)</option>
+                                <option value="Process of Adaptation">Process of Adaptation (get used to)</option>
+                                <option value="Familiarity Grammar">Familiarity Verb Pattern (-ing)</option>
+                                <option value="Past Habit vs State of Familiarity">Past Habit vs Familiarity</option>
+                                <option value="Sleep Lexis Idiom">Sleep Lexis Idiom</option>
+                                <option value="Sleep Vocabulary">Sleep Vocabulary</option>
+                                <option value="Coursebook Fact Lexis">Coursebook Fact Lexis</option>
+                            </select>
+                        </div>
+
+                        <div id="ex2-explanation-${index}" class="hidden p-3 text-xs font-semibold rounded-lg border mt-1"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function checkExercise2WithGemini() {
+            const evalBtn = document.getElementById('btn-eval-ex2');
+            evalBtn.disabled = true;
+            evalBtn.innerHTML = `<span>⏳</span> Evaluating with Gemini AI...`;
+
+            let correctCount = 0;
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            for (let index = 0; index < ex2Questions.length; index++) {
+                const item = ex2Questions[index];
+                const userText = document.getElementById(`ex2-input-${index}`).value.trim();
+                const ruleSelect = document.getElementById(`ex2-rule-${index}`);
+                const feedbackIcon = document.getElementById(`ex2-feedback-icon-${index}`);
+                const explanationDiv = document.getElementById(`ex2-explanation-${index}`);
+
+                const userRuleChoice = ruleSelect.value;
+                const ruleMatch = (userRuleChoice === item.rule);
+
+                if (!userText) {
+                    feedbackIcon.textContent = '❌';
+                    explanationDiv.className = "p-3 bg-amber-950/80 text-amber-200 border border-amber-800 text-xs font-semibold rounded-xl block mt-1";
+                    explanationDiv.innerHTML = `⚠️ Please type a corrected sentence. (Expected rule: <strong>${item.rule}</strong>)`;
+                    continue;
+                }
+
+                explanationDiv.className = "p-3 shimmer border border-indigo-800 text-xs text-indigo-200 font-semibold rounded-xl block mt-1";
+                explanationDiv.innerHTML = "🤖 Gemini AI is evaluating your corrected sentence...";
+
+                const systemPrompt = `You are a B1/B2 English teacher evaluating error corrections.
+Original sentence with flaw: "${item.errorStr}"
+Target sample correction: "${item.correctAnswers[0]}"
+
+Instructions:
+1. Determine if the student's correction fixes the sleep vocabulary or habitual grammar flaw accurately.
+2. Be concise and encouraging in feedback (1-2 sentences).
+
+Respond strictly in JSON format:
+- "isGrammarCorrect": boolean
+- "feedback": string`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: `Student sentence: "${userText}"` }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    generationConfig: { responseMimeType: "application/json" }
+                };
+
+                let aiGrammarCorrect = false;
+                let aiFeedbackText = "";
+
+                try {
+                    const response = await fetchWithRetry(apiUrl, payload);
+                    const result = await response.json();
+                    const aiContent = JSON.parse(result.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+                    aiGrammarCorrect = !!aiContent.isGrammarCorrect;
+                    aiFeedbackText = aiContent.feedback || "Sentence evaluated.";
+                } catch (err) {
+                    const cleanUser = userText.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ');
+                    aiGrammarCorrect = item.correctAnswers.some(ans => {
+                        const cleanAns = ans.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ');
+                        return cleanUser === cleanAns;
+                    });
+                    aiFeedbackText = aiGrammarCorrect 
+                        ? `Correct! "${item.correctAnswers[0]}" fixes the error.`
+                        : `Target correction: "${item.correctAnswers[0]}".`;
+                }
+
+                let ruleFeedbackText = ruleMatch
+                    ? `<span class="text-emerald-400 font-bold">Category: Correct (${item.rule}).</span>`
+                    : `<span class="text-rose-400 font-bold">Category: Incorrect. Selected '${userRuleChoice || 'None'}', expected '${item.rule}'. (${item.explanation})</span>`;
+
+                if (aiGrammarCorrect && ruleMatch) {
+                    correctCount++;
+                    feedbackIcon.textContent = '✅';
+                    explanationDiv.className = "p-3 bg-emerald-950/80 text-emerald-200 text-xs font-semibold rounded-lg border border-emerald-800 mt-1 block space-y-1";
+                    explanationDiv.innerHTML = `<div><strong>✅ Sentence Syntax:</strong> ${aiFeedbackText}</div><div>${ruleFeedbackText}</div>`;
+                } else {
+                    feedbackIcon.textContent = '❌';
+                    explanationDiv.className = "p-3 bg-rose-950/80 text-rose-200 text-xs font-semibold rounded-lg border border-rose-800 mt-1 block space-y-1";
+                    explanationDiv.innerHTML = `<div><strong>${aiGrammarCorrect ? '✅' : '❌'} Sentence Syntax:</strong> ${aiFeedbackText}</div><div>${ruleFeedbackText}</div>`;
+                }
+            }
+
+            scores.ex2 = correctCount;
+            answered.ex2 = true;
+            document.getElementById('ex2-score-display').innerHTML = `Score: <span class="text-amber-300 font-bold">${correctCount} / 15</span>`;
+            evalBtn.disabled = false;
+            evalBtn.innerHTML = `Check Exercise 2 Answers`;
+            updateOverallProgress();
+        }
+
+        function renderExercise3() {
+            const container = document.getElementById('ex3-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            ex3Questions.forEach((item, index) => {
+                const row = document.createElement('div');
+                row.className = "flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-slate-900/80 rounded-xl border border-slate-800 gap-3 transition-all hover:bg-slate-900";
+
+                row.innerHTML = `
+                    <div class="flex items-start gap-3 flex-1">
+                        <span class="bg-indigo-900/80 text-indigo-300 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs mt-0.5 border border-indigo-700">${index + 1}</span>
+                        <p class="text-slate-200 font-semibold text-xs sm:text-sm">${item.sentence.replace('________', '_______________')}</p>
+                    </div>
+                    <div class="flex items-center gap-2 self-end sm:self-auto">
+                        <input type="text" id="ex3-input-${index}" placeholder="Missing word..." class="border border-slate-800 rounded-lg p-2 bg-slate-950 text-xs font-bold text-slate-100 w-44 focus:outline-none focus:border-indigo-500">
+                        <span id="ex3-feedback-icon-${index}" class="text-xl w-6 text-center"></span>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function checkExercise3() {
+            let correctCount = 0;
+
+            ex3Questions.forEach((item, index) => {
+                const input = document.getElementById(`ex3-input-${index}`);
+                const feedbackIcon = document.getElementById(`ex3-feedback-icon-${index}`);
+                const userVal = input.value.trim().toLowerCase();
+                const expected = item.correct.toLowerCase();
+
+                if (userVal === expected) {
+                    correctCount++;
+                    feedbackIcon.textContent = '✅';
+                    input.className = "border-2 border-emerald-500 rounded-lg p-2 bg-emerald-950/80 text-xs font-bold text-emerald-200 focus:outline-none";
+                } else {
+                    feedbackIcon.textContent = '❌';
+                    input.className = "border-2 border-rose-500 rounded-lg p-2 bg-rose-950/80 text-xs font-bold text-rose-200 focus:outline-none";
+                    input.title = `Expected: ${item.correct}`;
+                }
+            });
+
+            scores.ex3 = correctCount;
+            answered.ex3 = true;
+            document.getElementById('ex3-score-display').innerHTML = `Score: <span class="text-amber-300 font-bold">${correctCount} / 15</span>`;
+            updateOverallProgress();
+        }
+
+        function renderExercise4() {
+            const container = document.getElementById('ex4-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            ex4Prompts.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "p-5 md:p-6 bg-slate-900/80 rounded-2xl border border-slate-800 transition-all hover:border-slate-700";
+
+                card.innerHTML = `
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-start gap-3">
+                                <span class="bg-indigo-900/80 text-indigo-300 font-bold rounded-full w-7 h-7 flex items-center justify-center text-xs mt-0.5 border border-indigo-700">${index + 1}</span>
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Scenario ${index + 1}</p>
+                                    <h4 class="text-sm sm:text-base font-bold text-slate-100 leading-relaxed mt-0.5">${item.scenario}</h4>
+                                </div>
+                            </div>
+                            <span id="ex4-feedback-icon-${index}" class="text-2xl"></span>
+                        </div>
+
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-300 font-bold flex items-center gap-2">
+                            <span>🎯 Constraint:</span>
+                            <span class="text-amber-300 font-extrabold">${item.ruleConstraint}</span>
+                        </div>
+
+                        <textarea id="ex4-textarea-${index}" rows="2" placeholder="Write your sentence here..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs sm:text-sm font-semibold text-slate-100 focus:outline-none focus:border-indigo-500 transition-all resize-none"></textarea>
+
+                        <div id="ex4-ai-feedback-${index}" class="hidden p-3.5 rounded-xl text-xs font-semibold border transition-all"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function checkExercise4WithGemini() {
+            const evalBtn = document.getElementById('btn-eval-ex4');
+            evalBtn.disabled = true;
+            evalBtn.innerHTML = `<span>⏳</span> Evaluating with Gemini AI...`;
+
+            let correctCount = 0;
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            for (let index = 0; index < ex4Prompts.length; index++) {
+                const item = ex4Prompts[index];
+                const textVal = document.getElementById(`ex4-textarea-${index}`).value.trim();
+                const feedbackDiv = document.getElementById(`ex4-ai-feedback-${index}`);
+                const feedbackIcon = document.getElementById(`ex4-feedback-icon-${index}`);
+
+                if (!textVal) {
+                    feedbackIcon.textContent = '❌';
+                    feedbackDiv.className = "p-3 bg-amber-950/80 text-amber-200 border border-amber-800 text-xs font-semibold rounded-xl block";
+                    feedbackDiv.innerHTML = "⚠️ Please write a sentence first before evaluating.";
+                    continue;
+                }
+
+                feedbackDiv.className = "p-3 shimmer border border-indigo-800 text-xs text-indigo-200 font-semibold rounded-xl block";
+                feedbackDiv.innerHTML = "🤖 Gemini AI is reviewing your sentence...";
+
+                const systemPrompt = `You are an expert B1/B2 English teacher. Evaluate the student's sentence on Sleep Lexis or Habitual Structures.
+Required Constraint: ${item.ruleConstraint}
+Prompt Context: ${item.scenario}
+
+Criteria:
+1. Is the sentence grammatically accurate for B1/B2 English?
+2. Does it accurately follow the specified constraint (e.g. used to, would, be/get used to, sleep lexis)?
+3. Provide encouraging feedback (max 2 sentences).
+
+Respond strictly in JSON format:
+- "isCorrect": boolean
+- "feedback": string`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: `Student sentence: "${textVal}"` }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    generationConfig: { responseMimeType: "application/json" }
+                };
+
+                try {
+                    const response = await fetchWithRetry(apiUrl, payload);
+                    const result = await response.json();
+                    const aiContent = JSON.parse(result.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+
+                    if (aiContent.isCorrect) {
+                        correctCount++;
+                        feedbackIcon.textContent = '✅';
+                        feedbackDiv.className = "p-3 bg-emerald-950/80 text-emerald-200 border border-emerald-800 text-xs font-semibold rounded-xl block";
+                        feedbackDiv.innerHTML = `<strong>🌟 Teacher Feedback:</strong> ${aiContent.feedback}`;
+                    } else {
+                        feedbackIcon.textContent = '❌';
+                        feedbackDiv.className = "p-3 bg-rose-950/80 text-rose-200 border border-rose-800 text-xs font-semibold rounded-xl block";
+                        feedbackDiv.innerHTML = `<strong>💡 Teacher Suggestion:</strong> ${aiContent.feedback}`;
+                    }
+                } catch (err) {
+                    if (textVal.split(/\s+/).length >= 4) {
+                        correctCount++;
+                        feedbackIcon.textContent = '✅';
+                        feedbackDiv.className = "p-3 bg-emerald-950/80 text-emerald-200 border border-emerald-800 text-xs font-semibold rounded-xl block";
+                        feedbackDiv.innerHTML = `<strong>Approved!</strong> Sentence appears valid for B1/B2 practice.`;
+                    } else {
+                        feedbackIcon.textContent = '❌';
+                        feedbackDiv.className = "p-3 bg-rose-950/80 text-rose-200 border border-rose-800 text-xs font-semibold rounded-xl block";
+                        feedbackDiv.innerHTML = `<strong>Revision Needed:</strong> Sentence is too short.`;
+                    }
+                }
+            }
+
+            scores.ex4 = correctCount;
+            answered.ex4 = true;
+            document.getElementById('ex4-score-display').innerHTML = `Evaluated: <span class="text-amber-300 font-bold">${correctCount} / 15</span>`;
+            evalBtn.disabled = false;
+            evalBtn.innerHTML = `<span>✨</span> Evaluate All with Gemini AI`;
+            updateOverallProgress();
+        }
+
+        function initChatSystem() {
+            selectChatModel('doctor');
+        }
+
+        function selectChatModel(modelType) {
+            currentChatModel = modelType;
+
+            const cardDoctor = document.getElementById('card-model-corp');
+            const cardFriend = document.getElementById('card-model-hist');
+            const badgeDoctor = document.getElementById('badge-corp-active');
+            const badgeFriend = document.getElementById('badge-hist-active');
+            const title = document.getElementById('chat-partner-title');
+            const subtitle = document.getElementById('chat-partner-sub');
+            const avatar = document.getElementById('chat-avatar');
+
+            if (modelType === 'doctor') {
+                if (cardDoctor) cardDoctor.className = "p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-950/40 cursor-pointer transition-all hover:shadow-md relative overflow-hidden";
+                if (cardFriend) cardFriend.className = "p-5 rounded-2xl border-2 border-slate-800 bg-slate-900/40 cursor-pointer transition-all hover:shadow-md relative overflow-hidden";
+                if (badgeDoctor) badgeDoctor.classList.remove('hidden');
+                if (badgeFriend) badgeFriend.classList.add('hidden');
+
+                if (avatar) avatar.textContent = "🩺";
+                if (title) title.textContent = "Dr. Neil Stanley (Sleep Expert)";
+                if (subtitle) subtitle.textContent = "Ready to discuss your sleep hygiene and habits";
+            } else {
+                if (cardFriend) cardFriend.className = "p-5 rounded-2xl border-2 border-purple-600 bg-purple-950/40 cursor-pointer transition-all hover:shadow-md relative overflow-hidden";
+                if (cardDoctor) cardDoctor.className = "p-5 rounded-2xl border-2 border-slate-800 bg-slate-900/40 cursor-pointer transition-all hover:shadow-md relative overflow-hidden";
+                if (badgeFriend) badgeFriend.classList.remove('hidden');
+                if (badgeDoctor) badgeDoctor.classList.add('hidden');
+
+                if (avatar) avatar.textContent = "🧸";
+                if (title) title.textContent = "Nostalgic Childhood Friend";
+                if (subtitle) subtitle.textContent = "Ready to discuss childhood bedtime routines and dreams";
+            }
+
+            renderChatStarters();
+            if (getCurrentHistory().length === 0) {
+                sendInitialBotGreeting();
+            } else {
+                renderChatFeed();
+            }
+        }
+
+        function getCurrentHistory() {
+            return currentChatModel === 'doctor' ? chatHistoryDoctor : chatHistoryFriend;
+        }
+
+        function renderChatStarters() {
+            const container = document.getElementById('chat-starters-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const starters = currentChatModel === 'doctor' ? [
+                "I find it hard to get used to sleeping without an alarm...",
+                "I suffer from insomnia when I have jet lag...",
+                "I am used to taking a short nap after lunch..."
+            ] : [
+                "When I was a kid, my dad would read me stories...",
+                "I used to be terrified of having nightmares...",
+                "We used to build pillow forts on weekends..."
+            ];
+
+            starters.forEach(s => {
+                const btn = document.createElement('button');
+                btn.className = "bg-slate-800 border border-slate-700 text-slate-300 hover:border-indigo-500 hover:text-white px-2.5 py-1 rounded-lg text-xs font-semibold transition-all";
+                btn.textContent = s;
+                btn.onclick = () => {
+                    document.getElementById('chat-input').value = s;
+                    document.getElementById('chat-input').focus();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function sendInitialBotGreeting() {
+            const history = getCurrentHistory();
+            if (currentChatModel === 'doctor') {
+                history.push({
+                    sender: 'ai',
+                    text: "Hello! I am Dr. Neil Stanley, sleep specialist. We shall discuss your sleep routines and hygiene using 'be/get used to + verb-ing' and sleep vocabulary.\n\nTo start: How many hours of sleep are you used to getting every night, and do you sleep under a warm duvet?",
+                    feedback: null
+                });
+            } else {
+                history.push({
+                    sender: 'ai',
+                    text: "Hey! Remember when we were kids? Let's talk about our old bedtime routines using 'used to' and 'would'!\n\nTo start: Did someone use to read you bedtime stories, or would you fall asleep watching TV?",
+                    feedback: null
+                });
+            }
+            renderChatFeed();
+        }
+
+        function renderChatFeed() {
+            const container = document.getElementById('chat-messages');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const history = getCurrentHistory();
+
+            history.forEach(msg => {
+                const wrapper = document.createElement('div');
+                wrapper.className = `flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'} space-y-1`;
+
+                if (msg.sender === 'user') {
+                    wrapper.innerHTML = `
+                        <div class="bg-indigo-600 text-white p-3 sm:p-4 rounded-2xl max-w-[85%] sm:max-w-[75%] chat-bubble-user text-xs sm:text-sm font-medium shadow-sm">
+                            ${escapeHTML(msg.text)}
+                        </div>
+                    `;
+                } else {
+                    let feedbackHTML = '';
+                    if (msg.feedback) {
+                        feedbackHTML = `
+                            <div class="mb-2 p-3 bg-indigo-950/90 border border-indigo-800 rounded-xl text-xs text-indigo-200 font-semibold space-y-1">
+                                <div class="flex items-center gap-1.5 font-bold text-amber-300">
+                                    <span>💡</span> Teacher Grammar Note:
+                                </div>
+                                <p>${escapeHTML(msg.feedback)}</p>
+                            </div>
+                        `;
+                    }
+
+                    wrapper.innerHTML = `
+                        <div class="bg-slate-900 border border-slate-800 text-slate-100 p-3 sm:p-4 rounded-2xl max-w-[90%] sm:max-w-[80%] chat-bubble-ai text-xs sm:text-sm shadow-sm leading-relaxed">
+                            ${feedbackHTML}
+                            <div>${escapeHTML(msg.text)}</div>
+                            <div class="mt-2 flex gap-2">
+                                <button onclick="speakTextGemini('${escapeHTML(msg.text.replace(/'/g, "\\'"))}', 'Kore', this)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-indigo-300 font-bold px-2.5 py-1 rounded-lg border border-slate-700 flex items-center gap-1">
+                                    🔊 Listen (TTS)
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                container.appendChild(wrapper);
+            });
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        async function sendChatMessage() {
+            const inputEl = document.getElementById('chat-input');
+            const userMsg = inputEl.value.trim();
+            if (!userMsg) return;
+
+            const sendBtn = document.getElementById('btn-chat-send');
+            const history = getCurrentHistory();
+
+            history.push({ sender: 'user', text: userMsg });
+            inputEl.value = '';
+            renderChatFeed();
+
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = `<span>⏳ Thinking...</span>`;
+
+            const isDoctor = (currentChatModel === 'doctor');
+            const systemPrompt = `You are a B1/B2 English Conversation Partner in a chatbot interface focusing on SLEEP LEXIS and HABITUAL GRAMMAR.
+Current Persona: ${isDoctor ? 'Dr. Neil Stanley (Focusing on sleep hygiene, insomnia, jet lag, and "be/get used to + verb-ing")' : 'Nostalgic Childhood Friend (Focusing on bedtime memories, nightmares, "used to", and "would")'}
+
+Tasks for each student message:
+1. Analyze the student's message for target grammar (used to, would, be/get used to) and sleep vocabulary accuracy.
+2. Formulate a brief, helpful "grammarFeedback" string (1-2 sentences). Praise correct usage or gently correct errors.
+3. Formulate a friendly "reply" (2-3 sentences) in character responding to their ideas and prompting further conversation.
+
+Respond strictly in JSON format:
+- "grammarFeedback": string
+- "reply": string`;
+
+            const chatContext = history.slice(-6).map(m => `${m.sender.toUpperCase()}: ${m.text}`).join('\n');
+
+            const payload = {
+                contents: [{ parts: [{ text: `Conversation History:\n${chatContext}\n\nLatest Student Message: "${userMsg}"` }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: { responseMimeType: "application/json" }
+            };
+
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetchWithRetry(apiUrl, payload);
+                const result = await response.json();
+                const aiContent = JSON.parse(result.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+
+                history.push({
+                    sender: 'ai',
+                    text: aiContent.reply || "Fascinating! How does that habit affect your sleep overall?",
+                    feedback: aiContent.grammarFeedback || "Great use of English sleep structures!"
+                });
+            } catch (err) {
+                history.push({
+                    sender: 'ai',
+                    text: isDoctor 
+                        ? "That is interesting. Getting used to a proper sleep routine takes discipline!"
+                        : "Haha, I remember those days! We used to talk until late at night.",
+                    feedback: "Good effort! Remember that 'be/get used to' needs verb+ing."
+                });
+            }
+
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = `<span>Send</span> 🚀`;
+            renderChatFeed();
+        }
+
+        function resetChat() {
+            if (currentChatModel === 'doctor') {
+                chatHistoryDoctor = [];
+            } else {
+                chatHistoryFriend = [];
+            }
+            sendInitialBotGreeting();
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        async function fetchWithRetry(url, payload, retries = 2, delay = 1000) {
+            for (let i = 0; i <= retries; i++) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) return res;
+                } catch (e) {
+                    if (i === retries) throw e;
+                }
+                await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+            }
+        }
+
+        function updateOverallProgress() {
+            const totalPossible = 60;
+            const currentScore = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4;
+            const percent = Math.round((currentScore / totalPossible) * 100);
+
+            const progressEl = document.getElementById('overall-progress');
+            const percentEl = document.getElementById('progress-percent');
+            if (progressEl) progressEl.style.width = `${percent}%`;
+            if (percentEl) percentEl.textContent = `${percent}%`;
+
+            if (percent === 100 && answered.ex1 && answered.ex2 && answered.ex3 && answered.ex4) {
+                const modal = document.getElementById('success-modal');
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        window.onload = function() {
+            renderTeacherAnalysis();
+            renderExercise1();
+            renderExercise2();
+            renderExercise3();
+            renderExercise4();
+            initChatSystem();
+            updateOverallProgress();
+        };
+
+    </script>
+</body>
+</html>
