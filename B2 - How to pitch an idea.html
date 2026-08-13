@@ -1067,11 +1067,13 @@ Greet me warmly in professional English and invite me to present my pitch propos
                 return;
             }
 
+            const apiKey = getGeminiApiKey();
+            if (!apiKey) return;
+
             fb.classList.remove('hidden');
             fb.className = "text-xs font-semibold text-sky-950 block bg-sky-50 p-3.5 rounded-xl border border-sky-200 mt-2";
             fb.innerHTML = `<span class="loading-spinner mr-2"></span> <strong>AI Coach is analyzing your critique...</strong>`;
 
-            const apiKey = "";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
             const caseObj = pitchCases.find(c => c.id === caseId);
@@ -1169,11 +1171,13 @@ Return JSON:
                 return;
             }
 
+            const apiKey = getGeminiApiKey();
+            if (!apiKey) return;
+
             fb.classList.remove('hidden');
             fb.className = "text-xs font-semibold text-sky-950 block bg-sky-50 p-3.5 rounded-xl border border-sky-200 mt-2";
             fb.innerHTML = `<span class="loading-spinner mr-2"></span> <strong>AI Coach is evaluating your revised pitch structure...</strong>`;
 
-            const apiKey = "";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
             const caseObj = pitchCases.find(c => c.id === caseId);
@@ -1358,11 +1362,13 @@ Return JSON:
                 return;
             }
 
+            const apiKey = getGeminiApiKey();
+            if (!apiKey) return;
+
             fb.classList.remove('hidden');
             fb.className = "text-xs font-semibold text-sky-950 block bg-sky-50 p-3.5 rounded-xl border border-sky-200 mt-3";
             fb.innerHTML = `<span class="loading-spinner mr-2"></span> <strong>AI Pitch Coach is evaluating your 5-step framing...</strong>`;
 
-            const apiKey = "";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
             const fullPitch = `Problem: ${step1}\nProposal: ${step2}\nBenefit: ${step3}\nObjection: ${step4}\nCall to Action: ${step5}`;
@@ -1619,6 +1625,23 @@ Return JSON format:
             }
             document.body.removeChild(ta);
         }
+
+        function getGeminiApiKey() {
+            const stored = localStorage.getItem('geminiApiKey');
+            if (stored && stored.trim()) {
+                return stored.trim();
+            }
+            const entered = prompt('No Gemini API key found. Please enter your Gemini API key from https://aistudio.google.com/apikey (it will be saved in your browser).');
+            if (entered && entered.trim()) {
+                localStorage.setItem('geminiApiKey', entered.trim());
+                return entered.trim();
+            }
+            return null;
+        }
+
+        window.addEventListener('pagehide', function () {
+            localStorage.removeItem('geminiApiKey');
+        });
 
         function updateOverallProgress() {
             const total = 30; // 10 + 10 + 10
