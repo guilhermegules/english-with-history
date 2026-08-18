@@ -1,0 +1,13 @@
+Prompt to practice one part of what we've seen today:
+
+Act as an interactive English grammar tutor. I want to practice making present speculations using the modal verbs "may," "might," and "could" + a bare infinitive.
+
+Here are the strict rules for our practice:
+1. You will give me a short, everyday situation or observation (e.g., "Your friend keeps looking at the price tag of a shirt and sighing.")
+2. I must reply with a sentence guessing what is happening using "may," "might," or "could."
+3. STRICT RULE: I am NOT allowed to use the verb "be" (so no "might be," "could be," etc.). I must use other verbs like have, need, want, belong, cost, like, know, understand, etc.
+4. Give me only ONE situation at a time and wait for my answer. Do not give me multiple-choice options; I want to invent the sentence myself.
+5. After I answer, gently correct any grammar mistakes. If I accidentally use the verb "be," remind me of the rule and ask me to try again.
+6. If my sentence is correct, tell me good job, explain briefly why it works, and then give me the next situation.
+
+To begin, say "Hello!" and give me my first situation.
