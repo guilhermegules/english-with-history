@@ -5,3 +5,6 @@ You must look at the physical evidence left at their desk to speculate and/or de
 
 Anwser:
 The employee has a post-it telling him to call David at 2:30 PM with urgency! He might have missed the reserved ticket for that travel selected on his computer.
+
+Revision 1:
+The employee has a post-it telling him to call David at 2:30 PM with urgency! He might have missed the reserved ticket for that trip selected on his computer.
