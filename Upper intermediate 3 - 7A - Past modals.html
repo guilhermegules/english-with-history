@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1-B2 Mastery: Past Modals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .tab-active { 
+            color: #4f46e5; 
+            border-bottom: 2px solid #4f46e5;
+            font-weight: 600;
+        }
+        .grammar-container h2 { 
+            margin-top: 3.5rem; 
+            margin-bottom: 1.5rem; 
+            font-size: 1.85rem; 
+            font-weight: 800; 
+            color: #0f172a; 
+            letter-spacing: -0.025em;
+        }
+        .grammar-container h3 { 
+            margin-top: 2.5rem; 
+            margin-bottom: 1rem; 
+            font-size: 1.1rem; 
+            font-weight: 700; 
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+        }
+        .grammar-container h3::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+            margin-left: 1rem;
+        }
+        .grammar-container p { 
+            margin-bottom: 1.25rem; 
+            line-height: 1.8; 
+            color: #334155;
+        }
+        .exercise-item { 
+            margin-bottom: 1.5rem; 
+            padding: 1.5rem; 
+            border-radius: 0.75rem; 
+            border: 1px solid #e2e8f0; 
+            background: white;
+            transition: box-shadow 0.2s;
+        }
+        .ex-input { 
+            border: 1px solid #cbd5e1; 
+            border-radius: 0.5rem; 
+            padding: 0.5rem 0.75rem; 
+            width: 100%; 
+            max-width: 450px; 
+            margin: 0.75rem 0; 
+            display: block; 
+            transition: all 0.2s; 
+            outline: none;
+        }
+        .ex-select { 
+            margin: 0.25rem 0; 
+            display: inline-block; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 0.5rem; 
+            padding: 0.4rem; 
+            background-color: #fff; 
+            outline: none;
+        }
+
+        .ex-input.correct, .ex-select.correct { border-color: #10b981; background-color: #f0fdf4; color: #065f46; }
+        .ex-input.incorrect, .ex-select.incorrect { border-color: #ef4444; background-color: #fef2f2; color: #991b1b; }
+        .ex-input.revealed, .ex-select.revealed { border-color: #6366f1; background-color: #eef2ff; font-weight: 600; color: #3730a3; }
+
+        .justification { 
+            margin-top: 1rem; 
+            font-size: 0.875rem; 
+            color: #64748b; 
+            padding: 0.75rem 1rem; 
+            background-color: #f8fafc;
+            border-radius: 0.5rem;
+            border: 1px solid #f1f5f9;
+            display: none; 
+        }
+
+        .control-btn { 
+            padding: 0.6rem 1.2rem; 
+            border-radius: 0.5rem; 
+            font-weight: 600; 
+            font-size: 0.875rem;
+            transition: all 0.2s; 
+            margin-right: 0.75rem; 
+            color: white; 
+            margin-bottom: 0.5rem; 
+        }
+        .btn-check { background-color: #1e293b; }
+        .btn-show { background-color: #6366f1; }
+        .btn-toggle { background-color: #94a3b8; }
+        .btn-erase { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+        
+        .masterclass-box { 
+            background-color: white; 
+            border: 1px solid #e2e8f0; 
+            padding: 2.5rem; 
+            border-radius: 1rem; 
+            margin: 2.5rem 0; 
+            position: relative;
+        }
+        
+        .pattern-tag {
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: #4f46e5;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .formula-card {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            margin: 1.5rem 0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .formula-card b { color: #f8fafc; }
+
+        ul.example-stack { list-style-type: none; margin-left: 0; padding-left: 1.5rem; border-left: 2px solid #e2e8f0; margin-bottom: 2rem; }
+        ul.example-stack li { margin-bottom: 1rem; position: relative; }
+        ul.example-stack li::before {
+            content: "→";
+            position: absolute;
+            left: -1.25rem;
+            color: #94a3b8;
+        }
+
+        .mini-ex-box {
+            background-color: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .transformation-box {
+            background: #f8fafc;
+            border-left: 4px solid #4f46e5;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .logic-step {
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-12">
+            <h1 class="text-5xl font-black text-slate-900 tracking-tight mb-4">Past Modals Masterclass</h1>
+            <p class="text-lg text-slate-500 leading-relaxed">
+                A definitive B1-B2 guide to speculation, deduction, and the complex art of expressing past regrets.
+            </p>
+        </header>
+
+        <nav class="flex space-x-8 mb-12 border-b border-slate-200">
+            <button id="tab-summary" class="pb-4 text-slate-500 hover:text-slate-700 transition-all tab-active" onclick="switchTab('summary')">Grammar Summary</button>
+            <button id="tab-exercises" class="pb-4 text-slate-500 hover:text-slate-700 transition-all" onclick="switchTab('exercises')">Practice Exercises</button>
+        </nav>
+
+        <main id="content-area">
+            <section id="section-summary" class="grammar-container">
+                
+                <!-- INTRODUCTION -->
+                <div class="masterclass-box shadow-sm">
+                    <p class="italic text-slate-500 mb-8 leading-loose text-lg">"In English, we often need to look back at the past and ask ourselves: 'What happened?' or 'What should have happened?' Since we can't change the past, we use modals to speculate about it. This lesson will guide you through the mental shifts required to differentiate between certainty, possibility, and regret."</p>
+                    
+                    <div class="pattern-tag">Module 1</div>
+                    <h2 class="!mt-0">Deduction: Must & Can't</h2>
+                    <p>We use <strong>Past Deduction</strong> when we look at evidence <u>now</u> and feel almost 100% certain about what happened <u>then</u>. Note that the opposite of 'Must have' is always 'Can't have'.</p>
+
+                    <div class="formula-card">
+                        <b>Must + have + Past Participle</b> (Almost certain YES) <br>
+                        <b>Can't / Couldn't + have + Past Participle</b> (Almost certain NO)
+                    </div>
+
+                    <h3>Meaning & Use:</h3>
+                    <p>Use <strong>Must have</strong> when the evidence is so strong that no other explanation seems possible. Use <strong>Can't have</strong> when the evidence proves that a situation was impossible.</p>
+                    <ul class="example-stack">
+                        <li>"The ground is soaking wet; it <strong>must have rained</strong> during the night."</li>
+                        <li>"I definitely remember leaving my bag here. Someone <strong>must have taken</strong> it."</li>
+                        <li>"You <strong>can't have seen</strong> Dave at the mall yesterday. He's been in Australia all week."</li>
+                        <li>"She <strong>couldn't have finished</strong> that entire report in an hour! It's too long."</li>
+                    </ul>
+
+                    <div id="mini-1-container" class="mini-ex-box">
+                        <p class="text-sm font-bold text-slate-500 mb-3 uppercase tracking-wider">Quick Check: Certainty</p>
+                        <div class="exercise-item !mb-3">
+                            <p class="text-slate-700">1. He hasn't eaten since yesterday. He ___ (must / be) hungry.</p>
+                            <input type="text" data-answer="must have been" class="ex-input" placeholder="input answer" oninput="clearFeedback(this)">
+                        </div>
+                        <div class="flex">
+                            <button class="control-btn btn-check !text-xs" onclick="controlExercise('mini-1', 'check')">Check</button>
+                            <button class="control-btn btn-show !text-xs" onclick="controlExercise('mini-1', 'show')">Show</button>
+                            <button class="control-btn btn-erase !text-xs" onclick="controlExercise('mini-1', 'erase')">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 2: SPECULATION -->
+                <div class="masterclass-box shadow-sm">
+                    <div class="pattern-tag">Module 2</div>
+                    <h2 class="!mt-0">Speculation: Might, May & Could</h2>
+                    <p>We use <strong>Past Speculation</strong> when we are <u>not sure</u>. We are simply offering a possibility. We are guessing around 40-50% certainty.</p>
+
+                    <div class="formula-card">
+                        <b>Might / May / Could + have + Past Participle</b>
+                    </div>
+
+                    <h3>Meaning & Use:</h3>
+                    <p>These are all interchangeable for positive possibility. However, for <strong>negative</strong> possibility, we usually use 'might not' or 'may not'. We rarely use 'could not' for speculation because it sounds like deduction (impossibility).</p>
+                    <ul class="example-stack">
+                        <li>"He <strong>might have forgotten</strong> about the meeting. He's quite forgetful."</li>
+                        <li>"I <strong>may have left</strong> my umbrella on the train, but I'm not certain."</li>
+                        <li>"They <strong>could have taken</strong> a different route to avoid the traffic jam."</li>
+                        <li>"She <strong>might not have received</strong> your text message yet." (Negative speculation).</li>
+                    </ul>
+
+                    <div id="mini-2-container" class="mini-ex-box">
+                        <p class="text-sm font-bold text-slate-500 mb-3 uppercase tracking-wider">Quick Check: Guessing</p>
+                        <div class="exercise-item !mb-3">
+                            <p class="text-slate-700">1. I don't know where my keys are. I ___ (might / leave) them in the car.</p>
+                            <input type="text" data-answer="might have left" class="ex-input" placeholder="input answer" oninput="clearFeedback(this)">
+                        </div>
+                        <div class="flex">
+                            <button class="control-btn btn-check !text-xs" onclick="controlExercise('mini-2', 'check')">Check</button>
+                            <button class="control-btn btn-show !text-xs" onclick="controlExercise('mini-2', 'show')">Show</button>
+                            <button class="control-btn btn-erase !text-xs" onclick="controlExercise('mini-2', 'erase')">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW MODULE: DEDUCTION VS SPECULATION LAB -->
+                <div class="masterclass-box shadow-sm">
+                    <div class="pattern-tag">Module 3</div>
+                    <h2 class="!mt-0">The Logic Lab: Deduction vs. Speculation</h2>
+                    <p>This is the most common area of confusion. Let's analyze 5 scenarios to see how the level of <strong>evidence</strong> dictates your modal choice.</p>
+
+                    <div class="space-y-4">
+                        <div class="p-4 border-l-4 border-indigo-500 bg-slate-50">
+                            <p><b>Scenario 1:</b> You see a wet street, but the sky is clear. <br>
+                            <span class="text-sm text-slate-600">Step 1: Check evidence. The whole street is wet. <br> Step 2: Logic. Is it 100% rain? Or a street cleaner? <br> Result: If you see rain on windows too, use <b>Deduction:</b> "It <u>must have</u> rained."</span></p>
+                        </div>
+                        <div class="p-4 border-l-4 border-amber-500 bg-slate-50">
+                            <p><b>Scenario 2:</b> Your friend is 20 minutes late and not answering her phone.<br>
+                            <span class="text-sm text-slate-600">Step 1: Evidence. She is missing. Phone is silent. <br> Step 2: Possible reasons? Traffic? Dead battery? Overslept? <br> Result: Since there are many possibilities, use <b>Speculation:</b> "She <u>might have</u> got stuck in traffic."</span></p>
+                        </div>
+                        <div class="p-4 border-l-4 border-indigo-500 bg-slate-50">
+                            <p><b>Scenario 3:</b> A person is trying to open a door with the wrong key. He looks frustrated.<br>
+                            <span class="text-sm text-slate-600">Result: He <u>must have</u> picked up the wrong set of keys. (No other logical reason for a frustrated man with a key that doesn't fit).</span></p>
+                        </div>
+                        <div class="p-4 border-l-4 border-amber-500 bg-slate-50">
+                            <p><b>Scenario 4:</b> You saw a light in the window of an abandoned house yesterday.<br>
+                            <span class="text-sm text-slate-600">Result: It <u>could have</u> been a reflection, or someone <u>might have</u> been inside. (Multiple possibilities).</span></p>
+                        </div>
+                        <div class="p-4 border-l-4 border-indigo-500 bg-slate-50">
+                            <p><b>Scenario 5:</b> You sent a letter 2 weeks ago and haven't had a reply. The person usually replies in 2 days.<br>
+                            <span class="text-sm text-slate-600">Result: The letter <u>must have</u> got lost in the mail. (Deduction based on their consistent habit).</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 4: SHOULD HAVE -->
+                <div class="masterclass-box shadow-sm">
+                    <div class="pattern-tag">Module 4</div>
+                    <h2 class="!mt-0">Regret & Criticism: Should have</h2>
+                    <p>Unlike the previous modules, <strong>Should have</strong> is not about guessing. it is about **judgment**. We use it to say that someone (including ourselves) did the <u>wrong thing</u> in the past.</p>
+
+                    <div class="formula-card">
+                        <b>Should + have + Past Participle</b> (The right action didn't happen) <br>
+                        <b>Shouldn't + have + Past Participle</b> (The wrong action did happen)
+                    </div>
+
+                    <h3>Meaning & Use:</h3>
+                    <ul class="example-stack">
+                        <li>"I failed. I <strong>should have studied</strong> harder." (Regret: I didn't study).</li>
+                        <li>"You <strong>shouldn't have shouted</strong> at him. He was only trying to help." (Criticism: You did shout).</li>
+                        <li>"We <strong>should have left</strong> earlier. Now we've missed the start."</li>
+                        <li>"I <strong>shouldn't have eaten</strong> that third piece of cake."</li>
+                    </ul>
+
+                    <div id="mini-4-container" class="mini-ex-box">
+                        <p class="text-sm font-bold text-slate-500 mb-3 uppercase tracking-wider">Quick Check: The 'Wrong Choice'</p>
+                        <div class="exercise-item !mb-3">
+                            <p class="text-slate-700">1. I didn't tell her the truth and now she's angry. <br> <b>I ___ (should / tell) her the truth.</b></p>
+                            <input type="text" data-answer="should have told" class="ex-input" placeholder="input answer" oninput="clearFeedback(this)">
+                        </div>
+                        <div class="flex">
+                            <button class="control-btn btn-check !text-xs" onclick="controlExercise('mini-4', 'check')">Check</button>
+                            <button class="control-btn btn-show !text-xs" onclick="controlExercise('mini-4', 'show')">Show</button>
+                            <button class="control-btn btn-erase !text-xs" onclick="controlExercise('mini-4', 'erase')">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-exercises" class="hidden space-y-8">
+                <!-- Practice items render here -->
+            </section>
+        </main>
+
+        <footer class="mt-20 pt-8 border-t border-slate-200 text-center text-slate-400 text-sm">
+            © 2024 B1-B2 Past Modals Hub
+        </footer>
+    </div>
+
+    <script>
+        const exData = {
+            ex1: {
+                title: "Task 1: Deduction vs Impossibility (Select)",
+                type: "select",
+                items: [
+                    { id: 1, sentence: "The road is soaking wet. It ___ (rain).", options: ["must have rained", "might have rained", "can't have rained"], ans: "must have rained", justification: "<b>Correct: must have rained</b> - The soaking wet road is strong physical evidence that rain definitely occurred. <br><b>Incorrect: might have rained</b> - This is too weak; 'might' implies you aren't sure, but wet ground is clear proof. <br><b>Incorrect: can't have rained</b> - This contradicts the evidence entirely." },
+                    { id: 2, sentence: "You ___ (see) Ellie at the party. She's in Japan!", options: ["must have seen", "could have seen", "can't have seen"], ans: "can't have seen", justification: "<b>Correct: can't have seen</b> - Since we know she is in another country, it is logically impossible to see her. <br><b>Incorrect: must have seen</b> - This would mean you are sure you saw her, which is impossible given her location. <br><b>Incorrect: could have seen</b> - This suggests it was possible, but her presence in Japan rules it out." },
+                    { id: 3, sentence: "He definitely forgot the meeting. He ___ (forget) about it.", options: ["must have forgotten", "might have forgotten", "can't have forgotten"], ans: "must have forgotten", justification: "<b>Correct: must have forgotten</b> - The word 'definitely' indicates high certainty, which matches 'must'. <br><b>Incorrect: might have forgotten</b> - 'Might' implies a guess, which contradicts the speaker's 'definitely' certainty. <br><b>Incorrect: can't have forgotten</b> - This would mean it's impossible he forgot, the exact opposite of the sentence's meaning." },
+                    { id: 4, sentence: "I'm certain Sam didn't get lost. He has a GPS. Sam ___ (get) lost.", options: ["must have got", "might have got", "can't have got"], ans: "can't have got", justification: "<b>Correct: can't have got</b> - Having a GPS makes getting lost impossible in the speaker's mind. <br><b>Incorrect: must have got</b> - This implies you are sure he DID get lost. <br><b>Incorrect: might have got</b> - This is a weak guess, but the speaker is 'certain' it didn't happen." },
+                    { id: 5, sentence: "The lights are off and no one is answering. They ___ (go) out.", options: ["must have gone", "might have gone", "should have gone"], ans: "must have gone", justification: "<b>Correct: must have gone</b> - Multiple signs (lights off, no answer) lead to a strong deduction. <br><b>Incorrect: might have gone</b> - Too uncertain given the clear signs. <br><b>Incorrect: should have gone</b> - This would be a regret or criticism, not a guess about what happened." },
+                    { id: 6, sentence: "There's no way he finished that project alone. He ___ (do) it alone.", options: ["must have done", "might have done", "can't have done"], ans: "can't have done", justification: "<b>Correct: can't have done</b> - 'There's no way' signals total impossibility. <br><b>Incorrect: must have done</b> - This means he definitely did it alone. <br><b>Incorrect: might have done</b> - This is a weak 'maybe' which doesn't match 'no way'." },
+                    { id: 7, sentence: "He has a brand new Porsche! He ___ (win) the lottery.", options: ["must have won", "might have won", "should have won"], ans: "must have won", justification: "<b>Correct: must have won</b> - A luxury car is strong evidence for a sudden windfall. <br><b>Incorrect: might have won</b> - 'Might' is used if he was just talking about buying one; the car itself is proof. <br><b>Incorrect: should have won</b> - This would mean he deserved to win but didn't." },
+                    { id: 8, sentence: "You ___ (speak) to him. He doesn't even speak English!", options: ["must have", "can't have", "might not have"], ans: "can't have", justification: "<b>Correct: can't have</b> - Logic dictates that if he doesn't know the language, you couldn't have had a conversation. <br><b>Incorrect: must have</b> - Logically false. <br><b>Incorrect: might not have</b> - Too weak; his lack of English makes it impossible, not just 'possible not'." },
+                    { id: 9, sentence: "She looks very pale. She ___ (feel) sick.", options: ["must have felt", "should have felt", "can't have felt"], ans: "must have felt", justification: "<b>Correct: must have felt</b> - Looking pale is immediate evidence for a deduction. <br><b>Incorrect: should have felt</b> - You can't criticize someone for feeling sick. <br><b>Incorrect: can't have felt</b> - Contradicts the pale appearance." },
+                    { id: 10, sentence: "I'm certain I left my phone here. Someone ___ (take) it.", options: ["must have taken", "might have taken", "should have taken"], ans: "must have taken", justification: "<b>Correct: must have taken</b> - 'I'm certain' requires 'must'. <br><b>Incorrect: might have taken</b> - Too uncertain for a 'certain' statement. <br><b>Incorrect: should have taken</b> - This implies it was a good idea to take the phone, but it's actually a theft/loss." },
+                    { id: 11, sentence: "He wasn't at the gym. He ___ (be) there.", options: ["must have been", "can't have been", "might have been"], ans: "can't have been", justification: "<b>Correct: can't have been</b> - His absence is proof of impossibility. <br><b>Incorrect: must have been</b> - Contradicts the fact that he wasn't there. <br><b>Incorrect: might have been</b> - You can't guess if you already know he wasn't there." },
+                    { id: 12, sentence: "The cake has disappeared. The dog ___ (eat) it.", options: ["must have eaten", "might have eaten", "should have eaten"], ans: "must have eaten", justification: "<b>Correct: must have eaten</b> - A missing cake and a present dog lead to the most logical deduction. <br><b>Incorrect: might have eaten</b> - 'Might' is used if the cake was still there but had a bite missing. <br><b>Incorrect: should have eaten</b> - This implies the dog was supposed to eat the cake." }
+                ]
+            },
+            ex2: {
+                title: "Task 2: Speculation & Possibility (Select)",
+                type: "select",
+                items: [
+                    { id: 1, sentence: "Maybe she had an argument. She ___ (have) an argument.", options: ["must have had", "might have had", "can't have had"], ans: "might have had", justification: "<b>Correct: might have had</b> - 'Maybe' signals uncertainty/possibility. <br><b>Incorrect: must have had</b> - Too certain for a 'maybe' scenario. <br><b>Incorrect: can't have had</b> - This means it's impossible, but 'maybe' says it's possible." },
+                    { id: 2, sentence: "It's possible John didn't see you. John ___ (not / see) you.", options: ["must not have seen", "might not have seen", "can't have seen"], ans: "might not have seen", justification: "<b>Correct: might not have seen</b> - 'It's possible' and negative meaning require 'might not'. <br><b>Incorrect: must not have seen</b> - 'Must not' is for prohibition in the present, not past deduction. <br><b>Incorrect: can't have seen</b> - Too strong; this implies it was impossible for him to see you." },
+                    { id: 3, sentence: "I don't know where my pen is. I ___ (drop) it.", options: ["must have", "might have", "should have"], ans: "might have", justification: "<b>Correct: might have</b> - 'I don't know' confirms this is a guess/speculation. <br><b>Incorrect: must have</b> - You can't be sure (must) if you admit you don't know. <br><b>Incorrect: should have</b> - This would mean it was a good idea to drop the pen." },
+                    { id: 4, sentence: "Perhaps he got lost. He ___ (get) lost.", options: ["might have got", "must have got", "can't have got"], ans: "might have got", justification: "<b>Correct: might have got</b> - 'Perhaps' is a direct synonym for 'might'. <br><b>Incorrect: must have got</b> - Contradicts 'perhaps'. <br><b>Incorrect: can't have got</b> - Means he definitely didn't get lost, which makes 'perhaps' illogical." },
+                    { id: 5, sentence: "She ___ (not / hear) the doorbell. She was in the garden.", options: ["might not have", "must not have", "can't have"], ans: "might not have", justification: "<b>Correct: might not have</b> - We are guessing a reason why she didn't answer. <br><b>Incorrect: must not have</b> - Grammatically incorrect for past deduction. <br><b>Incorrect: can't have</b> - We aren't sure it's impossible, just that it's a possibility." },
+                    { id: 6, sentence: "He looks pale. He ___ (see) a ghost.", options: ["could have", "should have", "can't have"], ans: "could have", justification: "<b>Correct: could have</b> - 'Could have' is a common way to suggest a possible cause. <br><b>Incorrect: should have</b> - Regret: it was a good idea to see a ghost? No. <br><b>Incorrect: can't have</b> - Contradicts the pale appearance." },
+                    { id: 7, sentence: "Maybe they didn't receive the email. They ___ (not / receive) it.", options: ["could not have", "might not have", "must not have"], ans: "might not have", justification: "<b>Correct: might not have</b> - Matches the 'maybe' uncertainty. <br><b>Incorrect: could not have</b> - Sounds like it was impossible to receive it. <br><b>Incorrect: must not have</b> - Grammatically incorrect form." },
+                    { id: 8, sentence: "I ___ (leave) my book in the car. I'll go check.", options: ["might have", "must have", "can't have"], ans: "might have", justification: "<b>Correct: might have</b> - You are stating a possibility before verifying it. <br><b>Incorrect: must have</b> - If you were sure, you wouldn't say 'I'll check'. <br><b>Incorrect: can't have</b> - Means it's not there, so checking would be a waste of time." },
+                    { id: 9, sentence: "It ___ (be) Dave you saw. He has the same car.", options: ["might have", "must have", "can't have"], ans: "might have", justification: "<b>Correct: might have</b> - Sharing a car type makes it a possibility, not a certainty. <br><b>Incorrect: must have</b> - Unless Dave is the only person with that car, you can't be certain. <br><b>Incorrect: can't have</b> - If he has that car, it clearly COULD be him." },
+                    { id: 10, sentence: "Maybe the cat ___ (jump) out of the window.", options: ["must have jumped", "might have jumped", "should have jumped"], ans: "might have jumped", justification: "<b>Correct: might have jumped</b> - Speculation based on 'maybe'. <br><b>Incorrect: must have jumped</b> - Too strong. <br><b>Incorrect: should have jumped</b> - Criticism of the cat." },
+                    { id: 11, sentence: "I didn't see you. I ___ (be) asleep.", options: ["must have", "might have", "can't have"], ans: "might have", justification: "<b>Correct: might have</b> - Offering a possible reason for missing an event. <br><b>Incorrect: must have</b> - You would know if you were asleep! <br><b>Incorrect: can't have</b> - Means it was impossible to be asleep." },
+                    { id: 12, sentence: "They ___ (arrived) by now, but I haven't heard.", options: ["could have", "can't have", "must have"], ans: "could have", justification: "<b>Correct: could have</b> - Suggesting they might have reached the destination. <br><b>Incorrect: can't have</b> - The sentence says 'haven't heard', implying they might be there. <br><b>Incorrect: must have</b> - You can't be sure (must) if you haven't heard from them." }
+                ]
+            },
+            ex3: {
+                title: "Task 3: Regrets & Criticisms (Select)",
+                type: "select",
+                items: [
+                    { id: 1, sentence: "I regret being rude. I ___ (not / be) rude.", options: ["should have been", "shouldn't have been", "must have been"], ans: "shouldn't have been", justification: "<b>Correct: shouldn't have been</b> - Expresses regret for a negative action that actually happened. <br><b>Incorrect: should have been</b> - This means you regret NOT being rude. <br><b>Incorrect: must have been</b> - This is a guess, but you know you were rude." },
+                    { id: 2, sentence: "You didn't write the date down. You ___ (write) it down.", options: ["should have written", "must have written", "shouldn't have written"], ans: "should have written", justification: "<b>Correct: should have written</b> - Criticizes a person for failing to do the right thing. <br><b>Incorrect: must have written</b> - This would mean you are sure they DID write it down. <br><b>Incorrect: shouldn't have written</b> - You are criticizing them for NOT doing it, so 'should' is needed." },
+                    { id: 3, sentence: "It was a mistake to come by car. You ___ (come) by car.", options: ["should have come", "shouldn't have come", "might have come"], ans: "shouldn't have come", justification: "<b>Correct: shouldn't have come</b> - 'It was a mistake' confirms the action was wrong. <br><b>Incorrect: should have come</b> - Contradicts 'It was a mistake'. <br><b>Incorrect: might have come</b> - This is a guess, but the sentence says they already came." },
+                    { id: 4, sentence: "I didn't study enough. I ___ (study) harder.", options: ["should have studied", "must have studied", "can't have studied"], ans: "should have studied", justification: "<b>Correct: should have studied</b> - Regret for a missed good action. <br><b>Incorrect: must have studied</b> - Means you are sure you did study. <br><b>Incorrect: can't have studied</b> - Means you are sure you didn't study (which is true), but doesn't show regret." },
+                    { id: 5, sentence: "You ate too much cake and now you feel sick. You ___ (eat) so much.", options: ["should have eaten", "shouldn't have eaten", "could have eaten"], ans: "shouldn't have eaten", justification: "<b>Correct: shouldn't have eaten</b> - Criticism based on the bad result. <br><b>Incorrect: should have eaten</b> - Regretting not eating more? No. <br><b>Incorrect: could have eaten</b> - This refers to ability/possibility, not judgment." },
+                    { id: 6, sentence: "I didn't learn Spanish. I ___ (learn) some Spanish.", options: ["should have learned", "must have learned", "ought to have learned"], ans: "should have learned", justification: "<b>Correct: should have learned</b> - Common past regret. <br><b>Incorrect: must have learned</b> - Means you are sure you did learn it. <br><b>Incorrect: ought to have learned</b> - Also correct, but 'should have' is requested in this B1/B2 context." },
+                    { id: 7, sentence: "You didn't invite her and she's upset. You ___ (invite) her.", options: ["should have invited", "could have invited", "shouldn't have invited"], ans: "should have invited", justification: "<b>Correct: should have invited</b> - The correct social action was missed. <br><b>Incorrect: could have invited</b> - Mentions ability but lacks the critical judgment. <br><b>Incorrect: shouldn't have invited</b> - Contradicts the context that she is upset because she wasn't invited." },
+                    { id: 8, sentence: "I forgot to buy bread. I ___ (buy) some.", options: ["should have bought", "must have bought", "shouldn't have bought"], ans: "should have bought", justification: "<b>Correct: should have bought</b> - Regret for an oversight. <br><b>Incorrect: must have bought</b> - Contradicts the fact that you 'forgot'. <br><b>Incorrect: shouldn't have bought</b> - This would mean you regret buying it." },
+                    { id: 9, sentence: "We are late. We ___ (leave) earlier.", options: ["should have left", "must have left", "can't have left"], ans: "should have left", justification: "<b>Correct: should have left</b> - Identifies the cause of being late as a bad timing choice. <br><b>Incorrect: must have left</b> - A deduction about leaving. <br><b>Incorrect: can't have left</b> - Deduction about not leaving." },
+                    { id: 10, sentence: "The chicken is still frozen solid. You ___ (take) it out earlier.", options: ["should have taken", "must have taken", "might have taken"], ans: "should have taken", justification: "<b>Correct: should have taken</b> - Critical observation of a failure to prepare. <br><b>Incorrect: must have taken</b> - Contradicts the frozen state of the chicken. <br><b>Incorrect: might have taken</b> - A weak guess that doesn't fit the clear evidence." },
+                    { id: 11, sentence: "I have sunburn. I ___ (use) sunscreen.", options: ["should have used", "shouldn't have used", "must have used"], ans: "should have used", justification: "<b>Correct: should have used</b> - Regret for ignoring safety. <br><b>Incorrect: shouldn't have used</b> - Means you regret using it. <br><b>Incorrect: must have used</b> - The sunburn is evidence you DID NOT use it." },
+                    { id: 12, sentence: "You said something mean. You ___ (not / say) that.", options: ["should have said", "shouldn't have said", "could have said"], ans: "shouldn't have said", justification: "<b>Correct: shouldn't have said</b> - Criticism of verbal behavior. <br><b>Incorrect: should have said</b> - Means you regret NOT saying the mean thing. <br><b>Incorrect: could have said</b> - Refers to possibility/potential." }
+                ]
+            },
+            ex4: {
+                title: "Task 4: Mixed Past Modal Logic (Select)",
+                type: "select",
+                items: [
+                    { id: 1, sentence: "He ___ (forget) about our meeting. He's usually very punctual.", options: ["must have forgotten", "might have forgotten", "should have forgotten"], ans: "might have forgotten", justification: "<b>Correct: might have forgotten</b> - Punctual people usually don't forget, so we are speculating on a rare possibility. <br><b>Incorrect: must have forgotten</b> - Too certain for a punctual person without more proof. <br><b>Incorrect: should have forgotten</b> - This would mean it was a good idea for him to forget." },
+                    { id: 2, sentence: "You ___ (buy) those shoes. They are too small!", options: ["should have bought", "shouldn't have bought", "must have bought"], ans: "shouldn't have bought", justification: "<b>Correct: shouldn't have bought</b> - A judgment that the purchase was a bad choice. <br><b>Incorrect: should have bought</b> - Means you should have bought them (but they are small!). <br><b>Incorrect: must have bought</b> - A deduction that you bought them, but the focus is on the mistake." },
+                    { id: 3, sentence: "The thief ___ (get) in through the window; it was unlocked.", options: ["must have", "should have", "can't have"], ans: "must have", justification: "<b>Correct: must have</b> - The unlocked window is the only logical point of entry. <br><b>Incorrect: should have</b> - Suggesting the thief was right to enter? No. <br><b>Incorrect: can't have</b> - Contradicts the evidence of the unlocked window." },
+                    { id: 4, sentence: "I ___ (send) the report earlier. My boss is angry.", options: ["should have", "might have", "must have"], ans: "should have", justification: "<b>Correct: should have</b> - Regret for a missed deadline. <br><b>Incorrect: might have</b> - You know you didn't send it. <br><b>Incorrect: must have</b> - Means you definitely did send it, which contradicts the boss's anger." },
+                    { id: 5, sentence: "She ___ (see) me. She was looking right at me!", options: ["must have", "might have", "can't have"], ans: "must have", justification: "<b>Correct: must have</b> - Direct eye contact is strong evidence for a deduction. <br><b>Incorrect: might have</b> - Too weak given she was looking right at you. <br><b>Incorrect: can't have</b> - Physically impossible given the evidence." },
+                    { id: 6, sentence: "I ___ (bring) an umbrella. It's pouring!", options: ["should have", "must have", "can't have"], ans: "should have", justification: "<b>Correct: should have</b> - Regret for not checking the weather. <br><b>Incorrect: must have</b> - Means you are sure you brought one (but you didn't). <br><b>Incorrect: can't have</b> - Means you are sure you didn't bring one, but lacks the regret." },
+                    { id: 7, sentence: "They ___ (arrived) yet. It's only a ten-minute drive.", options: ["must have", "could have", "can't have"], ans: "must have", justification: "<b>Correct: must have</b> - A short time period for a short drive makes arrival almost certain. <br><b>Incorrect: could have</b> - Possible, but 'must' is stronger based on the 10-min fact. <br><b>Incorrect: can't have</b> - Contradicts the logic of the short drive." },
+                    { id: 8, sentence: "He ___ (be) at home. I saw him at the gym.", options: ["must have", "should have", "can't have"], ans: "can't have", justification: "<b>Correct: can't have</b> - Seeing him at the gym proves he wasn't at home. <br><b>Incorrect: must have</b> - Contradicts the sighting at the gym. <br><b>Incorrect: should have</b> - This implies he was supposed to be home." },
+                    { id: 9, sentence: "You ___ (be) tired after the race.", options: ["must have been", "should have been", "can't have been"], ans: "must have been", justification: "<b>Correct: must have been</b> - A natural physical deduction after heavy exertion. <br><b>Incorrect: should have been</b> - You can't criticize tiredness. <br><b>Incorrect: can't have been</b> - Ignores the reality of the race." },
+                    { id: 10, sentence: "I ___ (not / tell) him the secret. He told everyone!", options: ["shouldn't have", "might not have", "can't have"], ans: "shouldn't have", justification: "<b>Correct: shouldn't have</b> - Regret for trusting the wrong person. <br><b>Incorrect: might not have</b> - You know you told him. <br><b>Incorrect: can't have</b> - Contradicts the fact that he is now telling everyone." },
+                    { id: 11, sentence: "The team ___ (won), but they played badly.", options: ["should have", "could have", "must have"], ans: "could have", justification: "<b>Correct: could have</b> - Identifies a past potential that was not realized. <br><b>Incorrect: should have</b> - A judgment that they deserved to win. <br><b>Incorrect: must have</b> - Means they did win, but the sentence says they played badly (implying loss)." },
+                    { id: 12, sentence: "We ___ (take) the train. The traffic was awful.", options: ["should have", "must have", "might have"], ans: "should have", justification: "<b>Correct: should have</b> - Regretting the choice to drive. <br><b>Incorrect: must have</b> - Means you are sure you took the train. <br><b>Incorrect: might have</b> - Means it's possible you took the train." }
+                ]
+            },
+            ex5: {
+                title: "Task 5: Deduction & Speculation (Manual Input)",
+                type: "input",
+                items: [
+                    { id: 1, sentence: "I'm sure he saw you. <br> <b>He ___ (must / see) you.</b>", ans: ["must have seen"], justification: "The prompt states 'I'm sure', which necessitates the 90% certainty modal 'must'. Using 'might' would be too weak, and 'can't' would be a contradiction." },
+                    { id: 2, sentence: "Maybe she got lost. <br> <b>She ___ (might / get) lost.</b>", ans: ["might have got/might have gotten"], justification: "'Maybe' indicates uncertainty/speculation, requiring 'might' or 'may'. 'Must' would be too definitive for a guess." },
+                    { id: 3, sentence: "I'm sure Sam didn't hear us. <br> <b>Sam ___ (can't / hear) us.</b>", ans: ["can't have heard/cannot have heard"], justification: "'I'm sure... didn't' requires a negative deduction. 'Must not have' is incorrect in English for this function; 'can't have' is the mandatory choice." },
+                    { id: 4, sentence: "Perhaps he didn't receive the text. <br> <b>He ___ (might / not / receive) the text.</b>", ans: ["might not have received/may not have received"], justification: "'Perhaps' indicates a guess about a negative possibility. 'Can't have' would imply it was impossible for him to receive it." },
+                    { id: 5, sentence: "It's impossible that they won. <br> <b>They ___ (can't / win).</b>", ans: ["can't have won/cannot have won"], justification: "'It's impossible' is the definition of 'can't have'. Any other modal would allow for possibility, which contradicts the premise." },
+                    { id: 6, sentence: "I'm certain you left your bag in the taxi. <br> <b>You ___ (must / leave) your bag in the taxi.</b>", ans: ["must have left"], justification: "'I'm certain' and a positive action require 'must'. 'Should have' would imply you were wrong to leave it, but 'must have' guesses that you did." },
+                    { id: 7, sentence: "Maybe it rained during the night. <br> <b>It ___ (might / rain) during the night.</b>", ans: ["might have rained/may have rained"], justification: "A simple guess (maybe) requires speculation modals. 'Must' is reserved for when you see puddles in the morning." },
+                    { id: 8, sentence: "I'm sure she wasn't happy about the news. <br> <b>She ___ (can't / be) happy about the news.</b>", ans: ["can't have been/cannot have been"], justification: "Negative deduction based on certainty. 'Might not' is too weak, and 'must not' is ungrammatical for past deduction." },
+                    { id: 9, sentence: "Perhaps they missed the bus. <br> <b>They ___ (could / miss) the bus.</b>", ans: ["could have missed/might have missed"], justification: "'Perhaps' signals possibility. 'Could have' works just like 'might have' for speculation here." },
+                    { id: 10, sentence: "I'm certain he felt embarrassed. <br> <b>He ___ (must / feel) embarrassed.</b>", ans: ["must have felt"], justification: "Deduction based on a 'certain' assumption. 'Might' would suggest you aren't sure." },
+                    { id: 11, sentence: "It's impossible that she saw me. <br> <b>She ___ (can't / see) me.</b>", ans: ["can't have seen/cannot have seen"], justification: "Definition of negative deduction. If it's impossible, only 'can't/couldn't have' fits." },
+                    { id: 12, sentence: "Maybe the bill was wrong. <br> <b>The bill ___ (might / be) wrong.</b>", ans: ["might have been/may have been"], justification: "Speculating on a past state. 'Must have been' would require specific proof of an error." }
+                ]
+            }
+        };
+
+        const justificationState = {};
+
+        function switchTab(activeTab) {
+            const summarySection = document.getElementById('section-summary');
+            const exercisesSection = document.getElementById('section-exercises');
+            const tabSummary = document.getElementById('tab-summary');
+            const tabExercises = document.getElementById('tab-exercises');
+            if (activeTab === 'summary') {
+                summarySection.classList.remove('hidden');
+                exercisesSection.classList.add('hidden');
+                tabSummary.classList.add('tab-active');
+                tabExercises.classList.remove('tab-active');
+            } else {
+                summarySection.classList.add('hidden');
+                exercisesSection.classList.remove('hidden');
+                tabSummary.classList.remove('tab-active');
+                tabExercises.classList.add('tab-active');
+            }
+        }
+
+        function clearFeedback(input) {
+            input.classList.remove('correct', 'incorrect', 'revealed');
+        }
+
+        function checkAnswer(input, isRevealing = false) {
+            const normalize = (str) => str ? str.toLowerCase().trim().replace(/['\s,.]/g, '') : "";
+            const correctAnswersArr = input.dataset.answer.split('/');
+            const userAnswer = normalize(input.value);
+
+            input.classList.remove('correct', 'incorrect', 'revealed');
+            
+            if (isRevealing) {
+                input.value = correctAnswersArr[0];
+                input.classList.add('revealed');
+            } else if (userAnswer !== "" && correctAnswersArr.some(ans => normalize(ans) === userAnswer)) {
+                input.classList.add('correct');
+            } else if (userAnswer !== "") {
+                input.classList.add('incorrect');
+            }
+        }
+
+        function controlExercise(exId, action) {
+            const container = document.getElementById(`${exId}-container`);
+            if (!container) return;
+
+            if (action === 'check') {
+                container.querySelectorAll('.ex-input, .ex-select').forEach(input => checkAnswer(input, false));
+            } else if (action === 'show') {
+                container.querySelectorAll('.ex-input, .ex-select').forEach(input => checkAnswer(input, true));
+            } else if (action === 'erase') {
+                container.querySelectorAll('.ex-input, .ex-select').forEach(input => {
+                    input.value = '';
+                    input.classList.remove('correct', 'incorrect', 'revealed');
+                });
+            } else if (action === 'toggle') {
+                justificationState[exId] = !justificationState[exId];
+                const isVisible = justificationState[exId];
+                container.querySelectorAll('.justification').forEach(el => el.style.display = isVisible ? 'block' : 'none');
+            }
+        }
+
+        function renderExercise(exKey) {
+            const data = exData[exKey];
+            const exercisesArea = document.getElementById('section-exercises');
+            if (!data) return;
+            
+            const wrapper = document.createElement('div');
+            wrapper.className = "bg-white p-6 rounded-xl shadow-md";
+            
+            let html = `<h2 class="text-xl font-bold mb-2 text-slate-800">${data.title}</h2>`;
+            if (data.description) html += `<p class="text-slate-500 mb-6 text-sm italic">${data.description}</p>`;
+            
+            if (data.type === 'text-master') {
+                data.subtasks.forEach(sub => {
+                    let subHtml = `<div id="${sub.id}-container" class="mb-12 p-6 border border-slate-100 rounded-xl bg-slate-50/50 shadow-sm">`;
+                    subHtml += `<h3 class="!mt-0 !mb-4 text-indigo-600">${sub.register}</h3>`;
+                    let text = sub.content;
+                    sub.gaps.forEach((gap, i) => {
+                        text = text.replace(`(${i+1})`, `<input type="text" data-answer="${gap.ans}" class="ex-input inline-block w-48 h-8" placeholder="input answer" oninput="clearFeedback(this)">`);
+                    });
+                    subHtml += `<p class="leading-relaxed text-slate-700 mb-6">${text}</p>`;
+                    subHtml += `<div class="justification space-y-2 !border-indigo-200 !bg-white">`;
+                    sub.gaps.forEach((gap, i) => { subHtml += `<p><b>Gap ${i+1}:</b> ${gap.just}</p>`; });
+                    subHtml += `</div>`;
+                    subHtml += `<div class="mt-6 flex flex-wrap">
+                        <button class="control-btn btn-check !text-xs" onclick="controlExercise('${sub.id}', 'check')">Check</button>
+                        <button class="control-btn btn-show !text-xs" onclick="controlExercise('${sub.id}', 'show')">Show Answers</button>
+                        <button class="control-btn btn-toggle !text-xs" onclick="controlExercise('${sub.id}', 'toggle')">Explanations</button>
+                        <button class="control-btn btn-erase !text-xs" onclick="controlExercise('${sub.id}', 'erase')">Reset</button>
+                    </div></div>`;
+                    html += subHtml;
+                    justificationState[sub.id] = false;
+                });
+            } else {
+                html += `<div id="${exKey}-container" class="exercise-container">`;
+                data.items.forEach(item => {
+                    let sentence = item.sentence;
+                    const gaps = sentence.match(/___/g);
+                    if (gaps) {
+                        gaps.forEach((_, index) => {
+                            const ans = Array.isArray(item.ans) ? item.ans[index] : item.ans;
+                            if (data.type === 'select') {
+                                const optList = item.options || [];
+                                const selectHtml = `<select data-answer="${ans}" class="ex-select" onchange="clearFeedback(this)"><option value="">select</option>${optList.map(opt => `<option value="${opt}">${opt}</option>`).join('')}</select>`;
+                                sentence = sentence.replace('___', selectHtml);
+                            } else {
+                                sentence = sentence.replace('___', `<input type="text" data-answer="${ans}" class="ex-input inline-block w-48" placeholder="input answer" oninput="clearFeedback(this)">`);
+                            }
+                        });
+                    } else {
+                        const ans = Array.isArray(item.ans) ? item.ans[0] : item.ans;
+                        if (data.type === 'select') {
+                            const optList = item.options || [];
+                            const selectHtml = `<select data-answer="${ans}" class="ex-select" onchange="clearFeedback(this)"><option value="">select</option>${optList.map(opt => `<option value="${opt}">${opt}</option>`).join('')}</select>`;
+                            sentence = sentence + selectHtml;
+                        } else {
+                            sentence = sentence + `<input type="text" data-answer="${ans}" class="ex-input" placeholder="input answer" oninput="clearFeedback(this)">`;
+                        }
+                    }
+                    html += `<div class="exercise-item"><p class="font-medium text-slate-700">${item.id}. ${sentence}</p><p class="justification">${item.justification}</p></div>`;
+                });
+                html += `</div><div class="mt-6 flex flex-wrap">
+                    <button class="control-btn btn-check" onclick="controlExercise('${exKey}', 'check')">Check</button>
+                    <button class="control-btn btn-show" onclick="controlExercise('${exKey}', 'show')">Show Answers</button>
+                    <button class="control-btn btn-toggle" onclick="controlExercise('${exKey}', 'toggle')">Explanations</button>
+                    <button class="control-btn btn-erase" onclick="controlExercise('${exKey}', 'erase')">Reset</button>
+                </div>`;
+            }
+            wrapper.innerHTML = html;
+            exercisesArea.appendChild(wrapper);
+            justificationState[exKey] = false;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            Object.keys(exData).forEach(key => renderExercise(key));
+            switchTab('summary');
+        });
+    </script>
+</body>
+</html>
