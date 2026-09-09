@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 Mastery: Verbs of the Senses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .tab-active { 
+            color: #4f46e5; 
+            border-bottom: 2px solid #4f46e5;
+            font-weight: 600;
+        }
+        .grammar-container h2 { 
+            margin-top: 3.5rem; 
+            margin-bottom: 1.5rem; 
+            font-size: 1.85rem; 
+            font-weight: 800; 
+            color: #0f172a; 
+            letter-spacing: -0.025em;
+        }
+        .grammar-container h3 { 
+            margin-top: 2.5rem; 
+            margin-bottom: 1rem; 
+            font-size: 1.1rem; 
+            font-weight: 700; 
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+        }
+        .grammar-container h3::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+            margin-left: 1rem;
+        }
+        .grammar-container p { 
+            margin-bottom: 1.25rem; 
+            line-height: 1.8; 
+            color: #334155;
+        }
+        .exercise-item { 
+            margin-bottom: 1rem; 
+            padding: 1.5rem; 
+            border-radius: 0.75rem; 
+            border: 1px solid #e2e8f0; 
+            background: white;
+            transition: box-shadow 0.2s;
+        }
+        
+        .ex-input, .ex-select { 
+            border: 1px solid #cbd5e1; 
+            border-radius: 0.5rem; 
+            padding: 0.4rem 0.75rem; 
+            margin: 0.25rem 0.25rem; 
+            transition: all 0.2s; 
+            outline: none;
+            font-size: 0.95rem;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .ex-input { width: auto; min-width: 160px; }
+        .ex-select { width: auto; max-width: 100%; min-width: 140px; }
+
+        .ex-input.correct, .ex-select.correct { border-color: #10b981; background-color: #f0fdf4; color: #065f46; }
+        .ex-input.incorrect, .ex-select.incorrect { border-color: #ef4444; background-color: #fef2f2; color: #991b1b; }
+        .ex-input.revealed, .ex-select.revealed { border-color: #6366f1; background-color: #eef2ff; font-weight: 600; color: #3730a3; }
+
+        .justification { 
+            margin-top: 1rem; 
+            font-size: 0.875rem; 
+            color: #64748b; 
+            padding: 0.75rem 1rem; 
+            background-color: #f8fafc;
+            border-radius: 0.5rem;
+            border: 1px solid #f1f5f9;
+            display: none; 
+            line-height: 1.6;
+        }
+
+        .control-btn { 
+            padding: 0.6rem 1.2rem; 
+            border-radius: 0.5rem; 
+            font-weight: 600; 
+            font-size: 0.875rem;
+            transition: all 0.2s; 
+            margin-right: 0.75rem; 
+            color: white; 
+            margin-bottom: 0.5rem; 
+        }
+        .btn-check { background-color: #1e293b; }
+        .btn-show { background-color: #6366f1; }
+        .btn-toggle { background-color: #94a3b8; }
+        .btn-erase { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+        
+        .masterclass-box { 
+            background-color: white; 
+            border: 1px solid #e2e8f0; 
+            padding: 2.5rem; 
+            border-radius: 1rem; 
+            margin: 2.5rem 0; 
+            position: relative;
+        }
+        
+        .pattern-tag {
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: #4f46e5;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .formula-card {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            margin: 1.5rem 0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .formula-card b { color: #f8fafc; }
+
+        ul.example-stack { list-style-type: none; margin-left: 0; padding-left: 1.5rem; border-left: 2px solid #e2e8f0; margin-bottom: 2rem; }
+        ul.example-stack li { margin-bottom: 1.5rem; position: relative; }
+        ul.example-stack li::before {
+            content: "→";
+            position: absolute;
+            left: -1.25rem;
+            color: #94a3b8;
+        }
+        .example-desc {
+            display: block;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .summary-check-container {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: #f1f5f9;
+            border-radius: 0.75rem;
+            border: 1px dashed #cbd5e1;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-12">
+            <h1 class="text-5xl font-black text-slate-900 tracking-tight mb-4 italic">Verbs of the Senses</h1>
+            <p class="text-lg text-slate-500 leading-relaxed">
+                Look, feel, smell, sound, and taste. Let's master how we describe the world around us.
+            </p>
+        </header>
+
+        <nav class="flex space-x-8 mb-12 border-b border-slate-200">
+            <button id="tab-summary" class="pb-4 text-slate-500 hover:text-slate-700 transition-all tab-active" onclick="switchTab('summary')">Grammar Summary</button>
+            <button id="tab-exercises" class="pb-4 text-slate-500 hover:text-slate-700 transition-all" onclick="switchTab('exercises')">Practice Exercises</button>
+        </nav>
+
+        <main id="content-area">
+            <section id="section-summary" class="grammar-container">
+                
+                <!-- MODULE 1 -->
+                <div class="masterclass-box shadow-sm">
+                    <div class="pattern-tag">Module 1</div>
+                    <h2 class="!mt-0">The Direct Impression</h2>
+                    <p>When you see someone or something and you want to describe it directly, we use an <strong>Adjective</strong>. Think of this as the simplest way to share your opinion about a sense. You don't need any extra words between the verb and the description.</p>
+
+                    <div class="formula-card">
+                        [Subject] + <b>Sense Verb</b> + <b>Adjective</b>
+                    </div>
+
+                    <h3>A. Simple Descriptions</h3>
+                    <p>In this structure, the sense verb works almost like the verb "to be." It links the subject to a quality.</p>
+                    <ul class="example-stack">
+                        <li>
+                            "You <strong>look</strong> tired." 
+                            <span class="example-desc">Breakdown: I am looking at you, and my eyes see signs of tiredness. It's my visual opinion of your current state.</span>
+                        </li>
+                        <li>
+                            "That cake <strong>smells</strong> good!" 
+                            <span class="example-desc">Breakdown: The aroma coming from the cake is pleasant. Notice we don't say 'smells like good'—just the adjective.</span>
+                        </li>
+                        <li>
+                            "These jeans <strong>don't feel</strong> comfortable." 
+                            <span class="example-desc">Breakdown: When I wear them, my skin feels the material and it isn't nice. We describe the physical sensation directly.</span>
+                        </li>
+                    </ul>
+
+                    <div class="summary-check-container">
+                        <h4 class="font-bold text-slate-800 mb-4">Quick Check: Adjectives</h4>
+                        <div id="check-mod1"></div>
+                    </div>
+                </div>
+
+                <!-- MODULE 2 -->
+                <div class="masterclass-box shadow-sm">
+                    <div class="pattern-tag">Module 2</div>
+                    <h2 class="!mt-0">Comparing with "Like"</h2>
+                    <p>Sometimes, we don't just want to say something is "good" or "bad." We want to compare it to something else in the world. When we follow a sense verb with a <strong>Noun</strong>, we must use <strong>"like."</strong></p>
+
+                    <div class="formula-card">
+                        [Subject] + <b>Sense Verb</b> + <b>like</b> + <b>Noun</b>
+                    </div>
+
+                    <h3>A. Finding Similarities</h3>
+                    <p>Think of "like" as a bridge. If you have a noun on the other side, you need the bridge!</p>
+                    <ul class="example-stack">
+                        <li>
+                            "Tim <strong>looks like</strong> his father." 
+                            <span class="example-desc">Breakdown: Tim (subject) + looks (verb) + like (bridge) + father (noun). They share similar visual features.</span>
+                        </li>
+                        <li>
+                            "This coffee <strong>tastes like</strong> tea." 
+                            <span class="example-desc">Breakdown: The flavor of the drink in my mouth reminds me of the flavor of tea.</span>
+                        </li>
+                        <li>
+                            "Your perfume <strong>smells like</strong> roses." 
+                            <span class="example-desc">Breakdown: The smell of your perfume is the same as the smell of the flower.</span>
+                        </li>
+                        <li>
+                            "That guitar <strong>sounds like</strong> an old radio." 
+                            <span class="example-desc">Breakdown: The noise the guitar makes is similar to the noise of a radio.</span>
+                        </li>
+                    </ul>
+
+                    <div class="summary-check-container">
+                        <h4 class="font-bold text-slate-800 mb-4">Quick Check: Using "Like"</h4>
+                        <div id="check-mod2"></div>
+                    </div>
+                </div>
+
+                <!-- MODULE 3 -->
+                <div class="masterclass-box shadow-sm">
+                    <div class="pattern-tag">Module 3</div>
+                    <h2 class="!mt-0">Describing Situations</h2>
+                    <p>What if you want to describe a whole situation? For example, instead of just saying "He looks sad," you want to say "He looks like he has been crying." When we follow the sense verb with a <strong>Clause</strong> (Subject + Verb), we use <strong>"as if"</strong> or <strong>"as though."</strong></p>
+
+                    <div class="formula-card">
+                        [Subject] + <b>Sense Verb</b> + <b>as if / as though</b> + <b>Clause</b>
+                    </div>
+
+                    <h3>A. Interpreting Events</h3>
+                    <p>This structure is more advanced. It shows you are making an assumption or a guess about what is happening.</p>
+                    <ul class="example-stack">
+                        <li>
+                            "It <strong>smells as if</strong> something is burning." 
+                            <span class="example-desc">Analysis: You smell smoke. You guess a situation: 'something is burning.' We connect them with 'as if.'</span>
+                        </li>
+                        <li>
+                            "It <strong>sounds as though</strong> it's raining." 
+                            <span class="example-desc">Analysis: You hear a pitter-patter noise. You interpret the noise as the situation of rain falling.</span>
+                        </li>
+                        <li>
+                            "She <strong>looks as if</strong> she's had some bad news." 
+                            <span class="example-desc">Analysis: You see her face. You imagine a scenario: 'she has had bad news.'</span>
+                        </li>
+                    </ul>
+
+                    <div class="summary-check-container">
+                        <h4 class="font-bold text-slate-800 mb-4">Quick Check: Clauses</h4>
+                        <div id="check-mod3"></div>
+                    </div>
+                </div>
+
+                <!-- MODULE 4 -->
+                <div class="masterclass-box shadow-sm">
+                    <div class="pattern-tag">Module 4</div>
+                    <h2 class="!mt-0">Look vs. Seem</h2>
+                    <p>There is a small but important difference between <strong>look</strong> and <strong>seem</strong>. At B2, choosing the right one shows you really understand English nuances.</p>
+
+                    <ul class="example-stack">
+                        <li>
+                            "She <strong>looked</strong> sad." 
+                            <span class="example-desc">This is specific to her physical appearance. You saw her face and it was sad.</span>
+                        </li>
+                        <li>
+                            "She <strong>seemed</strong> sad." 
+                            <span class="example-desc">This is a general impression. Maybe you spoke to her on the phone or read a message she wrote. You didn't necessarily see her face.</span>
+                        </li>
+                    </ul>
+
+                    <div class="formula-card">
+                        <b>Seem</b> can follow all the patterns: seem + adj / seem like + noun / seem as if + clause.
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-exercises" class="hidden space-y-8">
+                <!-- Exercises rendered here -->
+            </section>
+        </main>
+
+        <footer class="mt-20 pt-8 border-t border-slate-200 text-center text-slate-400 text-sm">
+            © 2024 Advanced B2 Grammar Masterclass • Sense & Sensitivity in Language
+        </footer>
+    </div>
+
+    <script>
+        const exData = {
+            // Summary Checks
+            check1: {
+                title: "Concept Check: Adjectives",
+                items: [
+                    { id: 1, sentence: "This soup tastes ___ (salt). I can't eat it.", ans: "salty", justification: "We use a direct adjective after 'tastes' to describe the flavor." },
+                    { id: 2, sentence: "You look ___ (happy) today! Did you get the job?", ans: "happy", justification: "A direct visual impression using an adjective." },
+                    { id: 3, sentence: "The music sounds ___ (loud). Can you turn it down?", ans: "loud", justification: "Describing the auditory quality directly with an adjective." }
+                ]
+            },
+            check2: {
+                title: "Concept Check: Using Like",
+                items: [
+                    { id: 1, sentence: "Your new house looks ___ a palace!", ans: "like", justification: "We use 'like' before the noun 'palace' to make a comparison." },
+                    { id: 2, sentence: "This material feels ___ silk.", ans: "like", justification: "We use 'like' because 'silk' is a noun phrase." },
+                    { id: 3, sentence: "It sounds ___ a drum.", ans: "like", justification: "Comparing the sound to a noun 'drum' requires 'like'." }
+                ]
+            },
+            check3: {
+                title: "Concept Check: Clauses",
+                items: [
+                    { id: 1, sentence: "He looks ___ he hasn't slept for days.", ans: "as if/as though", justification: "We have a full clause (Subject: he + Verb: hasn't slept), so we need 'as if'." },
+                    { id: 2, sentence: "It smells ___ someone has been cooking fish.", ans: "as if/as though", justification: "Connecting a sense to a full scenario/clause." },
+                    { id: 3, sentence: "You sound ___ you're in a hurry.", ans: "as if/as though", justification: "A full situation 'you're in a hurry' requires 'as if'." }
+                ]
+            },
+            // Main Tasks
+            ex1: {
+                title: "Task 1: Matching Sentence Halves",
+                desc: "Select the correct ending from the dropdown box to complete the sentence.",
+                type: "select_all",
+                options: [
+                    "A: her mother.", "B: a really nice place.", "C: very soft.", "D: someone has been smoking in here.", 
+                    "E: really sweet.", "F: Coldplay.", "G: too young to be drinking beer.", "H: it's got coffee in it.", 
+                    "I: roses.", "J: it's going to break down any moment.", "K: he's just run a marathon.", "L: awful! You need to tune it."
+                ],
+                items: [
+                    { id: 1, sentence: "That group sounds like ___", ans: "F: Coldplay.", justification: "Coldplay is a noun (band), so we use 'like'." },
+                    { id: 2, sentence: "That boy looks ___", ans: "G: too young to be drinking beer.", justification: "'Too young' is an adjective phrase describing appearance." },
+                    { id: 3, sentence: "Nora looks like ___", ans: "A: her mother.", justification: "Comparing one person to another (noun) using 'like'." },
+                    { id: 4, sentence: "That guitar sounds ___", ans: "L: awful! You need to tune it.", justification: "'Awful' is an adjective describing sound." },
+                    { id: 5, sentence: "Tom looks as if ___", ans: "K: he's just run a marathon.", justification: "'He's just run...' is a clause, requiring 'as if'." },
+                    { id: 6, sentence: "Our car sounds as if ___", ans: "J: it's going to break down any moment.", justification: "Clause describing a likely scenario." },
+                    { id: 7, sentence: "Your new cashmere sweater feels ___", ans: "C: very soft.", justification: "'Very soft' is an adjective describing texture." },
+                    { id: 8, sentence: "This apple tastes ___", ans: "E: really sweet.", justification: "'Really sweet' is an adjective describing flavor." },
+                    { id: 9, sentence: "It smells as if ___", ans: "D: someone has been smoking in here.", justification: "Clause describing a guess about what happened." },
+                    { id: 10, sentence: "Your perfume smells like ___", ans: "I: roses.", justification: "Noun comparison using 'like'." },
+                    { id: 11, sentence: "This cake tastes as if ___", ans: "H: it's got coffee in it.", justification: "Clause describing a guessed ingredient." },
+                    { id: 12, sentence: "The restaurant seems like ___", ans: "B: a really nice place.", justification: "General impression compared to a noun phrase." }
+                ]
+            },
+            ex2: {
+                title: "Task 2: Original Matching Challenge",
+                desc: "Select the logical ending from the dropdown box.",
+                type: "select_all",
+                options: [
+                    "A: very cold.", "B: quite interesting.", "C: a giant elephant.", "D: it has gone sour.", 
+                    "E: like cardboard.", "F: you've lost your voice.", "G: a 1980s pop hit.", "H: beautiful at sunset.", 
+                    "I: winter is finally here.", "J: a very honest man.", "K: it's been sitting here all day.", "L: fresh paint."
+                ],
+                items: [
+                    { id: 1, sentence: "The milk smells as if ___", ans: "D: it has gone sour.", justification: "Clause explaining why it smells bad." },
+                    { id: 2, sentence: "Your hand feels ___", ans: "A: very cold.", justification: "Direct adjective description." },
+                    { id: 3, sentence: "That cloud looks like ___", ans: "C: a giant elephant.", justification: "Noun comparison using 'like'." },
+                    { id: 4, sentence: "The movie seems ___", ans: "B: quite interesting.", justification: "General impression (adjective)." },
+                    { id: 5, sentence: "This bread tastes ___", ans: "E: like cardboard.", justification: "Comparison to a noun." },
+                    { id: 6, sentence: "You sound as though ___", ans: "F: you've lost your voice.", justification: "Clause interpreting sound." },
+                    { id: 7, sentence: "The ocean looks ___", ans: "H: beautiful at sunset.", justification: "Visual adjective description." },
+                    { id: 8, sentence: "His new song sounds like ___", ans: "G: a 1980s pop hit.", justification: "Noun comparison." },
+                    { id: 9, sentence: "It feels as if ___", ans: "I: winter is finally here.", justification: "Clause describing a feeling about a situation." },
+                    { id: 10, sentence: "This room smells like ___", ans: "L: fresh paint.", justification: "Noun comparison." },
+                    { id: 11, sentence: "The coffee tastes as if ___", ans: "K: it's been sitting here all day.", justification: "Clause explaining flavor." },
+                    { id: 12, sentence: "He seems like ___", ans: "J: a very honest man.", justification: "General impression noun comparison." }
+                ]
+            },
+            ex3: {
+                title: "Task 3: Choice",
+                desc: "Choose the correct structure for each sentence.",
+                type: "select",
+                items: [
+                    { id: 1, q: "You look / look as if ___ you've seen a ghost!", ans: "look as if", options: ["look", "look as if"], j: "This is a full clause (Subject: you + Verb: have seen), so 'as if' is required." },
+                    { id: 2, q: "What's for dinner? It smells / smells like ___ delicious!", ans: "smells", options: ["smells", "smells like"], j: "'Delicious' is an adjective, so we use the sense verb directly without 'like'." },
+                    { id: 3, q: "I think John and Megan have arrived. That sounds / sounds like ___ their car.", ans: "sounds like", options: ["sounds", "sounds like"], j: "'Their car' is a noun phrase, so we need 'like' to make the comparison." },
+                    { id: 4, q: "Have you ever tried frogs' legs? Apparently, they taste like / taste as if ___ chicken.", ans: "taste like", options: ["taste like", "taste as if"], j: "'Chicken' is a noun, which requires 'like' for comparison." },
+                    { id: 5, q: "Are you OK? You sound / sound as if ___ you've got a cold.", ans: "sound as if", options: ["sound", "sound as if"], j: "'You've got a cold' is a full clause, so 'as if' is the correct connector." },
+                    { id: 6, q: "Can you put the heating on? It feels / feels like ___ really cold in here.", ans: "feels", options: ["feels", "feels like"], j: "'Really cold' is an adjective phrase, so we use the verb directly." },
+                    { id: 7, q: "You seem / seem like ___ really happy. Does that mean you got the job?", ans: "seem", options: ["seem", "seem like"], j: "'Really happy' is an adjective phrase, so we don't need 'like'." },
+                    { id: 8, q: "Your new bag feels / feels like ___ real leather. Is it?", ans: "feels like", options: ["feels", "feels like"], j: "'Real leather' is a noun phrase, so we must use 'like'." },
+                    { id: 9, q: "Let's throw this milk away. It tastes / tastes like ___ a bit off.", ans: "tastes", options: ["tastes", "tastes like"], j: "'A bit off' is an adjective phrase (meaning sour/bad), so no 'like' is needed." },
+                    { id: 10, q: "Can you close the window? It smells / smells as if ___ someone is having a barbecue.", ans: "smells as if", options: ["smells", "smells as if"], j: "'Someone is having a barbecue' is a full clause, requiring 'as if'." }
+                ]
+            },
+            ex4: {
+                title: "Task 4: Identification & Correction",
+                desc: "5 sentences are correct; 15 have errors. Fix the error or type 'correct'.",
+                items: [
+                    { id: 1, sentence: "This material feels like soft.", ans: "This material feels soft", justification: "Incorrect. 'Soft' is an adjective, so we don't use 'like'." },
+                    { id: 2, sentence: "You look as if you are tired.", ans: "correct", justification: "Correct. 'As if' followed by a clause is perfectly fine." },
+                    { id: 3, sentence: "That cake tastes like chocolate.", ans: "correct", justification: "Correct. 'Chocolate' is a noun, so 'like' is used for comparison." },
+                    { id: 4, sentence: "The engine sounds like it is broken.", ans: "The engine sounds as if it is broken/The engine sounds like it's broken", justification: "Technically 'as if' is preferred for clauses in formal B2, but 'like' is common. Correcting to 'as if' emphasizes the rule." },
+                    { id: 5, sentence: "It smells like flowers in here.", ans: "correct", justification: "Correct. 'Flowers' is a noun phrase." },
+                    { id: 6, sentence: "He sounds like his brother.", ans: "correct", justification: "Correct. Comparison of two sounds/people using nouns." },
+                    { id: 7, sentence: "Your perfume smells nicely.", ans: "Your perfume smells nice", justification: "Sense verbs are followed by adjectives (nice), not adverbs (nicely)." },
+                    { id: 8, sentence: "It feels as if cold today.", ans: "It feels cold today", justification: "No 'as if' needed for a simple adjective 'cold'." },
+                    { id: 9, sentence: "The milk tastes like sour.", ans: "The milk tastes sour", justification: "Sour is an adjective; 'like' is unnecessary." },
+                    { id: 10, sentence: "She seems as a happy girl.", ans: "She seems like a happy girl", justification: "Comparison to a noun phrase 'a happy girl' requires 'like', not 'as'." },
+                    { id: 11, sentence: "That sounds like a great idea.", ans: "correct", justification: "Correct. 'A great idea' is a noun phrase." },
+                    { id: 12, sentence: "It smells as if something is burning.", ans: "correct", justification: "Correct use of 'as if' with a clause." },
+                    { id: 13, sentence: "The soup tastes as though it has too much salt.", ans: "correct", justification: "Correct. 'As though' is a synonym for 'as if'." },
+                    { id: 14, sentence: "He looks like he has won the lottery.", ans: "correct", justification: "Correct. Though 'as if' is more formal, this is acceptable at B2." },
+                    { id: 15, sentence: "You sound sadly.", ans: "You sound sad", justification: "Sense verbs take adjectives (sad), not adverbs (sadly)." },
+                    { id: 16, sentence: "This sofa feels comfortable like.", ans: "This sofa feels comfortable/This sofa feels like a cloud", justification: "Word order error. 'Comfortable' is an adjective and should stand alone." },
+                    { id: 17, sentence: "It sounds like a bird singing.", ans: "correct", justification: "Correct. Comparison to a noun phrase (a bird singing)." },
+                    { id: 18, sentence: "The coffee smells as if delicious.", ans: "The coffee smells delicious", justification: "Delicious is an adjective; no 'as if' required." },
+                    { id: 19, sentence: "She looks like she been crying.", ans: "She looks as if she has been crying", justification: "Grammar error in the clause: needs 'has' and 'as if' is more formal." },
+                    { id: 20, sentence: "The water feels like ice.", ans: "correct", justification: "Correct. Noun comparison using 'like'." }
+                ]
+            },
+            ex5: {
+                title: "Task 5: Structural Selection",
+                desc: "Choose the correct connector (or Ø for none).",
+                type: "select",
+                items: [
+                    { id: 1, q: "You look ___ tired. Go to bed.", ans: "Ø", options: ["Ø", "like", "as if"], j: "'Tired' is an adjective. No connector needed." },
+                    { id: 2, q: "It smells ___ someone is baking bread.", ans: "as if", options: ["Ø", "like", "as if"], j: "Full clause follows. 'As if' is the best fit." },
+                    { id: 3, q: "This feels ___ velvet.", ans: "like", options: ["Ø", "like", "as if"], j: "'Velvet' is a noun." },
+                    { id: 4, q: "That sounds ___ a good plan.", ans: "like", options: ["Ø", "like", "as if"], j: "'A good plan' is a noun phrase." },
+                    { id: 5, q: "The soup tastes ___ too salty.", ans: "Ø", options: ["Ø", "like", "as if"], j: "'Too salty' is an adjective phrase." },
+                    { id: 6, q: "She looks ___ she's seen a ghost.", ans: "as if", options: ["Ø", "like", "as if"], j: "Full clause follows." },
+                    { id: 7, q: "It sounds ___ it's going to thunder.", ans: "as if", options: ["Ø", "like", "as if"], j: "Full clause follows." },
+                    { id: 8, q: "Your voice sounds ___ your father's.", ans: "like", options: ["Ø", "like", "as if"], j: "'Your father's' is a noun phrase." },
+                    { id: 9, q: "The room smells ___ fresh flowers.", ans: "like", options: ["Ø", "like", "as if"], j: "'Fresh flowers' is a noun phrase." },
+                    { id: 10, q: "He seems ___ very intelligent.", ans: "Ø", options: ["Ø", "like", "as if"], j: "'Intelligent' is an adjective." },
+                    { id: 11, q: "This tastes ___ real butter.", ans: "like", options: ["Ø", "like", "as if"], j: "'Real butter' is a noun phrase." },
+                    { id: 12, q: "You sound ___ you're having a great time.", ans: "as if", options: ["Ø", "like", "as if"], j: "Full clause follows." },
+                    { id: 13, q: "The air feels ___ humid.", ans: "Ø", options: ["Ø", "like", "as if"], j: "'Humid' is an adjective." },
+                    { id: 14, q: "That looks ___ an expensive watch.", ans: "like", options: ["Ø", "like", "as if"], j: "'An expensive watch' is a noun phrase." },
+                    { id: 15, q: "It tastes ___ there is honey in it.", ans: "as if", options: ["Ø", "like", "as if"], j: "Full clause follows." },
+                    { id: 16, q: "The guitar sounds ___ out of tune.", ans: "Ø", options: ["Ø", "like", "as if"], j: "'Out of tune' is an adjective phrase." },
+                    { id: 17, q: "Your hand feels ___ ice.", ans: "like", options: ["Ø", "like", "as if"], j: "'Ice' is a noun." },
+                    { id: 18, q: "He looks ___ a professional athlete.", ans: "like", options: ["Ø", "like", "as if"], j: "'A professional athlete' is a noun phrase." },
+                    { id: 19, q: "It smells ___ it's going to snow.", ans: "as if", options: ["Ø", "like", "as if"], j: "Full clause follows." },
+                    { id: 20, q: "This cake smells ___ delicious.", ans: "Ø", options: ["Ø", "like", "as if"], j: "'Delicious' is an adjective." }
+                ]
+            }
+        };
+
+        const justificationState = {};
+
+        function switchTab(activeTab) {
+            const summarySection = document.getElementById('section-summary');
+            const exercisesSection = document.getElementById('section-exercises');
+            const tabSummary = document.getElementById('tab-summary');
+            const tabExercises = document.getElementById('tab-exercises');
+            if (activeTab === 'summary') {
+                summarySection.classList.remove('hidden');
+                exercisesSection.classList.add('hidden');
+                tabSummary.classList.add('tab-active');
+                tabExercises.classList.remove('tab-active');
+            } else {
+                summarySection.classList.add('hidden');
+                exercisesSection.classList.remove('hidden');
+                tabSummary.classList.remove('tab-active');
+                tabExercises.classList.add('tab-active');
+            }
+        }
+
+        function clearFeedback(input) {
+            input.classList.remove('correct', 'incorrect', 'revealed');
+        }
+
+        function checkAnswer(input, isRevealing = false, isJustificationVisible = false) {
+            const normalize = (str) => str ? str.toLowerCase().trim().replace(/['\s,.]/g, '') : "";
+            const correctAnswersArr = input.dataset.answer.split('/');
+            const userAnswer = normalize(input.value);
+            const item = input.closest('.exercise-item');
+            const justificationEl = item ? item.querySelector('.justification') : null;
+
+            input.classList.remove('correct', 'incorrect', 'revealed');
+            
+            if (isRevealing) {
+                input.value = correctAnswersArr[0];
+                input.classList.add('revealed');
+            } else if (userAnswer !== "" && correctAnswersArr.some(ans => normalize(ans) === userAnswer)) {
+                input.classList.add('correct');
+            } else if (userAnswer !== "") {
+                input.classList.add('incorrect');
+            }
+            
+            if (justificationEl) justificationEl.style.display = isJustificationVisible ? 'block' : 'none';
+        }
+
+        function controlExercise(exId, action) {
+            const container = document.getElementById(`${exId}-container`);
+            if (action === 'toggle') justificationState[exId] = !justificationState[exId];
+            const isVisible = justificationState[exId];
+            
+            container.querySelectorAll('.ex-input, .ex-select').forEach(input => {
+                if (action === 'check') checkAnswer(input, false, isVisible);
+                else if (action === 'show') checkAnswer(input, true, isVisible);
+                else if (action === 'erase') {
+                    input.value = '';
+                    input.classList.remove('correct', 'incorrect', 'revealed');
+                }
+            });
+
+            if (action === 'erase') {
+                container.querySelectorAll('.justification').forEach(el => el.style.display = 'none');
+                justificationState[exId] = false;
+            } else if (action === 'toggle') {
+                container.querySelectorAll('.justification').forEach(el => el.style.display = isVisible ? 'block' : 'none');
+            }
+        }
+
+        function renderExercise(exKey, targetId, isSummary = false) {
+            const data = exData[exKey];
+            const exercisesArea = document.getElementById(targetId);
+            if (!data) return;
+            
+            const wrapper = document.createElement('div');
+            if (!isSummary) wrapper.className = "bg-white p-6 rounded-xl shadow-md mb-8";
+            
+            let html = isSummary ? "" : `<h2 class="text-xl font-bold mb-2 text-slate-800">${data.title}</h2>`;
+            if (data.desc) html += `<p class="text-slate-500 mb-6 text-sm italic">${data.desc}</p>`;
+            html += `<div id="${exKey}-container" class="exercise-container">`;
+            
+            data.items.forEach(item => {
+                let questionText = "";
+                if (data.type === "select") {
+                    const selectHtml = `
+                        <select data-answer="${item.ans}" class="ex-select" onchange="clearFeedback(this)">
+                            <option value="">--Choose--</option>
+                            ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                        </select>`;
+                    questionText = item.q ? item.q.replace('___', selectHtml) : selectHtml;
+                } else if (data.type === "select_all") {
+                    const selectHtml = `
+                        <select data-answer="${item.ans}" class="ex-select" onchange="clearFeedback(this)">
+                            <option value="">--Select ending--</option>
+                            ${data.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                        </select>`;
+                    questionText = item.sentence.replace('___', selectHtml);
+                } else {
+                    const inputHtml = `<input type="text" data-answer="${item.ans}" class="ex-input" placeholder="Type here..." oninput="clearFeedback(this)">`;
+                    if (item.sentence.includes('___')) {
+                        questionText = item.sentence.replace('___', inputHtml);
+                    } else {
+                        questionText = item.sentence + `<div class="mt-2 w-full">${inputHtml}</div>`;
+                    }
+                }
+                
+                html += `
+                <div class="exercise-item ${isSummary ? '!p-4 !mb-4 border-slate-200' : ''}">
+                    <p class="font-medium text-slate-700">${item.id}. ${questionText}</p>
+                    <p class="justification">${item.justification || item.j || ""}</p>
+                </div>`;
+            });
+
+            html += `</div>`;
+            html += `
+            <div class="mt-6 flex flex-wrap">
+                <button class="control-btn btn-check" onclick="controlExercise('${exKey}', 'check')">Check</button>
+                <button class="control-btn btn-show" onclick="controlExercise('${exKey}', 'show')">Show Answers</button>
+                <button class="control-btn btn-toggle" onclick="controlExercise('${exKey}', 'toggle')">Explanations</button>
+                <button class="control-btn btn-erase" onclick="controlExercise('${exKey}', 'erase')">Reset</button>
+            </div>`;
+            
+            wrapper.innerHTML = html;
+            exercisesArea.appendChild(wrapper);
+            justificationState[exKey] = false;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderExercise('check1', 'check-mod1', true);
+            renderExercise('check2', 'check-mod2', true);
+            renderExercise('check3', 'check-mod3', true);
+            Object.keys(exData).filter(k => k.startsWith('ex')).forEach(key => renderExercise(key, 'section-exercises'));
+            switchTab('summary');
+        });
+    </script>
+</body>
+</html>
