@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive English Vocabulary Hub - File 7</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Slate Gray, Sky Blue, and Emerald Green -->
+    <!-- Application Structure Plan: The application is structured into two main, easily navigable sections using a tab-based interface: "Vocabulary Flashcards" for learning and "Practice Exercises" for testing. This separation creates a clear and logical user flow, guiding the student from study to practice. The flashcard section uses interactive cards that flip on click, promoting active recall, which is more effective for memory retention than passively reading a static table. The exercises are converted into interactive quizzes with instant feedback, allowing for immediate self-assessment. This structure was chosen because it transforms static educational material into an engaging, user-centered learning experience that is more effective and motivating than a simple document. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Vocabulary tables -> Goal: Learn & Memorize -> Presentation: Interactive Flippable Flashcards -> Interaction: Click to flip, next/previous buttons -> Justification: Active recall (flipping) and spaced repetition (browsing) are superior learning methods to passive reading. -> Library/Method: Vanilla JS, HTML, Tailwind CSS.
+        - Report Info: Fill-in-the-blank exercises -> Goal: Test Recall -> Presentation: HTML form with input fields -> Interaction: User types answers and clicks a button for immediate, color-coded feedback. -> Justification: Provides instant self-correction and reinforces learning. -> Library/Method: Vanilla JS, HTML, Tailwind CSS.
+        - Report Info: Matching exercise -> Goal: Test Recognition -> Presentation: HTML form with dropdown selectors -> Interaction: User selects answers from dropdowns and clicks a button for feedback. -> Justification: More interactive and less cumbersome than writing out pairs, providing a clear and simple user interface. -> Library/Method: Vanilla JS, HTML, Tailwind CSS.
+        - Report Info: Discussion questions -> Goal: Promote Production & Fluency -> Presentation: Cleanly formatted list. -> Interaction: Static display. -> Justification: The goal is conversation, which occurs outside the app; a clean presentation is all that's needed. -> Library/Method: HTML, Tailwind CSS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .flashcard-container { perspective: 1000px; }
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flashcard-container.flipped .flashcard {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+        .tab-active {
+            border-bottom-color: #3b82f6;
+            color: #3b82f6;
+        }
+        .correct-answer {
+            border-color: #10b981;
+            background-color: #ecfdf5;
+        }
+        .incorrect-answer {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        .shown-answer {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-slate-900">English Vocabulary Hub</h1>
+            <p class="text-slate-600 mt-2">Interactive flashcards and exercises for File 7</p>
+        </header>
+
+        <!-- Navigation -->
+        <div class="mb-8 border-b border-slate-200">
+            <nav class="flex -mb-px" aria-label="Tabs">
+                <button id="tab-flashcards" class="w-1/2 py-4 px-1 text-center border-b-2 font-medium text-sm text-slate-500 hover:text-blue-500 hover:border-blue-500 tab-active">
+                    Vocabulary Flashcards
+                </button>
+                <button id="tab-exercises" class="w-1/2 py-4 px-1 text-center border-b-2 font-medium text-sm text-slate-500 hover:text-blue-500 hover:border-blue-500">
+                    Practice Exercises
+                </button>
+            </nav>
+        </div>
+
+        <!-- Content Area -->
+        <main id="content-area">
+
+            <!-- Flashcards Section -->
+            <section id="section-flashcards">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex justify-center items-center mb-4 space-x-4">
+                         <p class="text-sm text-slate-500">Select a vocabulary set:</p>
+                        <button id="set1-btn" class="px-4 py-2 text-sm font-semibold text-white bg-blue-500 rounded-lg shadow-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75">Confusing Verbs</button>
+                        <button id="set2-btn" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-200 rounded-lg hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-opacity-75">The Body</button>
+                    </div>
+                    <h2 id="flashcard-set-title" class="text-2xl font-bold text-center mb-4 text-slate-700"></h2>
+                    <p class="text-center text-slate-500 mb-4">Click the card to flip it and reveal the definition.</p>
+                    
+                    <div class="flashcard-container h-64 w-full max-w-lg mx-auto cursor-pointer" id="flashcard-container-el">
+                        <div class="flashcard" id="flashcard-el">
+                            <div class="flashcard-front bg-sky-100 text-sky-900 border border-sky-200">
+                                <h3 id="flashcard-word" class="text-4xl font-bold"></h3>
+                                <p id="flashcard-pos" class="mt-2 text-lg italic"></p>
+                                <p id="flashcard-pronunciation" class="mt-1 text-md text-sky-700"></p>
+                            </div>
+                            <div class="flashcard-back bg-emerald-50 text-emerald-900 border border-emerald-200">
+                                <p id="flashcard-definition" class="text-lg font-semibold"></p>
+                                <p id="flashcard-example" class="mt-3 text-md italic">"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between max-w-lg mx-auto mt-4">
+                        <button id="prev-card" class="px-4 py-2 bg-slate-200 rounded-lg hover:bg-slate-300 transition-colors">&larr; Previous</button>
+                        <p id="card-counter" class="text-sm font-medium text-slate-500"></p>
+                        <button id="next-card" class="px-4 py-2 bg-slate-200 rounded-lg hover:bg-slate-300 transition-colors">Next &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercises Section -->
+            <section id="section-exercises" class="hidden">
+                 <div class="space-y-8">
+                    <!-- Exercise 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-1">Exercise 1: Complete the Sentence</h3>
+                        <p class="text-slate-500 mb-4">Fill in the blanks with a word or phrase from the vocabulary list. Then, check your answers.</p>
+                        <div id="exercise1-container" class="space-y-3 text-sm"></div>
+                        <div class="mt-4">
+                            <button id="check-ex1" class="px-6 py-2 bg-blue-500 text-white font-semibold rounded-lg shadow-md hover:bg-blue-600">Check Answers</button>
+                            <button id="show-ex1" class="ml-2 px-6 py-2 bg-slate-500 text-white font-semibold rounded-lg shadow-md hover:bg-slate-600">Show right answers</button>
+                        </div>
+                    </div>
+
+                    <!-- Exercise 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-1">Exercise 2: Match the Definition</h3>
+                        <p class="text-slate-500 mb-4">Choose the correct definition for each vocabulary word from the dropdown menu.</p>
+                        <div id="exercise2-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm"></div>
+                        <div class="mt-4">
+                            <button id="check-ex2" class="px-6 py-2 bg-blue-500 text-white font-semibold rounded-lg shadow-md hover:bg-blue-600">Check Answers</button>
+                            <button id="show-ex2" class="ml-2 px-6 py-2 bg-slate-500 text-white font-semibold rounded-lg shadow-md hover:bg-slate-600">Show right answers</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Exercise 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-1">Exercise 3: Oral Practice</h3>
+                        <p class="text-slate-500 mb-4">Read these questions aloud and try to answer them using the vocabulary you have learned.</p>
+                        <ul id="exercise3-container" class="space-y-2 list-disc list-inside text-slate-700"></ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const vocabularyData = {
+            set1: {
+                name: 'Verbs often confused',
+                words: [
+                    { word: 'advise', pos: 'v', pronunciation: '/ədˈvaɪz/', definition: 'To recommend a course of action.', example: 'I advise you to start thinking about your future careers.' },
+                    { word: 'argue', pos: 'v', pronunciation: '/ˈɑːɡjuː/', definition: 'To disagree with someone in an angry way.', example: 'I often argue with my parents about doing housework.' },
+                    { word: 'avoid', pos: 'v', pronunciation: '/əˈvɔɪd/', definition: 'To try not to do something.', example: 'Jack always tries to avoid arguing with me.' },
+                    { word: 'beat', pos: 'v', pronunciation: '/biːt/', definition: 'To defeat someone in a game or competition.', example: 'Manchester United beat Arsenal 5-2.' },
+                    { word: 'borrow', pos: 'v', pronunciation: '/ˈbɒrəʊ/', definition: 'To take something from someone with the intention of returning it.', example: 'I went to the bank to borrow some money.' },
+                    { word: 'deny', pos: 'v', pronunciation: '/dɪˈnaɪ/', definition: 'To say that something is not true.', example: 'Alex denies saying that, but I remember it.' },
+                    { word: 'discuss', pos: 'v', pronunciation: '/dɪˈskʌs/', definition: 'To talk about something with someone.', example: 'I need to discuss the problem with my boss.' },
+                    { word: 'expect', pos: 'v', pronunciation: '/ɪkˈspekt/', definition: 'To think that something will happen.', example: 'I expect that Daniel will forget our anniversary. He always does.' },
+                    { word: 'hope', pos: 'v', pronunciation: '/həʊp/', definition: 'To want something to happen.', example: 'I hope that you can come on Friday.' },
+                    { word: 'lay (past laid)', pos: 'v', pronunciation: '/leɪ/', definition: 'To put something down gently or carefully.', example: 'Can you lay the table? Put the plates and cutlery on it.' },
+                    { word: 'lend', pos: 'v', pronunciation: '/lend/', definition: 'To give something to someone for a short time.', example: 'Can you lend me a pen?' },
+                    { word: 'lie (past lay)', pos: 'v', pronunciation: '/laɪ/', definition: 'To be in or move into a horizontal position on a surface.', example: 'I want to go home and lie on the sofa.' },
+                    { word: 'matter', pos: 'v', pronunciation: '/ˈmætə(r)/', definition: 'To be important.', example: 'It doesn\'t matter if we are five minutes late.' },
+                    { word: 'mind', pos: 'v', pronunciation: '/maɪnd/', definition: 'To feel annoyed or unhappy about something.', example: 'My parents don\'t mind if I stay out late.' },
+                    { word: 'notice', pos: 'v', pronunciation: '/ˈnəʊtɪs/', definition: 'To see or become aware of something.', example: 'I didn\'t notice that Katy had changed her hair colour.' },
+                    { word: 'prevent', pos: 'v', pronunciation: '/prɪˈvent/', definition: 'To stop something from happening.', example: 'My parents can\'t prevent me from seeing my friends.' },
+                    { word: 'raise', pos: 'v', pronunciation: '/reɪz/', definition: 'To lift or move something to a higher level.', example: 'It\'s hard not to raise your voice when you are arguing.' },
+                    { word: 'refuse', pos: 'v', pronunciation: '/rɪˈfjuːz/', definition: 'To say that you will not do or accept something.', example: 'My friend always refuses to discuss the problem.' },
+                    { word: 'realize', pos: 'v', pronunciation: '/ˈriːəlaɪz/', definition: 'To understand or become aware of a particular fact or situation.', example: 'I didn\'t realize you were so unhappy.' },
+                    { word: 'remember', pos: 'v', pronunciation: '/rɪˈmembə(r)/', definition: 'To have in or be able to bring to one\'s mind an awareness of someone or something.', example: 'Remember to turn off the lights before you leave.' },
+                    { word: 'remind', pos: 'v', pronunciation: '/rɪˈmaɪnd/', definition: 'To cause someone to remember to do something.', example: 'Can you remind me to call my parents later?' },
+                    { word: 'rise', pos: 'v', pronunciation: '/raɪz/', definition: 'To move from a lower position to a higher one; to get up.', example: 'The cost of living is going to rise again this month.' },
+                    { word: 'rob', pos: 'v', pronunciation: '/rɒb/', definition: 'To take property unlawfully from a person or place by force or threat of force.', example: 'The police said that four people had tried to rob the bank.' },
+                    { word: 'steal', pos: 'v', pronunciation: '/stiːl/', definition: 'To take another person\'s property without permission.', example: 'If you leave your bike unlocked, somebody might steal it.' },
+                    { word: 'wait', pos: 'v', pronunciation: '/weɪt/', definition: 'To stay where one is or delay action until a particular time.', example: 'We\'ll have to wait half an hour for the next train.' },
+                    { word: 'warn', pos: 'v', pronunciation: '/wɔːn/', definition: 'To inform someone in advance of a possible danger, problem, or other unpleasant situation.', example: 'I should warn you that it\'s always cold in that lecture hall.' },
+                    { word: 'win', pos: 'v', pronunciation: '/wɪn/', definition: 'To be successful or victorious in a contest or conflict.', example: 'Did Manchester United win the match? Yes, they won 5-2!' },
+                    { word: 'wish', pos: 'v', pronunciation: '/wɪʃ/', definition: 'To feel or express a strong desire or hope for something that is not easily attainable.', example: 'I wish I was a bit taller.' },
+                ]
+            },
+            set2: {
+                name: 'The Body',
+                words: [
+                    { word: 'ankle', pos: 'n', pronunciation: '/ˈæŋkl/', definition: 'The joint connecting the foot with the leg.', example: 'I sprained my ankle playing football.' },
+                    { word: 'bite your nails', pos: 'phr', pronunciation: '/baɪt jɔː(r) neɪlz/', definition: 'To chew on one\'s fingernails, often as a nervous habit.', example: 'Do you bite your nails when you\'re nervous?' },
+                    { word: 'blow your nose', pos: 'phr', pronunciation: '/bləʊ jɔː(r) nəʊz/', definition: 'To clear one\'s nose of mucus by forcing air through it into a tissue.', example: 'Here\'s a tissue to blow your nose.' },
+                    { word: 'brain', pos: 'n', pronunciation: '/breɪn/', definition: 'An organ of soft nervous tissue contained in the skull of vertebrates, functioning as the coordinating centre of sensation and intellectual and nervous activity.', example: 'Is it true we only use 25% of our brain?' },
+                    { word: 'brush your hair', pos: 'phr', pronunciation: '/brʌʃ jɔː(r) heə(r)/', definition: 'To untangle or style hair with a brush.', example: 'You need to brush your hair before school.' },
+                    { word: 'cheek', pos: 'n', pronunciation: '/tʃiːk/', definition: 'The side of the face below the eye.', example: 'Their cheeks are really red after running.' },
+                    { word: 'chest', pos: 'n', pronunciation: '/tʃest/', definition: 'The upper front part of the body of a person or animal, between the neck and the stomach.', example: 'My head is level with your chest.' },
+                    { word: 'chew', pos: 'v', pronunciation: '/tʃuː/', definition: 'To bite and work food in the mouth with the teeth.', example: 'The steak was tough and difficult to chew.' },
+                    { word: 'chin', pos: 'n', pronunciation: '/tʃɪn/', definition: 'The part of the face below the mouth.', example: 'He has got a small beard on his chin.' },
+                    { word: 'eyebrow', pos: 'n', pronunciation: '/ˈaɪbraʊ/', definition: 'The strip of hair growing on the ridge above a person\'s eye socket.', example: 'Your eyebrows usually match the colour of your hair.' },
+                    { word: 'eyelash', pos: 'n', pronunciation: '/ˈaɪlæʃ/', definition: 'Each of the short curved hairs growing on the edges of the eyelids.', example: 'Wow! Your eyelashes are so long.' },
+                    { word: 'eyelid', pos: 'n', pronunciation: '/ˈaɪlɪd/', definition: 'The upper and lower folds of skin which cover an eye when it is closed.', example: 'She put deep blue makeup on her eyelids.' },
+                    { word: 'fist', pos: 'n', pronunciation: '/fɪst/', definition: 'A person\'s hand when the fingers are bent in towards the palm and held there tightly.', example: 'She closed her hand into a fist.' },
+                    { word: 'forehead', pos: 'n', pronunciation: '/ˈfɒrɪd/', definition: 'The part of the face above the eyebrows.', example: 'Most of my wrinkles are on my forehead.' },
+                    { word: 'frown', pos: 'v', pronunciation: '/fraʊn/', definition: 'To furrow one\'s brow in an expression of disapproval, displeasure, or concentration.', example: 'The train was late so I frowned because I was annoyed.' },
+                    { word: 'heart', pos: 'n', pronunciation: '/hɑːt/', definition: 'A hollow muscular organ that pumps the blood through the circulatory system.', example: 'My heart was beating so fast after that race.' },
+                    { word: 'heel', pos: 'n', pronunciation: '/hiːl/', definition: 'The back part of the human foot below the ankle.', example: 'You stood on my heel.' },
+                    { word: 'hip', pos: 'n', pronunciation: '/hɪp/', definition: 'A projection of the pelvis and upper thigh bone on each side of the body.', example: 'My grandmother broke her hip.' },
+                    { word: 'hug', pos: 'v', pronunciation: '/hʌɡ/', definition: 'To squeeze (someone) tightly in one\'s arms, typically to express affection.', example: 'When we meet we always hug each other.' },
+                    { word: 'kidneys', pos: 'n pl', pronunciation: '/ˈkɪdniz/', definition: 'A pair of organs in the abdominal cavity that excrete urine.', example: 'The kidneys help clean the blood.' },
+                    { word: 'knee', pos: 'n', pronunciation: '/niː/', definition: 'The joint between the thigh and the lower leg.', example: 'Ouch! I hit my knee on the edge of that coffee table.' },
+                    { word: 'lips', pos: 'n pl', pronunciation: '/lɪps/', definition: 'The two fleshy parts which form the upper and lower edges of the opening of the mouth.', example: 'Put the flute to your lips and blow gently.' },
+                    { word: 'liver', pos: 'n', pronunciation: '/ˈlɪvə(r)/', definition: 'A large lobed glandular organ in the abdomen of vertebrates, involved in many metabolic processes.', example: 'The liver is part of your digestive system.' },
+                    { word: 'lungs', pos: 'n pl', pronunciation: '/lʌŋz/', definition: 'A pair of breathing organs situated within the ribcage.', example: 'Take a deep breath! Fill your lungs with this fresh air.' },
+                    { word: 'nails', pos: 'n pl', pronunciation: '/neɪlz/', definition: 'The hard covering at the end of a finger or toe.', example: 'I like the colour you\'ve painted your nails.' },
+                    { word: 'neck', pos: 'n', pronunciation: '/nek/', definition: 'The part of a person\'s or animal\'s body connecting the head to the rest of the body.', example: 'Wrap a scarf around your neck.' },
+                    { word: 'palm', pos: 'n', pronunciation: '/pɑːm/', definition: 'The inner surface of the hand between the wrist and fingers.', example: 'Some people think the lines on your palm can tell you about your life.' },
+                    { word: 'point', pos: 'v', pronunciation: '/pɔɪnt/', definition: 'To direct someone\'s attention to something by extending one\'s finger.', example: 'If you don\'t know the word, just point at what you want.' },
+                    { word: 'raise your eyebrows', pos: 'phr', pronunciation: '/reɪz jɔː(r) ˈaɪbraʊz/', definition: 'To move your eyebrows upwards to show surprise or disapproval.', example: 'Why did you raise your eyebrows when he said that?' },
+                    { word: 'scratch', pos: 'v', pronunciation: '/skrætʃ/', definition: 'To score or mark the surface of (something) with a sharp or pointed object.', example: 'Don\'t scratch that mosquito bite.' },
+                    { word: 'shake hands', pos: 'phr', pronunciation: '/ʃeɪk hændz/', definition: 'To greet or say goodbye by grasping another person\'s hand.', example: 'In my office we usually shake hands when we meet people.' },
+                    { word: 'shake your head', pos: 'phr', pronunciation: '/ʃeɪk jɔː(r) hed/', definition: 'To move your head from side to side to mean "no".', example: 'Nod if you agree or shake your head if you don\'t.' },
+                    { word: 'shrug your shoulders', pos: 'phr', pronunciation: '/ʃrʌɡ jɔː(r) ˈʃəʊldəz/', definition: 'To raise your shoulders slightly to express doubt or ignorance.', example: 'Do you shrug your shoulders when you don\'t know the answer?' },
+                    { word: 'stare', pos: 'v', pronunciation: '/steə(r)/', definition: 'To look fixedly or vacantly at someone or something with one\'s eyes wide open.', example: 'The painting was so strange that I stared at it for a long time.' },
+                    { word: 'stretch', pos: 'v', pronunciation: '/stretʃ/', definition: 'To straighten or extend one\'s body or a part of one\'s body to its full length.', example: 'It\'s important to stretch before and after doing exercise.' },
+                    { word: 'thigh', pos: 'n', pronunciation: '/θaɪ/', definition: 'The part of the human leg between the hip and the knee.', example: 'Horse riders often have strong muscles in their thighs.' },
+                    { word: 'waist', pos: 'n', pronunciation: '/weɪst/', definition: 'The part of the human body below the ribs and above the hips.', example: 'What waist size are your trousers?' },
+                    { word: 'wave', pos: 'v', pronunciation: '/weɪv/', definition: 'To move one\'s hand to and fro in greeting or as a signal.', example: 'The children waved to their grandparents when they left.' },
+                    { word: 'wink', pos: 'v', pronunciation: '/wɪŋk/', definition: 'To close and open one eye quickly, typically as a signal.', example: 'He winked at me to show that he was only joking.' },
+                    { word: 'wrist', pos: 'n', pronunciation: '/rɪst/', definition: 'The joint connecting the hand with the forearm.', example: 'I can\'t play tennis, I\'ve hurt my wrist.' },
+                ]
+            }
+        };
+
+        const allWords = [...vocabularyData.set1.words, ...vocabularyData.set2.words];
+
+        // Global state
+        let currentSet = 'set1';
+        let currentIndex = 0;
+
+        // DOM Elements
+        const tabFlashcards = document.getElementById('tab-flashcards');
+        const tabExercises = document.getElementById('tab-exercises');
+        const sectionFlashcards = document.getElementById('section-flashcards');
+        const sectionExercises = document.getElementById('section-exercises');
+
+        // Flashcard elements
+        const flashcardContainer = document.getElementById('flashcard-container-el');
+        const flashcardWord = document.getElementById('flashcard-word');
+        const flashcardPos = document.getElementById('flashcard-pos');
+        const flashcardPronunciation = document.getElementById('flashcard-pronunciation');
+        const flashcardDefinition = document.getElementById('flashcard-definition');
+        const flashcardExample = document.getElementById('flashcard-example');
+        const prevCardBtn = document.getElementById('prev-card');
+        const nextCardBtn = document.getElementById('next-card');
+        const cardCounter = document.getElementById('card-counter');
+        const setTitleEl = document.getElementById('flashcard-set-title');
+        const set1Btn = document.getElementById('set1-btn');
+        const set2Btn = document.getElementById('set2-btn');
+
+        // --- Navigation Logic ---
+        function switchTab(activeTab) {
+            if (activeTab === 'flashcards') {
+                sectionFlashcards.classList.remove('hidden');
+                sectionExercises.classList.add('hidden');
+                tabFlashcards.classList.add('tab-active');
+                tabExercises.classList.remove('tab-active');
+            } else {
+                sectionFlashcards.classList.add('hidden');
+                sectionExercises.classList.remove('hidden');
+                tabFlashcards.classList.remove('tab-active');
+                tabExercises.classList.add('tab-active');
+            }
+        }
+        tabFlashcards.addEventListener('click', () => switchTab('flashcards'));
+        tabExercises.addEventListener('click', () => switchTab('exercises'));
+
+        // --- Flashcard Logic ---
+        function updateFlashcard() {
+            const cardData = vocabularyData[currentSet].words[currentIndex];
+            flashcardWord.textContent = cardData.word;
+            flashcardPos.textContent = `(${cardData.pos})`;
+            flashcardPronunciation.textContent = cardData.pronunciation;
+            flashcardDefinition.textContent = cardData.definition;
+            flashcardExample.textContent = `"${cardData.example}"`;
+            cardCounter.textContent = `${currentIndex + 1} / ${vocabularyData[currentSet].words.length}`;
+            flashcardContainer.classList.remove('flipped');
+        }
+        
+        function switchSet(setName) {
+            currentSet = setName;
+            currentIndex = 0;
+            setTitleEl.textContent = vocabularyData[currentSet].name;
+            if (setName === 'set1') {
+                set1Btn.classList.replace('bg-slate-200', 'bg-blue-500');
+                set1Btn.classList.replace('text-slate-700', 'text-white');
+                set2Btn.classList.replace('bg-blue-500', 'bg-slate-200');
+                set2Btn.classList.replace('text-white', 'text-slate-700');
+            } else {
+                set2Btn.classList.replace('bg-slate-200', 'bg-blue-500');
+                set2Btn.classList.replace('text-slate-700', 'text-white');
+                set1Btn.classList.replace('bg-blue-500', 'bg-slate-200');
+                set1Btn.classList.replace('text-white', 'text-slate-700');
+            }
+            updateFlashcard();
+        }
+
+        flashcardContainer.addEventListener('click', () => {
+            flashcardContainer.classList.toggle('flipped');
+        });
+
+        nextCardBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % vocabularyData[currentSet].words.length;
+            updateFlashcard();
+        });
+
+        prevCardBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + vocabularyData[currentSet].words.length) % vocabularyData[currentSet].words.length;
+            updateFlashcard();
+        });
+
+        set1Btn.addEventListener('click', () => switchSet('set1'));
+        set2Btn.addEventListener('click', () => switchSet('set2'));
+
+        // --- Exercises Logic ---
+        const ex1Container = document.getElementById('exercise1-container');
+        const ex2Container = document.getElementById('exercise2-container');
+        const ex3Container = document.getElementById('exercise3-container');
+        
+        const ex1Sentences = [
+            "Could you ___ me on which course to take?",
+            "I don't want to ___ with you, but I think you're wrong.",
+            "He tries to ___ doing any chores around the house.",
+            "Our team managed to ___ the champions in the final match.",
+            "Can I ___ your pen for a moment?",
+            "He will ___ that he broke the window, but I saw him do it.",
+            "We need to ___ the new company policy.",
+            "I ___ you to be here at 9 AM, but you are late.",
+            "I ___ I can pass the exam.",
+            "Please ___ the books on the shelf.",
+            "Could you ___ me twenty dollars until tomorrow?",
+            "I'm tired, I'm going to ___ down for a while.",
+            "It doesn't ___ if you're a little late.",
+            "Would you ___ if I opened the window?",
+            "Did you ___ the new haircut she got?",
+            "A good diet can help ___ many health problems.",
+            "Please ___ your hand if you know the answer.",
+            "She will probably ___ to go to the party because she's busy.",
+            "I didn't ___ how late it was.",
+            "Please ___ to buy milk on your way home.",
+            "Can you ___ me to feed the cat before I leave?",
+            "The sun will ___ at 6 AM tomorrow.",
+            "It's illegal to ___ a bank.",
+            "Someone might ___ your phone if you leave it on the table.",
+            "You'll have to ___ for the bus; it's running late.",
+            "The sign will ___ you about the slippery floor.",
+            "Who do you think will ___ the game?",
+            "I ___ I could travel more often.",
+            "I twisted my ___ when I fell.",
+            "It's a bad habit to ___ your ___.",
+            "I need a tissue to ___ my ___.",
+            "We need to use our ___ to solve complex problems.",
+            "Don't forget to ___ your ___ before you leave the house.",
+            "She has rosy ___ when she's happy.",
+            "He felt a pain in his ___ after coughing so much.",
+            "You need to ___ your food properly before swallowing.",
+            "He stroked his ___ thoughtfully.",
+            "He has very thick ___.",
+            "She has long, dark ___.",
+            "She closed her tired ___.",
+            "He made a ___ and threatened to punch the wall.",
+            "She has a high ___.",
+            "Don't ___ at me like that, it's rude.",
+            "My ___ is beating fast with excitement.",
+            "These new shoes are hurting my ___.",
+            "She fell and broke her ___.",
+            "It's important to ___ your partner when they are sad.",
+            "The ___ filter waste from the blood.",
+            "I scraped my ___ when I fell off my bike.",
+            "He kissed her on the ___.",
+            "The ___ is a vital organ for detoxification.",
+            "Breathing deeply fills your ___ with air.",
+            "She painted her ___ bright red.",
+            "A scarf can keep your ___ warm.",
+            "The fortune teller read the lines on my ___.",
+            "Could you ___ me in the direction of the station?",
+            "When you're surprised, you might ___ your ___.",
+            "The cat will ___ the furniture if you're not careful.",
+            "It is polite to ___ when you meet someone for the first time.",
+            "If you disagree, you should ___ your ___.",
+            "He gave a little ___ of his ___ to show he didn't know.",
+            "It's not polite to ___ at people.",
+            "You should always ___ before exercising.",
+            "He pulled a muscle in his ___ while running.",
+            "She has a very slim ___.",
+            "She began to ___ goodbye to us from the train window.",
+            "He gave me a quick ___ to show he was joking.",
+            "He injured his ___ playing tennis."
+        ];
+        const ex1Answers = ['advise', 'argue', 'avoid', 'beat', 'borrow', 'deny', 'discuss', 'expected', 'hope', 'lay', 'lend', 'lie', 'matter', 'mind', 'notice', 'prevent', 'raise', 'refuse', 'realize', 'remember', 'remind', 'rise', 'rob', 'steal', 'wait', 'warn', 'win', 'wish', 'ankle', 'bite your nails', 'blow my nose', 'brain', 'brush your hair', 'cheeks', 'chest', 'chew', 'chin', 'eyebrows', 'eyelashes', 'eyelids', 'fist', 'forehead', 'frown', 'heart', 'heel', 'hip', 'hug', 'kidneys', 'knee', 'lips', 'liver', 'lungs', 'nails', 'neck', 'palm', 'point', 'raise your eyebrows', 'scratch', 'shake hands', 'shake your head', 'shrug shoulders', 'stare', 'stretch', 'thigh', 'waist', 'wave', 'wink', 'wrist'];
+        
+        ex1Sentences.forEach((sentence, index) => {
+            const p = document.createElement('p');
+            const answer = ex1Answers[index] || "";
+            p.innerHTML = `${index + 1}. ${sentence.replace('___', `<input type="text" data-answer="${answer}" class="border border-slate-300 rounded-md px-2 py-1 w-48 mx-1 focus:ring-2 focus:ring-blue-300 focus:border-blue-300 transition-shadow">`)}`;
+            ex1Container.appendChild(p);
+        });
+
+        document.getElementById('check-ex1').addEventListener('click', () => {
+            const inputs = ex1Container.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.classList.remove('correct-answer', 'incorrect-answer', 'shown-answer');
+                const cleanInputValue = input.value.trim().toLowerCase().replace('expected','expect').replace('blow my nose','blow your nose').replace('shrug shoulders','shrug your shoulders');
+                if (cleanInputValue === input.dataset.answer.toLowerCase()) {
+                    input.classList.add('correct-answer');
+                } else {
+                    input.classList.add('incorrect-answer');
+                }
+            });
+        });
+        
+        document.getElementById('show-ex1').addEventListener('click', () => {
+            const inputs = ex1Container.querySelectorAll('input');
+            inputs.forEach(input => {
+                const correctAnswer = input.dataset.answer;
+                const wasCorrect = input.value.trim().toLowerCase().replace('expected','expect').replace('blow my nose','blow your nose').replace('shrug shoulders','shrug your shoulders') === correctAnswer.toLowerCase();
+                
+                input.classList.remove('correct-answer', 'incorrect-answer', 'shown-answer');
+                input.value = correctAnswer;
+                
+                if (wasCorrect) {
+                    input.classList.add('correct-answer');
+                } else {
+                    input.classList.add('shown-answer');
+                }
+            });
+        });
+
+        // Exercise 2 Setup
+        const definitions = allWords.map(w => w.definition);
+        const shuffledDefinitions = [...definitions].sort(() => Math.random() - 0.5);
+
+        allWords.forEach(wordObj => {
+            const word = wordObj.word;
+            const definition = wordObj.definition;
+            const div = document.createElement('div');
+            div.className = 'flex flex-col space-y-1';
+            
+            const label = document.createElement('label');
+            label.textContent = word;
+            label.className = 'font-semibold';
+            div.appendChild(label);
+            
+            const select = document.createElement('select');
+            select.dataset.answer = definition;
+            select.className = 'border border-slate-300 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-300 focus:border-blue-300 transition-shadow';
+            
+            const defaultOption = document.createElement('option');
+            defaultOption.textContent = 'Select a definition...';
+            defaultOption.value = '';
+            select.appendChild(defaultOption);
+            
+            shuffledDefinitions.forEach(def => {
+                const option = document.createElement('option');
+                option.value = def;
+                option.textContent = def;
+                select.appendChild(option);
+            });
+            div.appendChild(select);
+            ex2Container.appendChild(div);
+        });
+
+        document.getElementById('check-ex2').addEventListener('click', () => {
+            const selects = ex2Container.querySelectorAll('select');
+            selects.forEach(select => {
+                select.classList.remove('correct-answer', 'incorrect-answer', 'shown-answer');
+                if (select.value === select.dataset.answer) {
+                    select.classList.add('correct-answer');
+                } else {
+                    select.classList.add('incorrect-answer');
+                }
+            });
+        });
+
+        document.getElementById('show-ex2').addEventListener('click', () => {
+            const selects = ex2Container.querySelectorAll('select');
+            selects.forEach(select => {
+                const correctAnswer = select.dataset.answer;
+                const wasCorrect = select.value === correctAnswer;
+                
+                select.classList.remove('correct-answer', 'incorrect-answer', 'shown-answer');
+                select.value = correctAnswer;
+                
+                if (wasCorrect) {
+                    select.classList.add('correct-answer');
+                } else {
+                    select.classList.add('shown-answer');
+                }
+            });
+        });
+
+        // Exercise 3 Setup
+        const ex3Questions = [
+            "What's the difference between `borrow` and `lend`? Can you give an example for each?",
+            "When might you `advise` a friend to do something? When might you `warn` them?",
+            "Describe a situation where you might `shrug your shoulders` or `raise your eyebrows`.",
+            "What is the difference between `rob` and `steal`?",
+            "Talk about a time you `realized` something important that you hadn't `noticed` before.",
+            "What do your `lungs`, `heart`, `liver`, and `kidneys` do?",
+            "What's the difference between `hope` and `wish`?",
+            "In what situations do people `shake hands` in your country? Do they also `hug`?",
+            "Why is it important to `stretch` before you exercise?",
+            "Can you make a sentence with `lie` (to be horizontal) and another with `lay` (to put something down)?"
+        ];
+        ex3Questions.forEach(q => {
+            const li = document.createElement('li');
+            li.innerHTML = q.replace(/`(.*?)`/g, '<code class="bg-slate-200 text-slate-800 font-mono text-sm px-1 py-0.5 rounded">\$1</code>');
+            ex3Container.appendChild(li);
+        });
+
+        // Initial setup
+        switchSet('set1');
+        switchTab('flashcards');
+
+    </script>
+</body>
+</html>
+
