@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 Mastery: The Passive Voice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .tab-active { 
+            color: #4f46e5; 
+            border-bottom: 2px solid #4f46e5;
+            font-weight: 600;
+        }
+        .grammar-container h2 { 
+            margin-top: 3.5rem; 
+            margin-bottom: 1.5rem; 
+            font-size: 1.85rem; 
+            font-weight: 800; 
+            color: #0f172a; 
+            letter-spacing: -0.025em;
+        }
+        .grammar-container h3 { 
+            margin-top: 2.5rem; 
+            margin-bottom: 1rem; 
+            font-size: 1.1rem; 
+            font-weight: 700; 
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+        }
+        .grammar-container h3::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+            margin-left: 1rem;
+        }
+        .grammar-container p { 
+            margin-bottom: 1.25rem; 
+            line-height: 1.8; 
+            color: #334155;
+        }
+        .exercise-item { 
+            margin-bottom: 1rem; 
+            padding: 1.5rem; 
+            border-radius: 0.75rem; 
+            border: 1px solid #e2e8f0; 
+            background: white;
+            transition: box-shadow 0.2s;
+        }
+        
+        .ex-input, .ex-select { 
+            border: 1px solid #cbd5e1; 
+            border-radius: 0.5rem; 
+            padding: 0.4rem 0.75rem; 
+            margin: 0.25rem 0.25rem; 
+            transition: all 0.2s; 
+            outline: none;
+            font-size: 0.95rem;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .ex-input { width: auto; min-width: 160px; }
+        .ex-select { width: auto; max-width: 100%; min-width: 140px; }
+
+        .ex-input.correct, .ex-select.correct { border-color: #10b981; background-color: #f0fdf4; color: #065f46; }
+        .ex-input.incorrect, .ex-select.incorrect { border-color: #ef4444; background-color: #fef2f2; color: #991b1b; }
+        .ex-input.revealed, .ex-select.revealed { border-color: #6366f1; background-color: #eef2ff; font-weight: 600; color: #3730a3; }
+
+        .justification { 
+            margin-top: 1rem; 
+            font-size: 0.875rem; 
+            color: #64748b; 
+            padding: 0.75rem 1rem; 
+            background-color: #f8fafc;
+            border-radius: 0.5rem;
+            border: 1px solid #f1f5f9;
+            display: none; 
+            line-height: 1.6;
+        }
+
+        .control-btn { 
+            padding: 0.6rem 1.2rem; 
+            border-radius: 0.5rem; 
+            font-weight: 600; 
+            font-size: 0.875rem;
+            transition: all 0.2s; 
+            margin-right: 0.75rem; 
+            color: white; 
+            margin-bottom: 0.5rem; 
+        }
+        .btn-check { background-color: #1e293b; }
+        .btn-show { background-color: #6366f1; }
+        .btn-toggle { background-color: #94a3b8; }
+        .btn-erase { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+        
+        .masterclass-box { 
+            background-color: white; 
+            border: 1px solid #e2e8f0; 
+            padding: 2.5rem; 
+            border-radius: 1rem; 
+            margin: 2.5rem 0; 
+            position: relative;
+        }
+        
+        .pattern-tag {
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: #4f46e5;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .formula-card {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            margin: 1.5rem 0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .formula-card b { color: #f8fafc; }
+
+        ul.example-stack { list-style-type: none; margin-left: 0; padding-left: 1.5rem; border-left: 2px solid #e2e8f0; margin-bottom: 2rem; }
+        ul.example-stack li { margin-bottom: 1.5rem; position: relative; }
+        ul.example-stack li::before {
+            content: "→";
+            position: absolute;
+            left: -1.25rem;
+            color: #94a3b8;
+        }
+        .example-desc {
+            display: block;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .summary-check-container {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: #f1f5f9;
+            border-radius: 0.75rem;
+            border: 1px dashed #cbd5e1;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-12">
+            <h1 class="text-5xl font-black text-slate-900 tracking-tight mb-4 italic">The Passive Voice</h1>
+            <p class="text-lg text-slate-500 leading-relaxed">
+                A masterclass in shifting focus: from who did it to what happened.
+            </p>
+        </header>
+
+        <nav class="flex space-x-8 mb-12 border-b border-slate-200">
+            <button id="tab-summary" class="pb-4 text-slate-500 hover:text-slate-700 transition-all tab-active" onclick="switchTab('summary')">Grammar Summary</button>
+            <button id="tab-exercises" class="pb-4 text-slate-500 hover:text-slate-700 transition-all" onclick="switchTab('exercises')">Practice Exercises</button>
+        </nav>
+
+        <main id="content-area">
+            <section id="section-summary" class="grammar-container">
+                
+                <!-- MODULE 1: THE BASICS -->
+                <div class="masterclass-box shadow-sm">
+                    <div class="pattern-tag">Module 1</div>
+                    <h2 class="!mt-0">Introduction to the Passive</h2>
+                    <p>Hello! Today we are learning how to change the focus of a sentence. In a normal "Active" sentence, the subject is the <strong>hero</strong> who does the action. But in a "Passive" sentence, the object becomes the subject because it is the most important part of the story!</p>
+
+                    <div class="formula-card">
+                        [New Subject] + <b>be</b> (correct tense) + <b>Past Participle</b>
+                    </div>
+
+                    <h3>A. Step-by-Step Transformation</h3>
+                    <p>Let's "hold hands" through a transformation. Imagine this active sentence: <em>"The police arrested Jim."</em></p>
+                    <ul class="example-stack">
+                        <li>
+                            <strong>Step 1:</strong> Find the object. Who did the action happen to? <em>Jim.</em>
+                        </li>
+                        <li>
+                            <strong>Step 2:</strong> Move the object to the front. <em>Jim...</em>
+                        </li>
+                        <li>
+                            <strong>Step 3:</strong> Check the tense. <em>"arrested"</em> is Past Simple.
+                        </li>
+                        <li>
+                            <strong>Step 4:</strong> Put the verb <strong>be</strong> into the Past Simple for Jim. <em>Jim was...</em>
+                        </li>
+                        <li>
+                            <strong>Step 5:</strong> Add the Past Participle of arrest. <em>Jim <strong>was arrested</strong>.</em>
+                        </li>
+                    </ul>
+
+                    <h3>B. Tense Comparison Table</h3>
+                    <p>The verb <strong>"be"</strong> is your chameleon—it changes its color to match the original tense:</p>
+                    <ul class="example-stack">
+                        <li>
+                            <strong>Present Simple:</strong> "They hold the trial." → "The trial <strong>is held</strong>."
+                        </li>
+                        <li>
+                            <strong>Present Continuous:</strong> "They are holding the trial." → "The trial <strong>is being held</strong>."
+                        </li>
+                        <li>
+                            <strong>Past Simple:</strong> "They held the trial." → "The trial <strong>was held</strong>."
+                        </li>
+                        <li>
+                            <strong>Present Perfect:</strong> "They have held the trial." → "The trial <strong>has been held</strong>."
+                        </li>
+                        <li>
+                            <strong>Future (will):</strong> "They will hold the trial." → "The trial <strong>will be held</strong>."
+                        </li>
+                    </ul>
+
+                    <div class="summary-check-container">
+                        <h4 class="font-bold text-slate-800 mb-4">Quick Check: Basic Passive</h4>
+                        <div id="check-mod1"></div>
+                    </div>
+                </div>
+
+                <!-- MODULE 2: HAVE SOMETHING DONE -->
+                <div class="masterclass-box shadow-sm">
+                    <div class="pattern-tag">Module 2</div>
+                    <h2 class="!mt-0">Causative "Have"</h2>
+                    <p>Have you ever paid someone to cut your hair or fix your car? We don't say "I cut my hair" (unless you did it yourself with scissors!). Instead, we use the <strong>Causative Have</strong>.</p>
+
+                    <div class="formula-card">
+                        [Subject] + <b>have</b> (correct tense) + [Object] + <b>Past Participle</b>
+                    </div>
+
+                    <h3>A. Why use it?</h3>
+                    <p>We use this when someone else performs a service for us, or when something bad (like a crime) happens to us unexpectedly.</p>
+                    <ul class="example-stack">
+                        <li>
+                            "I <strong>had</strong> my car <strong>repaired</strong>." 
+                            <span class="example-desc">Breakdown: I didn't fix it; a mechanic did. I arranged the service.</span>
+                        </li>
+                        <li>
+                            "We <strong>are having</strong> a burglar alarm <strong>installed</strong>." 
+                            <span class="example-desc">Breakdown: Present Continuous. The workers are doing it right now.</span>
+                        </li>
+                        <li>
+                            "Tim <strong>had</strong> his phone <strong>stolen</strong>." 
+                            <span class="example-desc">Breakdown: This wasn't a service! It's a bad event that happened to Tim's property.</span>
+                        </li>
+                    </ul>
+
+                    <div class="summary-check-container">
+                        <h4 class="font-bold text-slate-800 mb-4">Quick Check: Causative Have</h4>
+                        <div id="check-mod2"></div>
+                    </div>
+                </div>
+
+                <!-- MODULE 3: FORMAL REPORTING -->
+                <div class="masterclass-box shadow-sm">
+                    <div class="pattern-tag">Module 3</div>
+                    <h2 class="!mt-0">It is said that...</h2>
+                    <p>In news reports or formal writing, we often don't want to say exactly *who* has an opinion. We use impersonal structures to sound more professional. This is very common with verbs like <em>say, think, believe,</em> and <em>expect</em>.</p>
+
+                    <h3>A. Two Formal Pathways</h3>
+                    <p>Imagine the rumor: <em>"People think the mayor is rich."</em></p>
+                    <ul class="example-stack">
+                        <li>
+                            <strong>Option 1 (It structure):</strong> "<strong>It is thought that</strong> the mayor is rich."
+                            <span class="example-desc">Very easy! Just start with 'It is [Verb PP] that' and keep the rest the same.</span>
+                        </li>
+                        <li>
+                            <strong>Option 2 (Subject focus):</strong> "The mayor <strong>is thought to be</strong> rich."
+                            <span class="example-desc">More advanced! Take the mayor to the front, use 'is thought', then add 'to' + verb.</span>
+                        </li>
+                    </ul>
+
+                    <div class="summary-check-container">
+                        <h4 class="font-bold text-slate-800 mb-4">Quick Check: Formal Reporting</h4>
+                        <div id="check-mod3"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-exercises" class="hidden space-y-8">
+                <!-- Main tasks rendered here -->
+            </section>
+        </main>
+
+        <footer class="mt-20 pt-8 border-t border-slate-200 text-center text-slate-400 text-sm">
+            © 2024 Advanced B2 Grammar Hub • Mastering the Passive
+        </footer>
+    </div>
+
+    <script>
+        const exData = {
+            // Summary Checks
+            check1: {
+                title: "Concept Check: Passive Transformation",
+                items: [
+                    { id: 1, sentence: "Somebody stole my bike. → My bike ___ (steal).", ans: "was stolen", justification: "Past Simple 'stole' becomes 'was stolen'. Remember: be (past) + past participle." },
+                    { id: 2, sentence: "They are painting the wall. → The wall ___ (paint).", ans: "is being painted", justification: "Present Continuous 'are painting' becomes 'is being painted'. We need 'being' to keep the continuous feeling." },
+                    { id: 3, sentence: "We will find the key. → The key ___ (find).", ans: "will be found", justification: "Future 'will find' becomes 'will be found'. Always use 'be' in its base form after 'will'." },
+                    { id: 4, sentence: "Everyone understands the rules. → The rules ___ (understand).", ans: "are understood", justification: "Present Simple plural subject 'rules' needs 'are understood'. The verb 'be' matches the new subject." },
+                    { id: 5, sentence: "He has finished the report. → The report ___ (finish).", ans: "has been finished", justification: "Present Perfect 'has finished' becomes 'has been finished'. Use 'been' for all perfect tenses." }
+                ]
+            },
+            check2: {
+                title: "Concept Check: Causative",
+                items: [
+                    { id: 1, sentence: "A barber cut my hair. → I ___ my hair ___.", ans: "had/cut", justification: "The action is past, so use 'had'. The object is 'my hair', followed by the past participle 'cut'." },
+                    { id: 2, sentence: "The dentist checks her teeth twice a year. → She ___ her teeth ___.", ans: "has/checked", justification: "This is a present habit. Subject 'She' needs 'has' + object + checked (PP)." },
+                    { id: 3, sentence: "Someone stole our passports. → We ___ our passports ___.", ans: "had/stolen", justification: "Causative is used for bad events too. Use 'had' (past) + object + stolen (PP)." }
+                ]
+            },
+            check3: {
+                title: "Concept Check: Reporting",
+                items: [
+                    { id: 1, sentence: "People say she is 90. → It ___ that she is 90.", ans: "is said", justification: "Path 1: It + is + said (PP) + that-clause. It keeps the original sentence intact after 'that'." },
+                    { id: 2, sentence: "People believe he lives in Paris. → He ___ to live in Paris.", ans: "is believed", justification: "Path 2: The object 'He' becomes the subject + is believed (PP) + to-infinitive." },
+                    { id: 3, sentence: "Lawyers expect the trial will end soon. → The trial ___ to end soon.", ans: "is expected", justification: "The trial (subject) + is expected (PP) + to-infinitive (to end)." }
+                ]
+            },
+            // MAIN TASKS
+            ex1: {
+                title: "Task 1: Identifying Passive Forms",
+                desc: "Choose the correct passive structure to replace the active verb provided.",
+                type: "select",
+                items: [
+                    { id: 1, q: "Active: Someone <b>cleans</b> the office. → Passive: The office ___.", ans: "is cleaned", options: ["is cleaned", "is being cleaned", "was cleaned"], justification: "The active verb 'cleans' is Present Simple. We must use the Present Simple of 'be' (is) + Past Participle (cleaned)." },
+                    { id: 2, q: "Active: They <b>are building</b> a bridge. → Passive: A bridge ___.", ans: "is being built", options: ["is built", "is being built", "has been built"], justification: "Active is Present Continuous. To maintain the 'ongoing' sense, we use 'is being' + Past Participle." },
+                    { id: 3, q: "Active: He <b>wrote</b> the book. → Passive: The book ___.", ans: "was written", options: ["is written", "was written", "had been written"], justification: "Active is Past Simple. We use 'was' (past be) + 'written' (PP)." },
+                    { id: 4, q: "Active: We <b>have invited</b> them. → Passive: They ___.", ans: "have been invited", options: ["are invited", "have been invited", "were invited"], justification: "Active is Present Perfect. We use 'have been' + Past Participle." },
+                    { id: 5, q: "Active: Someone <b>had broken</b> the window. → Passive: The window ___.", ans: "had been broken", options: ["was broken", "has been broken", "had been broken"], justification: "Active is Past Perfect. We maintain this with 'had been' + Past Participle." },
+                    { id: 6, q: "Active: They <b>will hold</b> a meeting. → Passive: A meeting ___.", ans: "will be held", options: ["will held", "will be held", "is held"], justification: "Active is Future (will). We use 'will be' + Past Participle 'held'." },
+                    { id: 7, q: "Active: She <b>is helping</b> me. → Passive: I ___.", ans: "am being helped", options: ["am helped", "am being helped", "was being helped"], justification: "Active is Present Continuous. Since the new subject is 'I', we use 'am being helped'." },
+                    { id: 8, q: "Active: They <b>found</b> the evidence. → Passive: The evidence ___.", ans: "was found", options: ["is found", "was found", "has been found"], justification: "Active is Past Simple. 'The evidence' is singular, so 'was found'." },
+                    { id: 9, q: "Active: People <b>believe</b> him. → Passive: He ___.", ans: "is believed", options: ["is believed", "is being believed", "was believed"], justification: "Active is Present Simple. 'He' needs 'is' + PP 'believed'." },
+                    { id: 10, q: "Active: They <b>sent</b> the letters. → Passive: The letters ___.", ans: "were sent", options: ["was sent", "were sent", "are sent"], justification: "Active is Past Simple. 'Letters' is plural, so we use 'were' + PP 'sent'." },
+                    { id: 11, q: "Active: We <b>are going to close</b> the shop. → Passive: The shop ___.", ans: "is going to be closed", options: ["is closed", "is being closed", "is going to be closed"], justification: "Active uses 'going to'. We add 'be' in the base form after 'to' + PP." },
+                    { id: 12, q: "Active: Someone <b>was following</b> her. → Passive: She ___.", ans: "was being followed", options: ["is followed", "was being followed", "had been followed"], justification: "Active is Past Continuous. Use 'was being' + PP 'followed' to keep the action's duration." },
+                    { id: 13, q: "Active: They <b>used to imprison</b> people. → Passive: People <b>used to ___</b>.", ans: "be imprisoned", options: ["be imprisoned", "been imprisoned", "being imprisoned"], justification: "After 'used to', we need the base form 'be' + Past Participle." },
+                    { id: 14, q: "Active: I <b>hate</b> people waking me up. → Passive: I <b>hate ___</b> up.", ans: "being woken", options: ["be woken", "being woken", "to be woken"], justification: "After verbs of preference like 'hate', we use the gerund passive: 'being' + PP." },
+                    { id: 15, q: "Active: They <b>should have found</b> it. → Passive: It <b>should have ___</b>.", ans: "been found", options: ["be found", "been found", "being found"], justification: "After modal perfects (should have), we need 'been' + Past Participle." }
+                ]
+            },
+            ex2: {
+                title: "Task 2: Passive Transformation (Manual)",
+                desc: "Rewrite the following sentences in the passive voice. Break it down: Tense of 'be' + Past Participle.",
+                items: [
+                    { id: 1, sentence: "Somebody has stolen my phone. <br> My phone ___", ans: "has been stolen", justification: "First, identify the tense: 'has stolen' is Present Perfect. Now, put 'be' into the Present Perfect (has been) and add the Past Participle (stolen). Result: 'has been stolen'." },
+                    { id: 2, sentence: "They are painting my house. <br> My house ___", ans: "is being painted", justification: "Tense check: 'are painting' is Present Continuous. For the house, 'be' becomes 'is being'. Add the PP 'painted'. Result: 'is being painted'." },
+                    { id: 3, sentence: "They'll hold a meeting to discuss the problem. <br> A meeting ___", ans: "will be held to discuss the problem", justification: "Tense: 'will hold' is Future. For the passive, use 'will be' + PP 'held'. Result: 'will be held'." },
+                    { id: 4, sentence: "If they hadn't found the bomb, it would have exploded. <br> If the bomb ___", ans: "hadn't been found, it would have exploded", justification: "This is a conditional. 'hadn't found' is Past Perfect. In passive: 'hadn't been' + PP 'found'. Result: 'hadn't been found'." },
+                    { id: 5, sentence: "Miranda thinks someone was following her last night. <br> Miranda thinks she ___", ans: "was being followed last night", justification: "Focus on the sub-clause: 'was following' is Past Continuous. Passive: 'was being' + PP 'followed'. Result: 'was being followed'." },
+                    { id: 6, sentence: "I hate somebody waking me up. <br> I hate ___", ans: "being woken up", justification: "The verb 'wake' is a gerund (-ing). To make it passive, change it to 'being' + PP 'woken'. Result: 'being woken up'." },
+                    { id: 7, sentence: "They're going to close the local police station. <br> The local police station ___", ans: "is going to be closed", justification: "Structure: 'going to' + base verb. Passive: 'going to be' + PP 'closed'. Result: 'is going to be closed'." },
+                    { id: 8, sentence: "The police caught the burglar. <br> The burglar ___", ans: "was caught", justification: "Tense: 'caught' is Past Simple. Use 'be' in Past Simple (was) + PP 'caught'. Result: 'was caught'." },
+                    { id: 9, sentence: "Somebody is following us. <br> We ___", ans: "are being followed", justification: "Tense: 'is following' is Present Continuous. The new subject 'We' needs 'are being' + PP 'followed'." },
+                    { id: 10, sentence: "They have postponed the match. <br> The match ___", ans: "has been postponed", justification: "Tense: 'have postponed' is Present Perfect. Passive: 'has been' + PP 'postponed'." },
+                    { id: 11, sentence: "They speak English here. <br> English ___", ans: "is spoken here", justification: "Tense: 'speak' is Present Simple. Passive: 'is' (present be) + PP 'spoken'." },
+                    { id: 12, sentence: "The chef is preparing the food. <br> The food ___", ans: "is being prepared", justification: "Tense: 'is preparing' is Present Continuous. Passive: 'is being' + PP 'prepared'." },
+                    { id: 13, sentence: "They found the body yesterday. <br> The body ___", ans: "was found yesterday", justification: "Tense: 'found' is Past Simple. Passive: 'was' (past be) + PP 'found'." },
+                    { id: 14, sentence: "Nobody has invited me. <br> I ___", ans: "haven't been invited", justification: "Tense: 'has invited' is Present Perfect. Negative passive: 'haven't been' + PP 'invited'." },
+                    { id: 15, sentence: "They will announce the winner soon. <br> The winner ___", ans: "will be announced soon", justification: "Tense: Future (will). Passive: 'will be' + PP 'announced'." }
+                ]
+            },
+            ex3: {
+                title: "Task 3: Causative Have (Arrangements & Experiences)",
+                desc: "Rephrase using the causative 'have'. Remember: have + object + Past Participle.",
+                items: [
+                    { id: 1, sentence: "Tim's social media account was hacked. <br> Tim ___", ans: "had his social media account hacked", justification: "Start with the person: 'Tim'. Since it happened in the past, use 'had'. Add the object 'social media account' and the PP 'hacked'. This describes a bad experience." },
+                    { id: 2, sentence: "Has someone ever snatched your bag? <br> Have you ever ___?", ans: "had your bag snatched", justification: "In questions, the structure is 'Have you ever had (past) + object (your bag) + snatched (PP)?'. This is a negative experience." },
+                    { id: 3, sentence: "They need to get someone to check the CCTV. <br> They need to ___", ans: "have the CCTV checked", justification: "Instead of 'get someone to check', we use 'have' + object (CCTV) + checked (PP). This shows an arrangement of service." },
+                    { id: 4, sentence: "Someone took our photo in front of the Colosseum. <br> We ___", ans: "had our photo taken in front of the Colosseum", justification: "The action 'took' is past. We use 'had' + object (our photo) + PP (taken). We arranged for a stranger or friend to do it." },
+                    { id: 5, sentence: "They're going to pay someone to put in a safe. <br> They're going to ___", ans: "have a safe put in", justification: "Future arrangement: 'going to have' + object (a safe) + PP (put). 'Put' is the PP here." },
+                    { id: 6, sentence: "The mechanic repaired my car. <br> I ___", ans: "had my car repaired", justification: "Past action arrangement. Use 'had' + object 'my car' + PP 'repaired'." },
+                    { id: 7, sentence: "A gardener cuts their grass every week. <br> They ___", ans: "have their grass cut every week", justification: "Present habit. Use 'have' (plural they) + object 'grass' + PP 'cut'." },
+                    { id: 8, sentence: "I will pay someone to clean my suit. <br> I will ___", ans: "have my suit cleaned", justification: "Future intention. Use 'will have' + object 'my suit' + PP 'cleaned'." },
+                    { id: 9, sentence: "The dentist is checking my teeth. <br> I am ___", ans: "having my teeth checked", justification: "Ongoing service. Use Present Continuous 'am having' + object 'teeth' + PP 'checked'." },
+                    { id: 10, sentence: "Somebody vandalized her car. <br> She ___", ans: "had her car vandalized", justification: "Negative experience in the past. Use 'had' + object 'car' + PP 'vandalized'." },
+                    { id: 11, sentence: "We asked a builder to build a wall. <br> We ___", ans: "had a wall built", justification: "Service arrangement. Use 'had' + object 'a wall' + PP 'built'." },
+                    { id: 12, sentence: "The optician tested my eyes. <br> I ___", ans: "had my eyes tested", justification: "Medical service. Use 'had' + object 'eyes' + PP 'tested'." },
+                    { id: 13, sentence: "I must pay someone to wash my car. <br> I must ___", ans: "have my car washed", justification: "After modal 'must', use base form 'have' + object + PP." },
+                    { id: 14, sentence: "They are painting his house. <br> He is ___", ans: "having his house painted", justification: "Present continuous arrangement. 'is having' + object + PP." },
+                    { id: 15, sentence: "A technician fixed her computer. <br> She ___", ans: "had her computer fixed", justification: "Technical service past. 'had' + object + PP." },
+                    { id: 16, sentence: "Has anyone ever stolen your bike? <br> Have you ever ___?", ans: "had your bike stolen", justification: "Bad experience question structure." },
+                    { id: 17, sentence: "I need to get someone to sharpen my knives. <br> I need to ___", ans: "have my knives sharpened", justification: "Need for service arrangement." },
+                    { id: 18, sentence: "The tailor shortened my trousers. <br> I ___", ans: "had my trousers shortened", justification: "Clothing service arrangement." },
+                    { id: 19, sentence: "We are paying someone to decorate the hall. <br> We are ___", ans: "having the hall decorated", justification: "Arrangement in progress." },
+                    { id: 20, sentence: "My passport was stolen from the hotel. <br> I ___", ans: "had my passport stolen from the hotel", justification: "Negative experience structure." }
+                ]
+            },
+            ex4: {
+                title: "Task 4: Formal Reporting Structures",
+                desc: "Convert these rumors and reports into more formal language. Use both 'It' and 'Subject' pathways.",
+                items: [
+                    { id: 1, sentence: "Police believe the burglar is a local man. <br> The burglar ___", ans: "is believed to be a local man", justification: "Breakdown: Take the object 'the burglar' to the front. Add 'is believed' (present). Since the burglar 'is' (now), add 'to be'. Result: 'is believed to be'." },
+                    { id: 2, sentence: "People say the muggers are very dangerous. <br> It ___", ans: "is said that the muggers are very dangerous", justification: "The 'It' pathway is simple: Start with 'It is said that' and copy the rest of the original sentence exactly." },
+                    { id: 3, sentence: "Police think the robbers entered through a window. <br> The robbers ___", ans: "are thought to have entered through a window", justification: "Advanced rule: The robbers 'entered' (past). When using the subject focus for a past action, use 'to have' + PP. Result: 'are thought to have entered'." },
+                    { id: 4, sentence: "Police say the murderer has disappeared. <br> It ___", ans: "is said that the murderer has disappeared", justification: "Formal 'It' pathway. It keeps the Present Perfect 'has disappeared' after 'that'." },
+                    { id: 5, sentence: "Lawyers expect that the trial will last three weeks. <br> The trial ___", ans: "is expected to last three weeks", justification: "Take 'The trial' to the front. Use 'is expected'. Change 'will last' to the infinitive 'to last'." },
+                    { id: 6, sentence: "People think he is hiding in the woods. <br> He ___", ans: "is thought to be hiding in the woods", justification: "Action in progress: 'is hiding' becomes a continuous infinitive 'to be hiding'." },
+                    { id: 7, sentence: "They say that the company is losing money. <br> It ___", ans: "is said that the company is losing money", justification: "Impersonal 'It' structure for reporting ongoing news." },
+                    { id: 8, sentence: "Police believe she was kidnapped. <br> She ___", ans: "is believed to have been kidnapped", justification: "Past passive event: 'was kidnapped' becomes 'to have been kidnapped' in the subject pathway." },
+                    { id: 9, sentence: "Experts expect that prices will rise. <br> Prices ___", ans: "are expected to rise", justification: "Future reporting: 'will rise' becomes 'to rise' after the passive reporting verb." },
+                    { id: 10, sentence: "People say the food there is excellent. <br> The food ___", ans: "is said to be excellent", justification: "Current state reporting: 'is' becomes 'to be'." },
+                    { id: 11, sentence: "Journalists report that the President is arriving. <br> It ___", ans: "is reported that the President is arriving", justification: "News reporting using the 'It' pathway." },
+                    { id: 12, sentence: "Scientists believe the climate is changing. <br> The climate ___", ans: "is believed to be changing", justification: "Ongoing change: 'is changing' becomes 'to be changing'." },
+                    { id: 13, sentence: "Everyone knows that he is a liar. <br> He ___", ans: "is known to be a liar", justification: "General knowledge: 'knows that he is' becomes 'is known to be'." },
+                    { id: 14, sentence: "The papers say they got married in secret. <br> They ___", ans: "are said to have got married in secret", justification: "Past action 'got' becomes 'to have got' in the subject pathway." },
+                    { id: 15, sentence: "People think the fire started in the kitchen. <br> The fire ___", ans: "is thought to have started in the kitchen", justification: "Past action 'started' becomes 'to have started'." }
+                ]
+            },
+            ex5: {
+                title: "Task 5: Identification & Correction",
+                desc: "Identify if the sentence is correct or fix it. 5 are correct; 15 have errors.",
+                items: [
+                    { id: 1, sentence: "The bridge is built ten years ago.", ans: "The bridge was built ten years ago", justification: "Incorrect. 'Ten years ago' is a past time marker. You must use Past Simple passive ('was built'), not Present Simple." },
+                    { id: 2, sentence: "My phone was stolen yesterday.", ans: "correct", justification: "Correct. Past Simple passive used accurately for a past event." },
+                    { id: 3, sentence: "I'm having my car repaired at the moment.", ans: "correct", justification: "Correct. This is the Present Continuous causative 'have' used for an arrangement." },
+                    { id: 4, sentence: "It is thought the criminal to be in London.", ans: "The criminal is thought to be in London/It is thought that the criminal is in London", justification: "Incorrect. You mixed up the two reporting structures. Choose either 'It is thought that...' or 'The criminal is thought to be...'" },
+                    { id: 5, sentence: "He had his hair cutted.", ans: "He had his hair cut", justification: "Incorrect. The verb 'cut' is irregular. The past participle is 'cut', not 'cutted'." },
+                    { id: 6, sentence: "We were mugged and had our money snatch.", ans: "We were mugged and had our money snatched", justification: "Incorrect. The causative 'have' needs the Past Participle ('snatched') after the object ('our money')." },
+                    { id: 7, sentence: "The house is being painting.", ans: "The house is being painted", justification: "Incorrect. Passive continuous requires 'being' followed by the Past Participle ('painted'), not the -ing form." },
+                    { id: 8, sentence: "The letters have been send.", ans: "The letters have been sent", justification: "Incorrect. The Past Participle of 'send' is 'sent', not 'send'." },
+                    { id: 9, sentence: "It is say that she is very talented.", ans: "It is said that she is very talented", justification: "Incorrect. In the reporting structure, the verb after 'is' must be a Past Participle: 'said'." },
+                    { id: 10, sentence: "The suspect is believed to have left the country.", ans: "correct", justification: "Correct. This is the subject focus reporting structure for a past event ('to have' + PP)." },
+                    { id: 11, sentence: "I hate to be waking up early.", ans: "I hate being woken up early", justification: "Incorrect. After 'hate', we typically use the passive gerund 'being woken' for a passive feeling." },
+                    { id: 12, sentence: "The meeting will be hold tomorrow.", ans: "The meeting will be held tomorrow", justification: "Incorrect. The Past Participle of 'hold' is 'held'." },
+                    { id: 13, sentence: "He is said to be a millionaire.", ans: "correct", justification: "Correct. A standard formal reporting structure for a current state." },
+                    { id: 14, sentence: "I had my bank account hack last week.", ans: "I had my bank account hacked last week", justification: "Incorrect. You need the Past Participle 'hacked' for the causative experience." },
+                    { id: 15, sentence: "The window was broken by a ball.", ans: "correct", justification: "Correct. Simple past passive with the agent introduced by 'by'." },
+                    { id: 16, sentence: "We need to have the roof fixing.", ans: "We need to have the roof fixed", justification: "Incorrect. Causative 'have' always uses the Past Participle ('fixed')." },
+                    { id: 17, sentence: "The trial is expected to last two weeks.", ans: "correct", justification: "Correct. Formal reporting structure for a future expectation." },
+                    { id: 18, sentence: "The criminal was arrested by the police.", ans: "correct", justification: "Correct. Past simple passive with the agent 'the police'." },
+                    { id: 19, sentence: "The room has been clean.", ans: "The room has been cleaned", justification: "Incorrect. 'Clean' is an adjective here; you need the Past Participle verb 'cleaned'." },
+                    { id: 20, sentence: "She is being interviewed right now.", ans: "correct", justification: "Correct. Present continuous passive for an action in progress." }
+                ]
+            }
+        };
+
+        const justificationState = {};
+
+        function switchTab(activeTab) {
+            const summarySection = document.getElementById('section-summary');
+            const exercisesSection = document.getElementById('section-exercises');
+            const tabSummary = document.getElementById('tab-summary');
+            const tabExercises = document.getElementById('tab-exercises');
+            if (activeTab === 'summary') {
+                summarySection.classList.remove('hidden');
+                exercisesSection.classList.add('hidden');
+                tabSummary.classList.add('tab-active');
+                tabExercises.classList.remove('tab-active');
+            } else {
+                summarySection.classList.add('hidden');
+                exercisesSection.classList.remove('hidden');
+                tabSummary.classList.remove('tab-active');
+                tabExercises.classList.add('tab-active');
+            }
+        }
+
+        function clearFeedback(input) {
+            input.classList.remove('correct', 'incorrect', 'revealed');
+        }
+
+        function checkAnswer(input, isRevealing = false, isJustificationVisible = false) {
+            const normalize = (str) => str ? str.toLowerCase().trim().replace(/['\s,.]/g, '') : "";
+            const correctAnswersArr = input.dataset.answer.split('/');
+            const userAnswer = normalize(input.value);
+            const item = input.closest('.exercise-item');
+            const justificationEl = item ? item.querySelector('.justification') : null;
+
+            input.classList.remove('correct', 'incorrect', 'revealed');
+            
+            if (isRevealing) {
+                input.value = correctAnswersArr[0];
+                input.classList.add('revealed');
+            } else if (userAnswer !== "" && correctAnswersArr.some(ans => normalize(ans) === userAnswer)) {
+                input.classList.add('correct');
+            } else if (userAnswer !== "") {
+                input.classList.add('incorrect');
+            }
+            
+            if (justificationEl) justificationEl.style.display = isJustificationVisible ? 'block' : 'none';
+        }
+
+        function controlExercise(exId, action) {
+            const container = document.getElementById(`${exId}-container`);
+            if (action === 'toggle') justificationState[exId] = !justificationState[exId];
+            const isVisible = justificationState[exId];
+            
+            container.querySelectorAll('.ex-input, .ex-select').forEach(input => {
+                if (action === 'check') checkAnswer(input, false, isVisible);
+                else if (action === 'show') checkAnswer(input, true, isVisible);
+                else if (action === 'erase') {
+                    input.value = '';
+                    input.classList.remove('correct', 'incorrect', 'revealed');
+                }
+            });
+
+            if (action === 'erase') {
+                container.querySelectorAll('.justification').forEach(el => el.style.display = 'none');
+                justificationState[exId] = false;
+            } else if (action === 'toggle') {
+                container.querySelectorAll('.justification').forEach(el => el.style.display = isVisible ? 'block' : 'none');
+            }
+        }
+
+        function renderExercise(exKey, targetId, isSummary = false) {
+            const data = exData[exKey];
+            const exercisesArea = document.getElementById(targetId);
+            if (!data) return;
+            
+            const wrapper = document.createElement('div');
+            if (!isSummary) wrapper.className = "bg-white p-6 rounded-xl shadow-md mb-8";
+            
+            let html = isSummary ? "" : `<h2 class="text-xl font-bold mb-2 text-slate-800">${data.title}</h2>`;
+            if (data.desc) html += `<p class="text-slate-500 mb-6 text-sm italic">${data.desc}</p>`;
+            html += `<div id="${exKey}-container" class="exercise-container">`;
+            
+            data.items.forEach(item => {
+                let questionText = "";
+                if (data.type === "select") {
+                    const selectHtml = `
+                        <select data-answer="${item.ans}" class="ex-select" onchange="clearFeedback(this)">
+                            <option value="">--Choose--</option>
+                            ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                        </select>`;
+                    questionText = item.q ? item.q.replace('___', selectHtml) : selectHtml;
+                } else {
+                    const inputHtml = `<input type="text" data-answer="${item.ans}" class="ex-input" placeholder="Type answer here..." oninput="clearFeedback(this)">`;
+                    if (item.sentence.includes('___')) {
+                        questionText = item.sentence.replace('___', inputHtml);
+                    } else {
+                        questionText = item.sentence + `<div class="mt-2 w-full">${inputHtml}</div>`;
+                    }
+                }
+                
+                html += `
+                <div class="exercise-item ${isSummary ? '!p-4 !mb-4 border-slate-200' : ''}">
+                    <p class="font-medium text-slate-700">${item.id}. ${questionText}</p>
+                    <p class="justification">${item.justification || ""}</p>
+                </div>`;
+            });
+
+            html += `</div>`;
+            html += `
+            <div class="mt-6 flex flex-wrap">
+                <button class="control-btn btn-check" onclick="controlExercise('${exKey}', 'check')">Check</button>
+                <button class="control-btn btn-show" onclick="controlExercise('${exKey}', 'show')">Show Answers</button>
+                <button class="control-btn btn-toggle" onclick="controlExercise('${exKey}', 'toggle')">Explanations</button>
+                <button class="control-btn btn-erase" onclick="controlExercise('${exKey}', 'erase')">Reset</button>
+            </div>`;
+            
+            wrapper.innerHTML = html;
+            exercisesArea.appendChild(wrapper);
+            justificationState[exKey] = false;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderExercise('check1', 'check-mod1', true);
+            renderExercise('check2', 'check-mod2', true);
+            renderExercise('check3', 'check-mod3', true);
+            Object.keys(exData).filter(k => k.startsWith('ex')).forEach(key => renderExercise(key, 'section-exercises'));
+            switchTab('summary');
+        });
+    </script>
+</body>
+</html>
