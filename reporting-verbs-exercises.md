@@ -59,3 +59,41 @@
 9. Diana offer to take me to the train station.
 	9. Diana offered to take me to the train station. 
 10. They managed to convice me to go camping.
+
+## 5 Direct to reported transformation
+
+1. Emily apologized to Tim for losing his book.
+2. The guide encouraged the tourists to visit the new art exhibition.
+3. The little boy denied breaking the window.
+4. My dad promised to buy a new bicycle on my birthday.
+5. Mark suggested buying chinese food for us tonight.
+6. The mother warned the child not to touch the oven.
+7. Greg agreed to help me paint the house.
+8. Peter blamed Sarah for leaving the door open.
+9. Laura regretted eating so much cake. or Laura regretted having eaten so much cake.
+10. The nurse asked our names were. Or The nurse asked us our names.
+
+## 6 Find the mistake
+
+1. He offered to help me with the math homework.
+2. The teacher reminded the students to bring their textbooks.
+3. She suggested going to the park after lunch.
+4. My friends persuaded me for buying the more expensive dress.
+	1. My friends persuaded me to buy the more expensive dress. 
+5. They apologized for being so noisy last night.
+6. I promised not to tell anyone your secret.
+7. The manager accused him to stealing from the cash register.
+	1. The manager accused him of stealing from the cash register. 
+8. We advised him not to sign a contract without a lawyer.
+9. She refused to give me the password to the Wi-Fi.
+10. He admitted to steal the money from his mother's purse.
+	1. He admitted stealing the money from his mother's purse.
+
+
+## 7 Story Gap-Fill
+
+Last week was a disaster at work. It all started when my coworker , David, suggested a surprise office party for our boss. I warned him not to do it because our boss hates surprises, but David insisted on organize it anyway. He asked me to keep it a secret, and I promised not to tell anyone. 
+
+On friday, we all hid in the dark. When the boss walked in, we jumped out! He was furious. He immediately accused us of wasting the company time. David tried to explain, but our boss refused to listen.
+
+Later, I advised David to apologize to the boss privately. David went into the office and apologized for the trouble. Thankfully, the boss calmed down and even admitted overreacting a little bit. We definitely won't be throwing any more surprise parties!
