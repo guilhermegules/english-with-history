@@ -4,6 +4,7 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  ExternalLink,
   Languages,
   Pause,
   Play,
@@ -49,6 +50,15 @@ export interface QuizItem {
   answerPt: string;
 }
 
+export interface ReferenceItem {
+  title: string;
+  source: string;
+  url: string;
+  kind: 'historical' | 'grammar' | 'dictionary';
+  notePt: string;
+  noteEn: string;
+}
+
 export interface StoryReaderProps {
   locale: 'pt-br' | 'en';
   storyId: string;
@@ -67,6 +77,7 @@ export interface StoryReaderProps {
   segments: StorySegment[];
   vocabulary: VocabEntry[];
   quiz: QuizItem[];
+  references: ReferenceItem[];
 }
 
 const ACCENT_LABEL: Record<CountryCode, string> = {
@@ -109,6 +120,7 @@ export default function StoryReader(props: StoryReaderProps) {
     svgIllustration,
     vocabulary,
     quiz,
+    references,
   } = props;
 
   const isPt = locale === 'pt-br';
@@ -597,6 +609,65 @@ export default function StoryReader(props: StoryReaderProps) {
             </button>
           </div>
         </section>
+
+        {/* Story & Grammar References */}
+        {references.length > 0 && (
+          <section className="mt-14 border-t border-paper-border pt-10">
+            <h2 className="font-serif text-2xl font-medium text-paper-ink">
+              {isPt ? 'Referências Históricas e Gramaticais' : 'Historical & Grammar References'}
+            </h2>
+            <p className="mt-1 text-sm text-paper-muted">
+              {isPt
+                ? 'Fontes confiáveis para aprofundar o contexto histórico e as estruturas de inglês desta leitura.'
+                : 'Authoritative sources to explore the historical background and grammar points in this story.'}
+            </p>
+            <ul className="mt-5 space-y-3">
+              {references.map((ref, idx) => {
+                const badgeLabel =
+                  ref.kind === 'historical'
+                    ? isPt
+                      ? 'História'
+                      : 'History'
+                    : ref.kind === 'grammar'
+                      ? isPt
+                        ? 'Gramática'
+                        : 'Grammar'
+                      : isPt
+                        ? 'Uso & Léxico'
+                        : 'Usage';
+                return (
+                  <li
+                    key={idx}
+                    className="rounded-lg border border-paper-border bg-paper-surface/50 p-4 transition hover:border-paper-ink/30"
+                  >
+                    <a
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-start justify-between gap-3"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded border border-paper-border bg-paper-bg px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-paper-muted">
+                            {badgeLabel}
+                          </span>
+                          <span className="text-xs text-paper-muted">{ref.source}</span>
+                        </div>
+                        <p className="mt-1.5 font-serif text-base font-medium text-paper-ink group-hover:underline">
+                          {ref.title}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-paper-muted">
+                          {isPt ? ref.notePt : ref.noteEn}
+                        </p>
+                      </div>
+                      <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-paper-muted group-hover:text-paper-ink" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
       </article>
 
       {/* English Furigana Floating Vocabulary Card */}

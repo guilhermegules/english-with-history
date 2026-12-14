@@ -24,6 +24,15 @@ const quizSchema = z.object({
   answerPt: z.string().min(1),
 });
 
+const referenceSchema = z.object({
+  title: z.string().min(1),
+  source: z.string().min(1),
+  url: z.string().url(),
+  kind: z.enum(['historical', 'grammar', 'dictionary']),
+  notePt: z.string().min(1),
+  noteEn: z.string().min(1),
+});
+
 const storiesCollection = defineCollection({
   type: 'content',
   schema: z.object({
@@ -41,6 +50,7 @@ const storiesCollection = defineCollection({
     segments: z.array(segmentSchema).min(1),
     vocabulary: z.array(vocabularySchema).min(1),
     quiz: z.array(quizSchema).length(3),
+    references: z.array(referenceSchema).min(1),
   }),
 });
 
