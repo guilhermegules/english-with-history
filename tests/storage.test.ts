@@ -96,4 +96,36 @@ describe('storage.ts', () => {
     saveStoryProgress('ca/maple-leaf-and-beaver', 4);
     expect(getStoryProgress('ca/maple-leaf-and-beaver')).toBe(4);
   });
+
+  it('degrades gracefully when localStorage throws SecurityError or QuotaExceededError', () => {
+    const throwingStorage: Storage = {
+      length: 0,
+      clear() {
+        throw new Error('SecurityError');
+      },
+      getItem() {
+        throw new Error('SecurityError');
+      },
+      key() {
+        return null;
+      },
+      removeItem() {
+        throw new Error('SecurityError');
+      },
+      setItem() {
+        throw new Error('QuotaExceededError');
+      },
+    };
+
+    Object.defineProperty(globalThis, 'localStorage', {
+      value: throwingStorage,
+      configurable: true,
+    });
+
+    expect(getTheme()).toBe('paper');
+    expect(() => setTheme('dark')).not.toThrow();
+    expect(getSavedWords()).toEqual([]);
+    expect(() => toggleStoryRead('ca/maple-leaf-and-beaver')).not.toThrow();
+    expect(() => removeSavedWord('CA', 'pelts')).not.toThrow();
+  });
 });
