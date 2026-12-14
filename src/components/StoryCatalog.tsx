@@ -107,7 +107,7 @@ export default function StoryCatalog({ locale, stories }: StoryCatalogProps) {
 
       {/* Story Cards Grid */}
       {filtered.length > 0 ? (
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
           {filtered.map((story) => {
             const isRead = readIds.has(story.id);
             const href = getStoryPath(locale, story.countryDir, story.slug);
@@ -115,48 +115,56 @@ export default function StoryCatalog({ locale, stories }: StoryCatalogProps) {
               <a
                 key={story.id}
                 href={href}
-                className="group flex flex-col justify-between rounded-xl border border-paper-border bg-paper-bg p-6 transition hover:border-paper-ink/40 hover:bg-paper-surface/40"
+                className="group flex flex-col overflow-hidden rounded-xl border border-paper-border bg-paper-bg shadow-sm transition hover:border-paper-ink/40 hover:shadow-md"
               >
-                <div>
-                  <div className="mb-4 flex items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide ${COUNTRY_BADGE[story.country]}`}
-                      >
-                        {story.country === 'UK' ? 'EN-UK' : story.accent.toUpperCase()}
-                      </span>
-                      <span className="rounded border border-paper-border bg-paper-surface px-2 py-0.5 text-[11px] font-medium text-paper-muted">
-                        CEFR {story.cefr}
-                      </span>
-                    </div>
-
-                    {isRead && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800 dark:text-emerald-300">
-                        <Check className="h-3 w-3" />
-                        {isPt ? 'Lida' : 'Read'}
-                      </span>
-                    )}
-                  </div>
-
-                  <div
-                    className="mb-4 h-20 w-full text-paper-ink/70 transition group-hover:text-paper-ink"
-                    dangerouslySetInnerHTML={{ __html: story.svgIllustration }}
+                {/* Bookplate Artwork Frame — separated from title for crisp contrast in all themes */}
+                <div className="overflow-hidden border-b border-paper-border bg-[#FAF9F6] p-2.5">
+                  <img
+                    src={story.coverImage}
+                    alt={story.title}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full rounded-lg object-cover transition duration-300 group-hover:scale-[1.02]"
                   />
-
-                  <h3 className="font-serif text-xl font-medium leading-snug text-paper-ink group-hover:underline">
-                    {story.title}
-                  </h3>
-                  <p className="mt-2 font-serif text-sm leading-relaxed text-paper-muted">
-                    {story.subtitle}
-                  </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-paper-border pt-3 text-xs text-paper-muted">
-                  <span>{story.era}</span>
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" />
-                    {story.readingTime} {isPt ? 'min' : 'min read'}
-                  </span>
+                {/* High-Contrast Editorial Card Body */}
+                <div className="flex flex-1 flex-col justify-between bg-paper-bg p-5">
+                  <div>
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide ${COUNTRY_BADGE[story.country]}`}
+                        >
+                          {story.country === 'UK' ? 'EN-UK' : story.accent.toUpperCase()}
+                        </span>
+                        <span className="rounded border border-paper-border bg-paper-surface px-2 py-0.5 text-[11px] font-medium text-paper-muted">
+                          CEFR {story.cefr}
+                        </span>
+                      </div>
+
+                      {isRead && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800 dark:text-emerald-300">
+                          <Check className="h-3 w-3" />
+                          {isPt ? 'Lida' : 'Read'}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="font-serif text-xl font-semibold leading-snug text-paper-ink group-hover:underline">
+                      {story.title}
+                    </h3>
+                    <p className="mt-2 font-serif text-sm leading-relaxed text-paper-muted">
+                      {story.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-paper-border pt-3 text-xs text-paper-muted">
+                    <span>{story.era}</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="h-3.5 w-3.5" />
+                      {story.readingTime} {isPt ? 'min' : 'min read'}
+                    </span>
+                  </div>
                 </div>
               </a>
             );

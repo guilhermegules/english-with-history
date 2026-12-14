@@ -14,6 +14,7 @@ export interface StorySummary {
   era: string;
   readingTime: number;
   accent: 'en-CA' | 'en-US' | 'en-GB';
+  coverImage: string;
   svgIllustration: string;
 }
 
