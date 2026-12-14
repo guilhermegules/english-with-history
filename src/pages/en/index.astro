@@ -6,46 +6,103 @@ const stories = await getCollection('stories');
 ---
 
 <BaseLayout title="Quiet Reading Room" locale="en" alternatePath="/pt-br/">
-  <section class="mx-auto max-w-reading px-5 py-16">
-    <p class="text-xs uppercase tracking-[0.2em] text-paper-muted">
-      Prototype · Stage 1 Spike
-    </p>
-    <h1 class="mt-4 font-serif text-4xl font-medium leading-tight text-paper-ink sm:text-5xl">
-      Learn English by reading graded historical stories from Canada, the USA, and the UK.
-    </h1>
-    <p class="mt-5 font-serif text-lg leading-relaxed text-paper-muted">
-      No loud gamification. Just calm editorial typography, sentence-synced audio, and quiet inline vocabulary notes.
-    </p>
-
-    <div class="mt-12 border-t border-paper-border pt-8">
-      <h2 class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
-        Prototype Pilot Story
-      </h2>
-      <div class="mt-4 space-y-4">
-        {stories.map((story) => {
-          const [countryDir, slug] = story.slug.split('/');
-          return (
-            <a
-              href={`/en/stories/${countryDir}/${slug}`}
-              class="block rounded-xl border border-paper-border bg-paper-surface/60 p-6 transition hover:border-paper-ink/40"
-            >
-              <div class="flex items-center gap-2 text-xs text-paper-muted">
-                <span class="font-semibold text-country-ca">{story.data.country}</span>
-                <span>·</span>
-                <span>{story.data.cefr}</span>
-                <span>·</span>
-                <span>{story.data.era}</span>
-              </div>
-              <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
-                {story.data.title}
-              </h3>
-              <p class="mt-1 font-serif text-base text-paper-muted">
-                {story.data.subtitle}
-              </p>
-            </a>
-          );
-        })}
+  <!-- Editorial Hero / Theme Header -->
+  <section class="mx-auto max-w-4xl px-5 pt-14 pb-12">
+    <div class="grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr]">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-paper-muted">
+          Quiet Reading Room · EN-CA · EN-US · EN-UK
+        </p>
+        <h1 class="mt-4 font-serif text-4xl font-medium leading-tight text-paper-ink sm:text-5xl">
+          Learn English by reading graded historical stories from Canada, the USA, and the UK.
+        </h1>
+        <p class="mt-5 font-serif text-lg leading-relaxed text-paper-muted">
+          No loud gamification, no countdown timers, no streak anxiety. Just calm editorial typography, sentence-synced regional audio, and quiet inline vocabulary notes.
+        </p>
       </div>
+
+      <figure class="mx-auto w-full max-w-[300px]">
+        <div class="overflow-hidden rounded-2xl border border-paper-border bg-[#FAF9F6] p-3 shadow-sm">
+          <img
+            src="/images/owl-mascot.jpg"
+            alt="Watercolor illustration of an owl perched on an oak branch"
+            class="w-full rounded-xl object-cover"
+          />
+        </div>
+        <figcaption class="mt-2.5 text-center font-serif text-xs italic text-paper-muted">
+          The quiet companion of our reading room.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Why the Owl Section -->
+  <section class="border-y border-paper-border bg-paper-surface/50 py-14">
+    <div class="mx-auto max-w-4xl px-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-paper-muted">
+        Our Mascot
+      </p>
+      <h2 class="mt-2 font-serif text-3xl font-medium text-paper-ink">
+        Why is the owl the ideal mascot for quiet learning?
+      </h2>
+      <p class="mt-3 max-w-reading font-serif text-base leading-relaxed text-paper-muted">
+        Most language apps rely on noise, urgency, and constant alerts. We chose the owl for the exact opposite reason: it embodies the calm, unhurried attention that actually makes a new language stick.
+      </p>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-3">
+        <div class="rounded-xl border border-paper-border bg-paper-bg p-5">
+          <h3 class="font-serif text-lg font-medium text-paper-ink">Silent flight, deep focus</h3>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">
+            An owl's feathers soften every wingbeat into silence. Reading without pop-ups or streak pressure frees your mind to absorb real English naturally.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-paper-border bg-paper-bg p-5">
+          <h3 class="font-serif text-lg font-medium text-paper-ink">Patient listening</h3>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">
+            Owls observe and listen carefully before they move. Following synchronized audio sentence by sentence trains your ear for rhythm, accent, and nuance.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-paper-border bg-paper-bg p-5">
+          <h3 class="font-serif text-lg font-medium text-paper-ink">At home across all three lands</h3>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">
+            From Canada's boreal woods to the oak forests of the United States and Britain, the owl shares the very landscapes of the stories you will read here.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prototype Pilot Story -->
+  <section class="mx-auto max-w-reading px-5 py-14">
+    <h2 class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
+      Prototype Pilot Story
+    </h2>
+    <div class="mt-4 space-y-4">
+      {stories.map((story) => {
+        const [countryDir, slug] = story.slug.split('/');
+        return (
+          <a
+            href={`/en/stories/${countryDir}/${slug}`}
+            class="block rounded-xl border border-paper-border bg-paper-surface/60 p-6 transition hover:border-paper-ink/40"
+          >
+            <div class="flex items-center gap-2 text-xs text-paper-muted">
+              <span class="font-semibold text-country-ca">{story.data.country}</span>
+              <span>·</span>
+              <span>{story.data.cefr}</span>
+              <span>·</span>
+              <span>{story.data.era}</span>
+            </div>
+            <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
+              {story.data.title}
+            </h3>
+            <p class="mt-1 font-serif text-base text-paper-muted">
+              {story.data.subtitle}
+            </p>
+          </a>
+        );
+      })}
     </div>
   </section>
 </BaseLayout>

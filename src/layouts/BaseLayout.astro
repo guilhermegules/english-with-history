@@ -17,6 +17,8 @@ const isPt = locale === 'pt-br';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title} — Quiet Reading Room</title>
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+    <link rel="apple-touch-icon" href="/favicon.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -37,9 +39,16 @@ const isPt = locale === 'pt-br';
       <div class="mx-auto flex max-w-4xl items-center justify-between px-5 py-4">
         <a
           href={`/${locale}/`}
-          class="font-serif text-lg font-medium tracking-tight text-paper-ink"
+          class="flex items-center gap-2.5 font-serif text-lg font-medium tracking-tight text-paper-ink"
         >
-          {isPt ? 'Sala de Leitura' : 'Quiet Reading Room'}
+          <img
+            src="/favicon.jpg"
+            alt=""
+            width="28"
+            height="28"
+            class="h-7 w-7 rounded-full border border-paper-border object-cover"
+          />
+          <span>{isPt ? 'Sala de Leitura' : 'Quiet Reading Room'}</span>
         </a>
         <nav class="flex items-center gap-5 text-sm text-paper-muted">
           <a href={`/${locale}/`} class="hover:text-paper-ink transition">
