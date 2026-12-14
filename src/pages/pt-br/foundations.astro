@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FoundationsGuide from '../../components/FoundationsGuide';
+import CivicVocabCards from '../../components/CivicVocabCards';
+import { getVocabularyPath } from '../../lib/i18n';
+
+const locale = 'pt-br';
+const vocabPath = getVocabularyPath(locale);
+---
+
+<BaseLayout
+  title="Fundamentos e Variedades do Inglês"
+  locale={locale}
+  alternatePath="/en/foundations"
+>
+  <div class="mx-auto max-w-5xl px-5 py-12 sm:py-16">
+    <!-- Editorial Header -->
+    <header class="max-w-3xl border-b border-paper-border pb-8">
+      <p class="text-xs font-medium uppercase tracking-[0.18em] text-paper-muted">
+        Pilar 1 · Fundamentos &amp; Variedades
+      </p>
+      <h1 class="mt-3 font-serif text-3xl font-medium tracking-tight text-paper-ink sm:text-4xl">
+        Fundamentos para Ler Inglês Histórico
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-paper-muted">
+        Antes de mergulhar nas histórias graduadas do{' '}
+        <span class="font-medium text-country-ca">Canadá</span>,{' '}
+        <span class="font-medium text-country-us">Estados Unidos</span> e{' '}
+        <span class="font-medium text-country-uk">Reino Unido</span>, revise os
+        tempos narrativos, os phrasal verbs mais frequentes e as diferenças de
+        ortografia e vocabulário entre cada variedade.
+      </p>
+    </header>
+
+    <!-- Interactive Foundations Guide -->
+    <div class="mt-10">
+      <FoundationsGuide client:load locale={locale} />
+    </div>
+
+    <!-- Pillar 2: Civic & Historical Vocabulary -->
+    <section
+      id="civic-vocabulary"
+      class="mt-16 border-t border-paper-border pt-12"
+      aria-labelledby="civic-vocab-heading"
+    >
+      <div class="max-w-2xl">
+        <p class="text-xs font-medium uppercase tracking-[0.18em] text-paper-muted">
+          Pilar 2 · Vocabulário Cívico e Histórico
+        </p>
+        <h2
+          id="civic-vocab-heading"
+          class="mt-2 font-serif text-2xl font-medium text-paper-ink sm:text-3xl"
+        >
+          8 Termos Essenciais da História e da Vida Pública
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-paper-muted">
+          Palavras-chave que aparecem repetidamente em narrativas constitucionais,
+          tratados e crônicas do mundo anglófono. Ouça a pronúncia, teste sua
+          compreensão antes de revelar o português e salve no seu caderno.
+        </p>
+      </div>
+
+      <div class="mt-7">
+        <CivicVocabCards client:load locale={locale} />
+      </div>
+    </section>
+
+    <!-- CTA to Graded Stories Catalog -->
+    <section class="mt-16 rounded-xl border border-paper-border bg-paper-surface p-7 sm:p-9">
+      <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div class="max-w-xl">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-paper-muted">
+            Próximo Passo
+          </p>
+          <h2 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
+            Pronto para colocar a leitura em prática?
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">
+            Explore o catálogo de histórias graduadas com áudio narrado,
+            vocabulário contextual clicável e marcações de variedade regional.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="/pt-br/#stories"
+            class="inline-flex items-center justify-center rounded-md bg-paper-ink px-5 py-2.5 text-sm font-medium text-paper-bg transition hover:opacity-90"
+          >
+            Explorar Histórias Graduadas →
+          </a>
+          <a
+            href={vocabPath}
+            class="inline-flex items-center justify-center rounded-md border border-paper-border bg-paper-bg px-4 py-2.5 text-sm font-medium text-paper-ink transition hover:border-paper-ink/40"
+          >
+            Ver Meu Vocabulário
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

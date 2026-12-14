@@ -46,6 +46,7 @@ const storiesCollection = defineCollection({
     accent: z.enum(['en-CA', 'en-US', 'en-GB']),
     audioUrl: z.string(),
     timestampsUrl: z.string(),
+    coverImage: z.string().min(1),
     svgIllustration: z.string(),
     segments: z.array(segmentSchema).min(1),
     vocabulary: z.array(vocabularySchema).min(1),

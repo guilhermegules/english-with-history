@@ -17,8 +17,10 @@ import {
   getReadStories,
   getSavedWords,
   getTheme,
+  makeWordKey,
   saveStoryProgress,
   setTheme as persistTheme,
+  STORAGE_KEYS,
   toggleSavedWord,
   toggleStoryRead,
   type CountryCode,
@@ -59,6 +61,14 @@ export interface ReferenceItem {
   noteEn: string;
 }
 
+export interface NextStoryLink {
+  href: string;
+  title: string;
+  country: CountryCode;
+  cefr: string;
+  era: string;
+}
+
 export interface StoryReaderProps {
   locale: 'pt-br' | 'en';
   storyId: string;
@@ -73,11 +83,13 @@ export interface StoryReaderProps {
   accent: 'en-CA' | 'en-US' | 'en-GB';
   audioUrl: string;
   timestampsUrl: string;
+  coverImage: string;
   svgIllustration: string;
   segments: StorySegment[];
   vocabulary: VocabEntry[];
   quiz: QuizItem[];
   references: ReferenceItem[];
+  nextStory?: NextStoryLink | null;
 }
 
 const ACCENT_LABEL: Record<CountryCode, string> = {
@@ -117,10 +129,11 @@ export default function StoryReader(props: StoryReaderProps) {
     accent,
     audioUrl,
     timestampsUrl,
-    svgIllustration,
+    coverImage,
     vocabulary,
     quiz,
     references,
+    nextStory,
   } = props;
 
   const isPt = locale === 'pt-br';
@@ -141,20 +154,99 @@ export default function StoryReader(props: StoryReaderProps) {
 
   // Vocabulary popover & saved state
   const [activeVocab, setActiveVocab] = useState<VocabEntry | null>(null);
+  const vocabPinnedRef = useRef(false);
+  const vocabCloseTimerRef = useRef<number | null>(null);
   const [savedKeys, setSavedKeys] = useState<Set<string>>(new Set());
   const [isRead, setIsRead] = useState(false);
   const [openQuiz, setOpenQuiz] = useState<Record<number, boolean>>({});
+
+  function clearVocabCloseTimer() {
+    if (vocabCloseTimerRef.current !== null) {
+      window.clearTimeout(vocabCloseTimerRef.current);
+      vocabCloseTimerRef.current = null;
+    }
+  }
+
+  function openVocab(entry: VocabEntry, pin: boolean) {
+    clearVocabCloseTimer();
+    if (pin) {
+      vocabPinnedRef.current = true;
+    }
+    setActiveVocab(entry);
+  }
+
+  function closeVocab() {
+    clearVocabCloseTimer();
+    vocabPinnedRef.current = false;
+    setActiveVocab(null);
+  }
+
+  function scheduleVocabClose() {
+    if (vocabPinnedRef.current) return;
+    clearVocabCloseTimer();
+    vocabCloseTimerRef.current = window.setTimeout(() => {
+      vocabCloseTimerRef.current = null;
+      if (!vocabPinnedRef.current) {
+        setActiveVocab(null);
+      }
+    }, 450);
+  }
 
   const totalDuration = useMemo(() => {
     if (segments.length === 0) return 0;
     return segments[segments.length - 1].end;
   }, [segments]);
 
+  // Sync theme with document data-theme attribute (e.g. header ThemeToggle) and cross-tab storage
+  useEffect(() => {
+    const syncTheme = () => {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'paper' || attr === 'sepia' || attr === 'dark') {
+        setThemeState(attr);
+      } else {
+        setThemeState(getTheme());
+      }
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEYS.THEME) {
+        const next = getTheme();
+        setThemeState(next);
+        document.documentElement.setAttribute('data-theme', next);
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, []);
+
+  // Close vocabulary popover on Escape
+  useEffect(() => {
+    if (!activeVocab) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeVocab();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeVocab]);
+
   // Hydrate persisted state & probe generated audio/timestamps
   useEffect(() => {
-    setThemeState(getTheme());
     const saved = getSavedWords();
-    setSavedKeys(new Set(saved.map((w) => `${w.country}:${w.term.toLowerCase()}`)));
+    setSavedKeys(new Set(saved.map((w) => makeWordKey(w.country, w.term))));
     setIsRead(getReadStories().includes(storyId));
 
     let cancelled = false;
@@ -186,6 +278,7 @@ export default function StoryReader(props: StoryReaderProps) {
 
     return () => {
       cancelled = true;
+      clearVocabCloseTimer();
       stopSpeech();
     };
   }, [audioUrl, timestampsUrl, storyId]);
@@ -316,7 +409,7 @@ export default function StoryReader(props: StoryReaderProps) {
       storyTitle: title,
       country,
     });
-    setSavedKeys(new Set(result.list.map((w) => `${w.country}:${w.term.toLowerCase()}`)));
+    setSavedKeys(new Set(result.list.map((w) => makeWordKey(w.country, w.term))));
   }
 
   function handleToggleRead() {
@@ -343,9 +436,12 @@ export default function StoryReader(props: StoryReaderProps) {
           key={i}
           type="button"
           className="vocab-term inline font-serif text-inherit"
+          onMouseEnter={() => openVocab(match, false)}
+          onMouseLeave={scheduleVocabClose}
+          onFocus={() => openVocab(match, false)}
           onClick={(e) => {
             e.stopPropagation();
-            setActiveVocab(match);
+            openVocab(match, true);
           }}
         >
           {part}
@@ -496,24 +592,31 @@ export default function StoryReader(props: StoryReaderProps) {
 
       {/* Editorial Story Header */}
       <article className="mx-auto max-w-reading px-5 pt-12">
-        <header className="mb-10 text-center">
-          <div
-            className="mx-auto mb-6 max-w-[300px] text-paper-ink/80"
-            dangerouslySetInnerHTML={{ __html: svgIllustration }}
-          />
-          <div className="mb-3 flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-paper-muted">
-            <span>{era}</span>
-            <span>·</span>
-            <span>CEFR {cefr}</span>
-            <span>·</span>
-            <span>
-              {readingTime} {isPt ? 'min de leitura' : 'min read'}
-            </span>
+        <header className="mb-12 text-center">
+          <figure className="mx-auto mb-8 max-w-[540px] overflow-hidden rounded-2xl border border-paper-border bg-[#FAF9F6] p-2.5 shadow-sm">
+            <img
+              src={coverImage}
+              alt={title}
+              className="aspect-[3/2] w-full rounded-xl object-cover"
+            />
+          </figure>
+          <div className="mx-auto max-w-[58ch] rounded-xl bg-paper-bg px-2 pt-1">
+            <div className="mb-3 flex flex-wrap items-center justify-center gap-2 text-xs font-medium uppercase tracking-widest text-paper-muted">
+              <span>{era}</span>
+              <span aria-hidden="true">·</span>
+              <span>CEFR {cefr}</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {readingTime} {isPt ? 'min de leitura' : 'min read'}
+              </span>
+            </div>
+            <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-paper-ink sm:text-4xl">
+              {title}
+            </h1>
+            <p className="mt-3 font-serif text-lg italic leading-relaxed text-paper-muted">
+              {subtitle}
+            </p>
           </div>
-          <h1 className="font-serif text-3xl font-medium tracking-tight text-paper-ink sm:text-4xl">
-            {title}
-          </h1>
-          <p className="mt-3 font-serif text-lg italic text-paper-muted">{subtitle}</p>
         </header>
 
         {/* Synchronized Reading Body */}
@@ -607,6 +710,33 @@ export default function StoryReader(props: StoryReaderProps) {
                   ? 'Marcar história como lida'
                   : 'Mark story as read'}
             </button>
+
+            {nextStory && (
+              <a
+                href={nextStory.href}
+                className="group flex min-w-[260px] max-w-md flex-1 items-center justify-between gap-3 rounded-lg border border-paper-border bg-paper-surface/70 px-4 py-3 text-left transition hover:border-paper-ink/40 hover:bg-paper-surface"
+              >
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-paper-muted">
+                    {isPt ? 'Próxima História Recomendada →' : 'Next Recommended Story →'}
+                  </p>
+                  <p className="mt-0.5 truncate font-serif text-base font-medium text-paper-ink group-hover:underline">
+                    {nextStory.title}
+                  </p>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-paper-muted">
+                    <span
+                      className={`inline-flex items-center rounded-full border px-1.5 py-0.5 text-[10px] font-medium ${COUNTRY_BADGE[nextStory.country]}`}
+                    >
+                      {ACCENT_LABEL[nextStory.country]}
+                    </span>
+                    <span>·</span>
+                    <span>CEFR {nextStory.cefr}</span>
+                    <span>·</span>
+                    <span>{nextStory.era}</span>
+                  </div>
+                </div>
+              </a>
+            )}
           </div>
         </section>
 
@@ -672,7 +802,13 @@ export default function StoryReader(props: StoryReaderProps) {
 
       {/* English Furigana Floating Vocabulary Card */}
       {activeVocab && (
-        <div className="fixed bottom-5 right-5 z-40 w-[min(360px,calc(100vw-2.5rem))] rounded-xl border border-paper-border bg-paper-bg p-5 shadow-xl">
+        <div
+          role="dialog"
+          aria-label={activeVocab.term}
+          onMouseEnter={clearVocabCloseTimer}
+          onMouseLeave={scheduleVocabClose}
+          className="fixed bottom-5 right-5 z-40 w-[min(360px,calc(100vw-2.5rem))] rounded-xl border border-paper-border bg-paper-bg p-5 shadow-xl"
+        >
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
@@ -689,7 +825,7 @@ export default function StoryReader(props: StoryReaderProps) {
             </div>
             <button
               type="button"
-              onClick={() => setActiveVocab(null)}
+              onClick={closeVocab}
               className="text-xs text-paper-muted hover:text-paper-ink"
               aria-label="Close vocabulary note"
             >
@@ -721,13 +857,13 @@ export default function StoryReader(props: StoryReaderProps) {
               type="button"
               onClick={() => handleToggleSaveWord(activeVocab)}
               className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition ${
-                savedKeys.has(`${country}:${activeVocab.term.toLowerCase()}`)
+                savedKeys.has(makeWordKey(country, activeVocab.term))
                   ? 'border-paper-ink bg-paper-ink text-paper-bg'
                   : 'border-paper-border bg-paper-surface text-paper-ink hover:border-paper-ink/40'
               }`}
             >
               <Bookmark className="h-3.5 w-3.5" />
-              {savedKeys.has(`${country}:${activeVocab.term.toLowerCase()}`)
+              {savedKeys.has(makeWordKey(country, activeVocab.term))
                 ? isPt
                   ? 'Salva'
                   : 'Saved'

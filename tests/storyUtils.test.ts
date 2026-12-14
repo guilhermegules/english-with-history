@@ -19,6 +19,7 @@ const MOCK_STORIES: StorySummary[] = [
     era: '1939–1945',
     readingTime: 6,
     accent: 'en-GB',
+    coverImage: '/images/stories/bletchley-park-enigma.jpg',
     svgIllustration: '<svg></svg>',
   },
   {
@@ -33,6 +34,7 @@ const MOCK_STORIES: StorySummary[] = [
     era: '17th–20th Century',
     readingTime: 4,
     accent: 'en-CA',
+    coverImage: '/images/stories/maple-leaf-and-beaver.jpg',
     svgIllustration: '<svg></svg>',
   },
   {
@@ -47,6 +49,7 @@ const MOCK_STORIES: StorySummary[] = [
     era: '1775',
     readingTime: 4,
     accent: 'en-US',
+    coverImage: '/images/stories/paul-reveres-midnight-ride.jpg',
     svgIllustration: '<svg></svg>',
   },
 ];

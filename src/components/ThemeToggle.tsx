@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookOpen, Moon, Sun } from 'lucide-react';
 import { getTheme, setTheme as persistTheme, type ThemeMode } from '../lib/storage';
 

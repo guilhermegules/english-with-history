@@ -1,14 +1,35 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CivicVocabCards from '../../components/CivicVocabCards';
+import StoryCatalog from '../../components/StoryCatalog';
+import { parseStorySlug, type StorySummary } from '../../lib/storyUtils';
 
-const stories = await getCollection('stories');
+const rawStories = await getCollection('stories');
+const stories: StorySummary[] = rawStories.map((story) => {
+  const { countryDir, slug } = parseStorySlug(story.slug);
+  return {
+    id: `${countryDir}/${slug}`,
+    countryDir,
+    slug,
+    title: story.data.title,
+    subtitle: story.data.subtitle,
+    country: story.data.country,
+    tier: story.data.tier,
+    cefr: story.data.cefr,
+    era: story.data.era,
+    readingTime: story.data.readingTime,
+    accent: story.data.accent,
+    coverImage: story.data.coverImage,
+    svgIllustration: story.data.svgIllustration,
+  };
+});
 ---
 
 <BaseLayout title="Sala de Leitura Tranquila" locale="pt-br" alternatePath="/en/">
-  <!-- Editorial Hero / Theme Header -->
-  <section class="mx-auto max-w-4xl px-5 pt-14 pb-12">
-    <div class="grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr]">
+  <!-- Editorial Hero / Owl Theme Header -->
+  <section class="mx-auto max-w-5xl px-5 pt-14 pb-12">
+    <div class="grid items-center gap-10 md:grid-cols-[1.25fr_0.75fr]">
       <div>
         <p class="text-xs uppercase tracking-[0.2em] text-paper-muted">
           Sala de Leitura Tranquila · EN-CA · EN-US · EN-UK
@@ -17,8 +38,22 @@ const stories = await getCollection('stories');
           Aprenda inglês lendo histórias reais do Canadá, dos Estados Unidos e do Reino Unido.
         </h1>
         <p class="mt-5 font-serif text-lg leading-relaxed text-paper-muted">
-          Sem gamificação barulhenta, sem cronômetros e sem alertas. Apenas leitura graduada, áudio sincronizado por frase e notas de vocabulário discretas — no ritmo calmo de um livro bem editado.
+          Sem gamificação barulhenta, sem cronômetros e sem streaks. Absorva gramática, vocabulário histórico e sotaques regionais através de leitura graduada e áudio sincronizado frase por frase.
         </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="/pt-br/foundations"
+            class="inline-flex items-center rounded-md border border-paper-ink bg-paper-ink px-5 py-2.5 text-sm font-medium text-paper-bg transition hover:opacity-90"
+          >
+            Começar pelos Fundamentos →
+          </a>
+          <a
+            href="#stories"
+            class="inline-flex items-center rounded-md border border-paper-border bg-paper-surface px-5 py-2.5 text-sm font-medium text-paper-ink transition hover:border-paper-ink/40"
+          >
+            Explorar Histórias
+          </a>
+        </div>
       </div>
 
       <figure class="mx-auto w-full max-w-[300px]">
@@ -38,7 +73,7 @@ const stories = await getCollection('stories');
 
   <!-- Why the Owl Section -->
   <section class="border-y border-paper-border bg-paper-surface/50 py-14">
-    <div class="mx-auto max-w-4xl px-5">
+    <div class="mx-auto max-w-5xl px-5">
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-paper-muted">
         Nosso Mascote
       </p>
@@ -46,21 +81,21 @@ const stories = await getCollection('stories');
         Por que a coruja simboliza o aprendizado tranquilo?
       </h2>
       <p class="mt-3 max-w-reading font-serif text-base leading-relaxed text-paper-muted">
-        Muitos aplicativos de idiomas apostam em barulho, urgência e notificações constantes. Escolhemos a coruja pelo motivo oposto: ela representa a atenção serena que realmente fixa um novo idioma na memória.
+        Muitos aplicativos de idiomas apostam em barulho, urgência e alertas constantes. Escolhemos a coruja pelo motivo oposto: ela representa a atenção serena que realmente fixa um novo idioma na memória.
       </p>
 
       <div class="mt-8 grid gap-6 sm:grid-cols-3">
         <div class="rounded-xl border border-paper-border bg-paper-bg p-5">
           <h3 class="font-serif text-lg font-medium text-paper-ink">Voo silencioso, foco profundo</h3>
           <p class="mt-2 text-sm leading-relaxed text-paper-muted">
-            As penas da coruja amortecem o som para que ela se mova sem ruído. Da mesma forma, ler sem pop-ups ou streaks libera a mente para absorver estruturas reais do inglês.
+            As penas da coruja amortecem o som para que ela se mova sem ruído. Ler sem pop-ups ou streaks libera a mente para absorver estruturas reais do inglês.
           </p>
         </div>
 
         <div class="rounded-xl border border-paper-border bg-paper-bg p-5">
           <h3 class="font-serif text-lg font-medium text-paper-ink">Escuta atenta e paciência</h3>
           <p class="mt-2 text-sm leading-relaxed text-paper-muted">
-            Corujas observam e escutam antes de agir. Ao acompanhar o áudio frase por frase, seu ouvido aprende cadência, entonação e vocabulário em contexto natural.
+            Corujas observam e escutam antes de agir. Ao acompanhar o áudio frase por frase, seu ouvido aprende cadência, sotaque e vocabulário em contexto natural.
           </p>
         </div>
 
@@ -74,35 +109,88 @@ const stories = await getCollection('stories');
     </div>
   </section>
 
-  <!-- Prototype Pilot Story -->
-  <section class="mx-auto max-w-reading px-5 py-14">
-    <h2 class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
-      História Piloto do Protótipo
-    </h2>
-    <div class="mt-4 space-y-4">
-      {stories.map((story) => {
-        const [countryDir, slug] = story.slug.split('/');
-        return (
-          <a
-            href={`/pt-br/stories/${countryDir}/${slug}`}
-            class="block rounded-xl border border-paper-border bg-paper-surface/60 p-6 transition hover:border-paper-ink/40"
-          >
-            <div class="flex items-center gap-2 text-xs text-paper-muted">
-              <span class="font-semibold text-country-ca">{story.data.country}</span>
-              <span>·</span>
-              <span>{story.data.cefr}</span>
-              <span>·</span>
-              <span>{story.data.era}</span>
-            </div>
-            <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
-              {story.data.title}
-            </h3>
-            <p class="mt-1 font-serif text-base text-paper-muted">
-              {story.data.subtitle}
-            </p>
-          </a>
-        );
-      })}
+  <!-- 3-Pillar Reading Path -->
+  <section class="mx-auto max-w-5xl px-5 py-16">
+    <div class="max-w-reading">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-paper-muted">
+        Seu Caminho de Leitura
+      </p>
+      <h2 class="mt-2 font-serif text-3xl font-medium text-paper-ink">
+        Três pilares para ler inglês com naturalidade
+      </h2>
+    </div>
+
+    <!-- Pillar 1 -->
+    <div class="mt-10 rounded-2xl border border-paper-border bg-paper-surface/40 p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
+            Pilar 1 · Fundamentos & Variedades (EN-CA / EN-US / EN-UK)
+          </span>
+          <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
+            Tempos narrativos, phrasal verbs e diferenças regionais
+          </h3>
+          <p class="mt-2 max-w-reading text-sm leading-relaxed text-paper-muted">
+            Domine o Past Simple, Past Continuous e Past Perfect usados em narrativas históricas, além de contrastes como <em>colour/color</em>, <em>lift/elevator</em> e <em>loonie/buck/quid</em> — com referências gramaticais confiáveis.
+          </p>
+        </div>
+        <a
+          href="/pt-br/foundations"
+          class="inline-flex shrink-0 items-center rounded-md border border-paper-border bg-paper-bg px-4 py-2 text-xs font-medium text-paper-ink transition hover:border-paper-ink/40"
+        >
+          Abrir Guia de Fundamentos →
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-lg border border-paper-border bg-paper-bg p-4">
+          <p class="text-xs font-semibold uppercase tracking-wide text-paper-muted">Tempos Narrativos</p>
+          <p class="mt-1 font-serif text-base text-paper-ink">Past Simple · Continuous · Perfect</p>
+          <p class="mt-1 text-xs text-paper-muted">A espinha dorsal de toda crônica histórica em inglês.</p>
+        </div>
+        <div class="rounded-lg border border-paper-border bg-paper-bg p-4">
+          <p class="text-xs font-semibold uppercase tracking-wide text-paper-muted">Phrasal Verbs</p>
+          <p class="mt-1 font-serif text-base text-paper-ink">set out · break out · pass down</p>
+          <p class="mt-1 text-xs text-paper-muted">Expressões essenciais em relatos de viagem e história.</p>
+        </div>
+        <div class="rounded-lg border border-paper-border bg-paper-bg p-4">
+          <p class="text-xs font-semibold uppercase tracking-wide text-paper-muted">EN-CA · EN-US · EN-UK</p>
+          <p class="mt-1 font-serif text-base text-paper-ink">loonie · buck · quid</p>
+          <p class="mt-1 text-xs text-paper-muted">Ortografia e léxico lado a lado com áudio regional.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pillar 2 -->
+    <div class="mt-12">
+      <div class="mb-6">
+        <span class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
+          Pilar 2 · Vocabulário Histórico & Cívico (Palavras em Contexto)
+        </span>
+        <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
+          Conheça os termos-chave antes de abrir a história
+        </h3>
+        <p class="mt-1 max-w-reading text-sm text-paper-muted">
+          Ouça a pronúncia, leia em contexto e salve palavras diretamente no seu banco pessoal de vocabulário.
+        </p>
+      </div>
+      <CivicVocabCards client:load locale="pt-br" compact={true} />
+    </div>
+
+    <!-- Pillar 3 -->
+    <div id="stories" class="mt-16 scroll-mt-10">
+      <div class="mb-6">
+        <span class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
+          Pilar 3 · Histórias Graduadas (História & Folclore)
+        </span>
+        <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
+          Escolha um país, um nível e leia no seu ritmo
+        </h3>
+        <p class="mt-1 max-w-reading text-sm text-paper-muted">
+          Seis histórias piloto do Canadá, Estados Unidos e Reino Unido, com tradução interlinear sob demanda, notas de vocabulário e referências históricas.
+        </p>
+      </div>
+      <StoryCatalog client:load locale="pt-br" stories={stories} />
     </div>
   </section>
 </BaseLayout>
