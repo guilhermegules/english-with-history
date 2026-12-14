@@ -17,8 +17,8 @@ const isPt = locale === 'pt-br';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title} — Quiet Reading Room</title>
-    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
-    <link rel="apple-touch-icon" href="/favicon.jpg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -42,11 +42,11 @@ const isPt = locale === 'pt-br';
           class="flex items-center gap-2.5 font-serif text-lg font-medium tracking-tight text-paper-ink"
         >
           <img
-            src="/favicon.jpg"
+            src="/favicon.png"
             alt=""
             width="28"
             height="28"
-            class="h-7 w-7 rounded-full border border-paper-border object-cover"
+            class="h-7 w-7 object-contain"
           />
           <span>{isPt ? 'Sala de Leitura' : 'Quiet Reading Room'}</span>
         </a>
