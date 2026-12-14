@@ -123,6 +123,11 @@ export default function VocabularyBank({ locale }: VocabularyBankProps) {
   useEffect(() => {
     setWords(getSavedWords());
     setHydrated(true);
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
   }, []);
 
   const groupedWords = useMemo(() => {
