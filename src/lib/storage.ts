@@ -11,24 +11,28 @@ export interface SavedWord {
   definition: string;
   storySlug: string;
   storyTitle: string;
-  country: CountryCode;
+  country: RegionTag;
   savedAt: string;
 }
 
-const KEYS = {
+export const STORAGE_KEYS = {
   THEME: 'qrr_theme',
   SAVED_VOCAB: 'qrr_saved_vocab',
   READ_STORIES: 'qrr_read_stories',
   PROGRESS: 'qrr_story_progress',
 } as const;
 
-function isBrowser(): boolean {
-  return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
+function getStorage(): Storage | null {
+  if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage) {
+    return globalThis.localStorage;
+  }
+  return null;
 }
 
 export function getTheme(): ThemeMode {
-  if (!isBrowser()) return 'paper';
-  const stored = window.localStorage.getItem(KEYS.THEME);
+  const storage = getStorage();
+  if (!storage) return 'paper';
+  const stored = storage.getItem(STORAGE_KEYS.THEME);
   if (stored === 'paper' || stored === 'sepia' || stored === 'dark') {
     return stored;
   }
@@ -36,44 +40,69 @@ export function getTheme(): ThemeMode {
 }
 
 export function setTheme(theme: ThemeMode): void {
-  if (!isBrowser()) return;
-  window.localStorage.setItem(KEYS.THEME, theme);
-  document.documentElement.setAttribute('data-theme', theme);
+  const storage = getStorage();
+  if (storage) {
+    storage.setItem(STORAGE_KEYS.THEME, theme);
+  }
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
 }
 
 export function getSavedWords(): SavedWord[] {
-  if (!isBrowser()) return [];
+  const storage = getStorage();
+  if (!storage) return [];
   try {
-    const raw = window.localStorage.getItem(KEYS.SAVED_VOCAB);
-    return raw ? (JSON.parse(raw) as SavedWord[]) : [];
+    const raw = storage.getItem(STORAGE_KEYS.SAVED_VOCAB);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as SavedWord[]) : [];
   } catch {
     return [];
   }
 }
 
-export function toggleSavedWord(word: Omit<SavedWord, 'savedAt'>): { saved: boolean; list: SavedWord[] } {
+export function makeWordKey(country: RegionTag, term: string): string {
+  return `${country}:${term.trim().toLowerCase()}`;
+}
+
+export function toggleSavedWord(
+  word: Omit<SavedWord, 'savedAt'>,
+): { saved: boolean; list: SavedWord[] } {
   const current = getSavedWords();
-  const key = `${word.country}:${word.term.toLowerCase()}`;
-  const exists = current.some((w) => `${w.country}:${w.term.toLowerCase()}` === key);
+  const key = makeWordKey(word.country, word.term);
+  const exists = current.some((w) => makeWordKey(w.country, w.term) === key);
 
-  let next: SavedWord[];
-  if (exists) {
-    next = current.filter((w) => `${w.country}:${w.term.toLowerCase()}` !== key);
-  } else {
-    next = [{ ...word, savedAt: new Date().toISOString() }, ...current];
-  }
+  const next: SavedWord[] = exists
+    ? current.filter((w) => makeWordKey(w.country, w.term) !== key)
+    : [{ ...word, savedAt: new Date().toISOString() }, ...current];
 
-  if (isBrowser()) {
-    window.localStorage.setItem(KEYS.SAVED_VOCAB, JSON.stringify(next));
+  const storage = getStorage();
+  if (storage) {
+    storage.setItem(STORAGE_KEYS.SAVED_VOCAB, JSON.stringify(next));
   }
   return { saved: !exists, list: next };
 }
 
+export function removeSavedWord(country: RegionTag, term: string): SavedWord[] {
+  const current = getSavedWords();
+  const key = makeWordKey(country, term);
+  const next = current.filter((w) => makeWordKey(w.country, w.term) !== key);
+  const storage = getStorage();
+  if (storage) {
+    storage.setItem(STORAGE_KEYS.SAVED_VOCAB, JSON.stringify(next));
+  }
+  return next;
+}
+
 export function getReadStories(): string[] {
-  if (!isBrowser()) return [];
+  const storage = getStorage();
+  if (!storage) return [];
   try {
-    const raw = window.localStorage.getItem(KEYS.READ_STORIES);
-    return raw ? (JSON.parse(raw) as string[]) : [];
+    const raw = storage.getItem(STORAGE_KEYS.READ_STORIES);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as string[]) : [];
   } catch {
     return [];
   }
@@ -83,20 +112,35 @@ export function toggleStoryRead(storyId: string): boolean {
   const current = getReadStories();
   const exists = current.includes(storyId);
   const next = exists ? current.filter((id) => id !== storyId) : [...current, storyId];
-  if (isBrowser()) {
-    window.localStorage.setItem(KEYS.READ_STORIES, JSON.stringify(next));
+  const storage = getStorage();
+  if (storage) {
+    storage.setItem(STORAGE_KEYS.READ_STORIES, JSON.stringify(next));
   }
   return !exists;
 }
 
 export function saveStoryProgress(storyId: string, segmentIndex: number): void {
-  if (!isBrowser()) return;
+  const storage = getStorage();
+  if (!storage) return;
   try {
-    const raw = window.localStorage.getItem(KEYS.PROGRESS);
+    const raw = storage.getItem(STORAGE_KEYS.PROGRESS);
     const map: Record<string, number> = raw ? (JSON.parse(raw) as Record<string, number>) : {};
     map[storyId] = segmentIndex;
-    window.localStorage.setItem(KEYS.PROGRESS, JSON.stringify(map));
+    storage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(map));
   } catch {
     // Ignore storage quota errors
+  }
+}
+
+export function getStoryProgress(storyId: string): number {
+  const storage = getStorage();
+  if (!storage) return 0;
+  try {
+    const raw = storage.getItem(STORAGE_KEYS.PROGRESS);
+    if (!raw) return 0;
+    const map = JSON.parse(raw) as Record<string, number>;
+    return typeof map[storyId] === 'number' ? map[storyId] : 0;
+  } catch {
+    return 0;
   }
 }
