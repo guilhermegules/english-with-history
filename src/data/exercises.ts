@@ -1,18 +1,41 @@
-export type ExerciseUnitId = 'unit-8' | 'unit-9' | 'unit-10';
-export type ExerciseCategory = 'grammar' | 'vocabulary' | 'pronunciation';
+export type ExerciseUnitId =
+  | 'unit-6'
+  | 'unit-7'
+  | 'unit-8'
+  | 'unit-9'
+  | 'unit-10'
+  | 'unit-pitch';
 
-export interface ExerciseItem {
+export type ExerciseCategory = 'grammar' | 'vocabulary' | 'pronunciation' | 'communication';
+export type ExerciseKind = 'multiple-choice' | 'fill-blank' | 'error-spot';
+
+interface BaseExerciseItem {
   id: string;
   unitId: ExerciseUnitId;
   category: ExerciseCategory;
+  kind: ExerciseKind;
   topic: string;
   prompt: string;
-  options: [string, string, string];
-  correctIndex: 0 | 1 | 2;
   explanationPt: string;
   explanationEn: string;
   speakText?: string;
 }
+
+export interface ChoiceExerciseItem extends BaseExerciseItem {
+  kind: 'multiple-choice' | 'error-spot';
+  options: [string, string, string];
+  correctIndex: 0 | 1 | 2;
+}
+
+export interface FillBlankExerciseItem extends BaseExerciseItem {
+  kind: 'fill-blank';
+  placeholderPt: string;
+  placeholderEn: string;
+  acceptedAnswers: string[];
+  displayAnswer: string;
+}
+
+export type ExerciseItem = ChoiceExerciseItem | FillBlankExerciseItem;
 
 export interface ExerciseUnit {
   id: ExerciseUnitId;
@@ -24,37 +47,74 @@ export interface ExerciseUnit {
   summaryEn: string;
   topicsPt: string[];
   topicsEn: string[];
-  sourceNote: string;
+}
+
+export function normalizeExerciseInput(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/\s+/g, ' ');
+}
+
+export function isFillBlankCorrect(item: FillBlankExerciseItem, input: string): boolean {
+  const normalized = normalizeExerciseInput(input);
+  if (!normalized) return false;
+  return item.acceptedAnswers.some((ans) => normalizeExerciseInput(ans) === normalized);
 }
 
 export const EXERCISE_UNITS: ExerciseUnit[] = [
   {
+    id: 'unit-6',
+    badge: 'B2 · Unit 6',
+    cefr: 'B2',
+    titlePt: 'Gerunds, Infinitives, Used to e Sono',
+    titleEn: 'Gerunds, Infinitives, Used to & Sleep',
+    summaryPt:
+      'Pratique gerúndio vs. infinitivo, diferenças entre used to / be used to / get used to e vocabulário sobre rotina e sono.',
+    summaryEn:
+      'Practice gerunds vs. infinitives, used to / be used to / get used to, and sleep vocabulary.',
+    topicsPt: ['Gerunds & infinitives', 'Used to / be used to / get used to', 'Sono', 'Correção de erros'],
+    topicsEn: ['Gerunds & infinitives', 'Used to / be used to / get used to', 'Sleep', 'Error spotting'],
+  },
+  {
+    id: 'unit-7',
+    badge: 'B2 · Unit 7',
+    cefr: 'B2',
+    titlePt: 'Past Modals, Especulação e Verbos dos Sentidos',
+    titleEn: 'Past Modals, Speculation & Verbs of the Senses',
+    summaryPt:
+      'Treine deduções no presente e no passado (must have, might have, can\'t have), arrependimento (should have) e verbos dos sentidos.',
+    summaryEn:
+      'Practice present and past speculation (must have, might have, can\'t have), regret (should have), and verbs of the senses.',
+    topicsPt: ['Past modals', 'Especulação', 'Verbos dos sentidos', 'Preencher lacunas'],
+    topicsEn: ['Past modals', 'Speculation', 'Verbs of the senses', 'Fill in the blank'],
+  },
+  {
     id: 'unit-8',
     badge: 'B2 · Unit 8',
     cefr: 'B2',
-    titlePt: 'Reporting Verbs, Voz Passiva, Crime e Mídia',
-    titleEn: 'Reporting Verbs, Passive Voice, Crime & Media',
+    titlePt: 'Reporting Verbs, Voz Passiva, Causative Have e Mídia',
+    titleEn: 'Reporting Verbs, Passive Voice, Causative Have & Media',
     summaryPt:
-      'Pratique estruturas de verbos de relato, passivas jornalísticas, vocabulário jurídico/de imprensa e acentuação tônica.',
+      'Pratique verbos de relato, voz passiva jornalística, causative "have something done", crime/mídia e sílaba tônica.',
     summaryEn:
-      'Practice reporting verb patterns, journalistic passives, legal and media vocabulary, and word stress.',
-    topicsPt: ['Reporting verbs', 'Voz passiva', 'Crime e mídia', 'Pronúncia e sílaba tônica'],
-    topicsEn: ['Reporting verbs', 'Passive voice', 'Crime & media', 'Pronunciation & stress'],
-    sourceNote: 'notes/b2-test-prep/EF3e_uppint_quicktest_08.pdf',
+      'Practice reporting verbs, journalistic passives, causative "have something done", crime/media, and word stress.',
+    topicsPt: ['Reporting verbs', 'Voz passiva & causative have', 'Crime e mídia', 'Pronúncia'],
+    topicsEn: ['Reporting verbs', 'Passive & causative have', 'Crime & media', 'Pronunciation'],
   },
   {
     id: 'unit-9',
     badge: 'B2 · Unit 9',
     cefr: 'B2',
-    titlePt: 'Contraste, Propósito, Substantivos Incontáveis e Negócios',
+    titlePt: 'Contraste, Propósito, Incontáveis e Negócios',
     titleEn: 'Contrast, Purpose, Uncountable Nouns & Business',
     summaryPt:
-      'Treine conectores de contraste e finalidade, substantivos incontáveis/plurais, formação de palavras e vocabulário corporativo.',
+      'Treine conectores de contraste e finalidade, substantivos incontáveis/plurais, prefixos/sufixos e vocabulário de negócios.',
     summaryEn:
       'Practice clauses of contrast and purpose, uncountable and plural nouns, word building, and business terms.',
-    topicsPt: ['Contraste e propósito', 'Incontáveis e plurais', 'Negócios e prefixos/sufixos', 'Pronúncia'],
-    topicsEn: ['Contrast & purpose', 'Uncountable & plural nouns', 'Business & word building', 'Pronunciation'],
-    sourceNote: 'notes/b2-test-prep/EF3e_uppint_quicktest_09.pdf',
+    topicsPt: ['Contraste e propósito', 'Incontáveis e plurais', 'Negócios', 'Correção de erros'],
+    topicsEn: ['Contrast & purpose', 'Uncountable & plural nouns', 'Business', 'Error spotting'],
   },
   {
     id: 'unit-10',
@@ -63,23 +123,355 @@ export const EXERCISE_UNITS: ExerciseUnit[] = [
     titlePt: 'Quantificadores, Artigos, Ciência e Pares de Palavras',
     titleEn: 'Quantifiers, Articles, Science & Word Pairs',
     summaryPt:
-      'Revise quantificadores (both, neither, none), uso de artigos (the / zero article), vocabulário científico e expressões em pares.',
+      'Revise quantificadores (both, neither, none), artigos (the / Ø), vocabulário científico, pares fixos e pronúncia.',
     summaryEn:
-      'Review quantifiers (both, neither, none), definite and zero articles, science vocabulary, and fixed word pairs.',
-    topicsPt: ['Quantificadores', 'Artigos (the / Ø)', 'Ciência e pares fixos', 'Pronúncia e sílaba tônica'],
-    topicsEn: ['Quantifiers', 'Articles (the / Ø)', 'Science & word pairs', 'Pronunciation & stress'],
-    sourceNote: 'notes/b2-test-prep/EF3e_uppint_quicktest_10.pdf',
+      'Review quantifiers (both, neither, none), definite and zero articles, science vocabulary, word pairs, and pronunciation.',
+    topicsPt: ['Quantificadores', 'Artigos (the / Ø)', 'Ciência e pares fixos', 'Pronúncia'],
+    topicsEn: ['Quantifiers', 'Articles (the / Ø)', 'Science & word pairs', 'Pronunciation'],
+  },
+  {
+    id: 'unit-pitch',
+    badge: 'B2 · Trabalho & Argumentação',
+    cefr: 'B2',
+    titlePt: 'Pitch de Ideias, Tom Diplomático e Argumentação',
+    titleEn: 'Pitching Ideas, Diplomatic Tone & Persuasion',
+    summaryPt:
+      'Pratique como apresentar propostas no trabalho, equilibrar benefícios e riscos, suavizar críticas e construir argumentos sólidos.',
+    summaryEn:
+      'Practice pitching workplace proposals, addressing downsides diplomatically, softening critique, and structuring persuasive arguments.',
+    topicsPt: ['Estrutura de pitch', 'Tom diplomático', 'Crítica construtiva', 'Conectores argumentativos'],
+    topicsEn: ['Pitch structure', 'Diplomatic tone', 'Constructive critique', 'Persuasive framing'],
   },
 ];
 
 export const EXERCISE_ITEMS: ExerciseItem[] = [
   // =========================
-  // UNIT 8 — GRAMMAR
+  // UNIT 6 — GERUNDS, INFINITIVES, USED TO & SLEEP (14 items)
+  // =========================
+  {
+    id: 'u6-f1',
+    unitId: 'unit-6',
+    category: 'grammar',
+    kind: 'fill-blank',
+    topic: 'Preposition + gerund',
+    prompt: "I'm really looking forward to _____ (meet) the new history teacher tomorrow.",
+    placeholderPt: 'Digite a forma correta do verbo...',
+    placeholderEn: 'Type the correct verb form...',
+    acceptedAnswers: ['meeting'],
+    displayAnswer: 'meeting',
+    explanationPt: 'Em "look forward to", o "to" é uma preposição — por isso exige gerúndio (-ing): looking forward to meeting.',
+    explanationEn: 'In "look forward to", "to" is a preposition, so it must be followed by a gerund: looking forward to meeting.',
+  },
+  {
+    id: 'u6-f2',
+    unitId: 'unit-6',
+    category: 'grammar',
+    kind: 'fill-blank',
+    topic: 'Gerund as subject',
+    prompt: '_____ (sleep) eight hours a night makes a noticeable difference to memory.',
+    placeholderPt: 'Digite a forma correta...',
+    placeholderEn: 'Type the correct form...',
+    acceptedAnswers: ['sleeping'],
+    displayAnswer: 'Sleeping',
+    explanationPt: 'Quando um verbo funciona como sujeito da frase em inglês, usamos o gerúndio (-ing): Sleeping.',
+    explanationEn: 'When a verb acts as the subject of a sentence, use the gerund (-ing): Sleeping.',
+  },
+  {
+    id: 'u6-f3',
+    unitId: 'unit-6',
+    category: 'grammar',
+    kind: 'fill-blank',
+    topic: 'Active make / let',
+    prompt: 'Please let her _____ (choose) which historical story to read next.',
+    placeholderPt: 'Digite a forma correta...',
+    placeholderEn: 'Type the correct form...',
+    acceptedAnswers: ['choose'],
+    displayAnswer: 'choose',
+    explanationPt: '"Let" e "make" (na voz ativa) são seguidos de infinitivo sem "to": let her choose.',
+    explanationEn: '"Let" and active "make" take the bare infinitive (without "to"): let her choose.',
+  },
+  {
+    id: 'u6-e1',
+    unitId: 'unit-6',
+    category: 'grammar',
+    kind: 'error-spot',
+    topic: 'Error spotting · Gerunds',
+    prompt: 'Spot the issue: "He is very good at to solve complex puzzles under pressure."',
+    options: [
+      'Change "to solve" to "solving"',
+      'Change "at" to "in"',
+      'The sentence is already correct',
+    ],
+    correctIndex: 0,
+    explanationPt: 'Após preposições como "at", usamos sempre gerúndio: "good at solving".',
+    explanationEn: 'After prepositions like "at", always use the gerund: "good at solving".',
+  },
+  {
+    id: 'u6-e2',
+    unitId: 'unit-6',
+    category: 'grammar',
+    kind: 'error-spot',
+    topic: 'Error spotting · Infinitives',
+    prompt: 'Spot the issue: "Avoid to make loud noises in the quiet reading room."',
+    options: [
+      'Change "to make" to "making"',
+      'Change "loud" to "loudly"',
+      'The sentence is already correct',
+    ],
+    correctIndex: 0,
+    explanationPt: 'O verbo "avoid" é sempre seguido de gerúndio (-ing): "Avoid making".',
+    explanationEn: '"Avoid" is always followed by a gerund (-ing): "Avoid making".',
+  },
+  {
+    id: 'u6-g1',
+    unitId: 'unit-6',
+    category: 'grammar',
+    kind: 'multiple-choice',
+    topic: 'Remember + -ing vs. to',
+    prompt: "I'll never forget _____ the northern lights over the Canadian Rockies for the first time.",
+    options: ['to see', 'seeing', 'see'],
+    correctIndex: 1,
+    explanationPt: '"Forget / remember + -ing" refere-se a uma memória do passado; "+ to" refere-se a uma tarefa a fazer.',
+    explanationEn: '"Forget / remember + -ing" refers to a past memory; "+ to" refers to a task you must do.',
+  },
+  {
+    id: 'u6-g2',
+    unitId: 'unit-6',
+    category: 'grammar',
+    kind: 'multiple-choice',
+    topic: 'Used to vs. be used to',
+    prompt: 'When Maya first moved to Toronto, she found it hard to _____ early winter sunsets.',
+    options: ['used to', 'be used to', 'get used to'],
+    correctIndex: 2,
+    explanationPt: '"Get used to + substantivo/-ing" descreve o processo de se acostumar com algo novo.',
+    explanationEn: '"Get used to + noun/-ing" describes the process of adapting to something new.',
+  },
+  {
+    id: 'u6-g3',
+    unitId: 'unit-6',
+    category: 'grammar',
+    kind: 'multiple-choice',
+    topic: 'Be used to + -ing',
+    prompt: "Don't worry about the night shift — Daniel is already used to _____ late.",
+    options: ['work', 'working', 'to work'],
+    correctIndex: 1,
+    explanationPt: 'Em "be used to", o "to" é preposição, então o verbo vai no gerúndio: "used to working".',
+    explanationEn: 'In "be used to", "to" is a preposition, so it requires the gerund: "used to working".',
+  },
+  {
+    id: 'u6-g4',
+    unitId: 'unit-6',
+    category: 'grammar',
+    kind: 'multiple-choice',
+    topic: 'Past habits (used to)',
+    prompt: 'Before smartphones existed, commuters _____ paperback novels on the morning train.',
+    options: ['used to read', 'were used to read', 'used to reading'],
+    correctIndex: 0,
+    explanationPt: 'Para hábitos passados que não acontecem mais, usamos "used to + verbo na forma base".',
+    explanationEn: 'For past habits that no longer happen, use "used to + base verb".',
+  },
+  {
+    id: 'u6-v1',
+    unitId: 'unit-6',
+    category: 'vocabulary',
+    kind: 'multiple-choice',
+    topic: 'Sleep vocabulary',
+    prompt: 'I forgot to turn on my alarm last night and completely _____ for my 8 a.m. meeting.',
+    options: ['overslept', 'yawned', 'snored'],
+    correctIndex: 0,
+    explanationPt: '"Oversleep" (passado: overslept) significa dormir além da hora.',
+    explanationEn: '"Oversleep" (past: overslept) means to sleep later than you intended.',
+  },
+  {
+    id: 'u6-v2',
+    unitId: 'unit-6',
+    category: 'vocabulary',
+    kind: 'multiple-choice',
+    topic: 'Sleep vocabulary',
+    prompt: 'After the overnight flight from London to Vancouver, it took me three days to recover from _____.',
+    options: ['insomnia', 'jet lag', 'a nap'],
+    correctIndex: 1,
+    explanationPt: '"Jet lag" é o cansaço causado pela mudança rápida de fusos horários após voos longos.',
+    explanationEn: '"Jet lag" is the fatigue caused by crossing multiple time zones on a long flight.',
+  },
+  {
+    id: 'u6-v3',
+    unitId: 'unit-6',
+    category: 'vocabulary',
+    kind: 'multiple-choice',
+    topic: 'Sleep vocabulary',
+    prompt: 'A short twenty-minute _____ after lunch often restores focus better than another coffee.',
+    options: ['nightmare', 'nap', 'snore'],
+    correctIndex: 1,
+    explanationPt: '"Nap" significa cochilo curto durante o dia.',
+    explanationEn: 'A "nap" is a short sleep taken during the day.',
+  },
+
+  // =========================
+  // UNIT 7 — PAST MODALS, SPECULATION & VERBS OF THE SENSES (14 items)
+  // =========================
+  {
+    id: 'u7-g1',
+    unitId: 'unit-7',
+    category: 'grammar',
+    kind: 'multiple-choice',
+    topic: 'Past deduction (certainty)',
+    prompt: "Jordan's desk lamp is still warm and his coffee is untouched — he _____ left just minutes ago.",
+    options: ['must have', "can't have", 'should have'],
+    correctIndex: 0,
+    explanationPt: '"Must have + particípio" expressa forte dedução lógica sobre algo que quase certamente aconteceu.',
+    explanationEn: '"Must have + past participle" expresses strong logical certainty about a past event.',
+  },
+  {
+    id: 'u7-g2',
+    unitId: 'unit-7',
+    category: 'grammar',
+    kind: 'multiple-choice',
+    topic: 'Past deduction (impossibility)',
+    prompt: "She _____ written that letter in 1890; the watermark on the paper wasn't invented until 1912.",
+    options: ["mustn't have", "can't have", "mightn't have"],
+    correctIndex: 1,
+    explanationPt: 'Para dizer que algo no passado é logicamente impossível, usamos "can\'t have + particípio" (nunca "mustn\'t have").',
+    explanationEn: 'To express logical impossibility in the past, use "can\'t have + past participle" (not "mustn\'t have").',
+  },
+  {
+    id: 'u7-f1',
+    unitId: 'unit-7',
+    category: 'grammar',
+    kind: 'fill-blank',
+    topic: 'Past speculation (irregular V3)',
+    prompt: 'There is an urgent sticky note on his monitor — he might _____ (forget) to confirm his flight.',
+    placeholderPt: 'Digite "have + particípio"...',
+    placeholderEn: 'Type "have + past participle"...',
+    acceptedAnswers: ['have forgotten'],
+    displayAnswer: 'have forgotten',
+    explanationPt: 'Especulação no passado usa "might/may/could + have + V3". O particípio de "forget" é "forgotten".',
+    explanationEn: 'Past speculation uses "might/may/could + have + past participle". The V3 of "forget" is "forgotten".',
+  },
+  {
+    id: 'u7-f2',
+    unitId: 'unit-7',
+    category: 'grammar',
+    kind: 'fill-blank',
+    topic: 'Past regret (should have)',
+    prompt: 'We got soaked in the rain — we should _____ (bring) our umbrellas.',
+    placeholderPt: 'Digite "have + particípio"...',
+    placeholderEn: 'Type "have + past participle"...',
+    acceptedAnswers: ['have brought'],
+    displayAnswer: 'have brought',
+    explanationPt: '"Should have + V3" expressa arrependimento ou crítica sobre algo passado. O particípio de "bring" é "brought".',
+    explanationEn: '"Should have + V3" expresses past regret or advice. The V3 of "bring" is "brought".',
+  },
+  {
+    id: 'u7-g3',
+    unitId: 'unit-7',
+    category: 'grammar',
+    kind: 'multiple-choice',
+    topic: 'Present speculation (without be)',
+    prompt: 'That vintage leather satchel _____ belong to the museum curator — it has her initials on the clasp.',
+    options: ['might', 'might to', 'might have'],
+    correctIndex: 0,
+    explanationPt: 'Para especulação no presente, usamos modal + forma base sem "to": "might belong".',
+    explanationEn: 'For present speculation, use modal + bare infinitive: "might belong".',
+  },
+  {
+    id: 'u7-g4',
+    unitId: 'unit-7',
+    category: 'grammar',
+    kind: 'multiple-choice',
+    topic: 'Would rather',
+    prompt: "It's raining heavily tonight — I _____ stay home and read than drive across town.",
+    options: ['would rather', 'would prefer', 'had better to'],
+    correctIndex: 0,
+    explanationPt: '"Would rather + forma base ... than" expressa preferência direta ("would prefer" exige "to").',
+    explanationEn: '"Would rather + base verb ... than" expresses preference ("would prefer" requires "to").',
+  },
+  {
+    id: 'u7-g5',
+    unitId: 'unit-7',
+    category: 'grammar',
+    kind: 'multiple-choice',
+    topic: 'Verbs of the senses',
+    prompt: 'Listen to that violin recording — it _____ an early 1920s Harlem jazz hall.',
+    options: ['sounds', 'sounds like', 'sounds as'],
+    correctIndex: 1,
+    explanationPt: 'Antes de substantivo, verbos dos sentidos usam "like": "sounds like a jazz hall".',
+    explanationEn: 'Before a noun phrase, verbs of the senses take "like": "sounds like a jazz hall".',
+  },
+  {
+    id: 'u7-g6',
+    unitId: 'unit-7',
+    category: 'grammar',
+    kind: 'multiple-choice',
+    topic: 'Verbs of the senses + clause',
+    prompt: 'The sky over London looks _____ a heavy thunderstorm is about to roll in.',
+    options: ['as if', 'similar', 'that'],
+    correctIndex: 0,
+    explanationPt: 'Antes de uma oração completa (sujeito + verbo), usamos "look/feel/sound + as if" (ou "like" informal).',
+    explanationEn: 'Before a full clause (subject + verb), use "look/feel/sound + as if".',
+  },
+  {
+    id: 'u7-e1',
+    unitId: 'unit-7',
+    category: 'grammar',
+    kind: 'error-spot',
+    topic: 'Error spotting · Travel vs. trip',
+    prompt: 'Spot the issue: "He might have missed the reserved ticket for that travel on his screen."',
+    options: [
+      'Change "that travel" to "that trip"',
+      'Change "might have missed" to "might missed"',
+      'The sentence is already correct',
+    ],
+    correctIndex: 0,
+    explanationPt: '"Travel" é geralmente incontável (conceito geral); para uma viagem específica, use "trip" ou "journey".',
+    explanationEn: '"Travel" is usually uncountable for the general activity; use "trip" or "journey" for a specific journey.',
+  },
+  {
+    id: 'u7-v1',
+    unitId: 'unit-7',
+    category: 'vocabulary',
+    kind: 'multiple-choice',
+    topic: 'Verbs often confused',
+    prompt: 'Could you _____ me to return the history book to the library on Friday?',
+    options: ['remember', 'remind', 'notice'],
+    correctIndex: 1,
+    explanationPt: '"Remind someone to..." significa fazer outra pessoa lembrar; "remember" é lembrar por si mesmo.',
+    explanationEn: '"Remind someone" means to make someone else remember; "remember" is what you do yourself.',
+  },
+  {
+    id: 'u7-v2',
+    unitId: 'unit-7',
+    category: 'vocabulary',
+    kind: 'multiple-choice',
+    topic: 'Verbs often confused',
+    prompt: 'We spent an hour _____ whether the railway or the telegraph changed Canada more.',
+    options: ['discussing', 'arguing about', 'avoiding'],
+    correctIndex: 0,
+    explanationPt: '"Discuss" não leva "about" e significa debater um tema com calma; "argue" sugere briga ou discordância acalorada.',
+    explanationEn: '"Discuss" takes a direct object (no "about") and means to talk through a topic calmly.',
+  },
+  {
+    id: 'u7-p1',
+    unitId: 'unit-7',
+    category: 'pronunciation',
+    kind: 'multiple-choice',
+    topic: 'Silent letters',
+    prompt: 'Which word contains a SILENT consonant?',
+    options: ['wrist', 'chest', 'ankle'],
+    correctIndex: 0,
+    explanationPt: 'Em "wrist" (/rɪst/), a letra "w" é muda.',
+    explanationEn: 'In "wrist" (/rɪst/), the initial "w" is silent.',
+    speakText: 'wrist, chest, ankle',
+  },
+
+  // =========================
+  // UNIT 8 — REPORTING VERBS, PASSIVE, CAUSATIVE HAVE, CRIME & MEDIA (20 items)
   // =========================
   {
     id: 'u8-g1',
     unitId: 'unit-8',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Reporting verbs',
     prompt: 'The archivist would never encourage _____ fragile manuscripts without gloves.',
     options: ['handling', 'to handle', 'anyone to handle'],
@@ -91,6 +483,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-g2',
     unitId: 'unit-8',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Reporting verbs',
     prompt: 'The editor blamed the junior reporter _____ the quote before publication.',
     options: ['for misquoting', 'to misquote', 'of misquoting'],
@@ -102,6 +495,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-g3',
     unitId: 'unit-8',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Reporting verbs',
     prompt: 'I suggest _____ a short break before we review the final chapter.',
     options: ['to take', 'taking', 'you taking'],
@@ -113,6 +507,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-g4',
     unitId: 'unit-8',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Reporting verbs',
     prompt: 'We advised the visitors _____ out onto the cliff path after dark.',
     options: ['not going', 'to not go', 'not to go'],
@@ -124,6 +519,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-g5',
     unitId: 'unit-8',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Reporting verbs',
     prompt: 'The suspect has been accused _____ confidential files from the ministry.',
     options: ['for copying', 'of copying', 'to copy'],
@@ -132,9 +528,26 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     explanationEn: '"Accuse" takes the preposition "of" followed by a gerund (accused of copying).',
   },
   {
+    id: 'u8-e1',
+    unitId: 'unit-8',
+    category: 'grammar',
+    kind: 'error-spot',
+    topic: 'Error spotting · Reporting verbs',
+    prompt: 'Spot the issue: "My friends persuaded me for buying the hardcover edition."',
+    options: [
+      'Change "for buying" to "to buy"',
+      'Change "persuaded" to "suggested"',
+      'The sentence is already correct',
+    ],
+    correctIndex: 0,
+    explanationPt: '"Persuade" segue o padrão "persuade + alguém + to + verbo": persuaded me to buy.',
+    explanationEn: '"Persuade" follows the pattern "persuade + someone + to-infinitive": persuaded me to buy.',
+  },
+  {
     id: 'u8-g6',
     unitId: 'unit-8',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Passive reporting',
     prompt: 'It _____ that the missing diary was hidden inside a London bookshop.',
     options: ['is believing', 'is believed', 'believes'],
@@ -146,6 +559,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-g7',
     unitId: 'unit-8',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Passive perfect infinitive',
     prompt: 'The burglars are thought _____ through a skylight during the storm.',
     options: ['to have entered', 'to enter', 'that they entered'],
@@ -157,6 +571,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-g8',
     unitId: 'unit-8',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Passive gerund',
     prompt: 'Most readers cannot stand _____ waiting when a live broadcast breaks down.',
     options: ['to be kept', 'being kept', 'keeping'],
@@ -164,14 +579,25 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     explanationPt: '"Can\'t stand" pede -ing; na voz passiva fica "being + particípio" (being kept).',
     explanationEn: '"Cannot stand" takes a gerund; its passive form is "being + past participle" (being kept).',
   },
-
-  // =========================
-  // UNIT 8 — VOCABULARY
-  // =========================
+  {
+    id: 'u8-f1',
+    unitId: 'unit-8',
+    category: 'grammar',
+    kind: 'fill-blank',
+    topic: 'Causative have (8A)',
+    prompt: 'The library is going to _____ (have / the antique clock / repair) next week.',
+    placeholderPt: 'Digite "have + objeto + particípio"...',
+    placeholderEn: 'Type "have + object + past participle"...',
+    acceptedAnswers: ['have the antique clock repaired'],
+    displayAnswer: 'have the antique clock repaired',
+    explanationPt: 'Quando contratamos um profissional para fazer um serviço, usamos "have + objeto + particípio": have the antique clock repaired.',
+    explanationEn: 'When you arrange for a professional to do a job, use "have + object + past participle": have the antique clock repaired.',
+  },
   {
     id: 'u8-v1',
     unitId: 'unit-8',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Crime & law',
     prompt: 'After examining the evidence, the jury _____ the defendant and he walked free.',
     options: ['acquitted', 'sentenced', 'charged'],
@@ -183,6 +609,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-v2',
     unitId: 'unit-8',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Crime & law',
     prompt: 'The judge _____ the leader of the smuggling ring to six years in prison.',
     options: ['committed', 'sentenced', 'arrested'],
@@ -194,6 +621,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-v3',
     unitId: 'unit-8',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Crime & law',
     prompt: '_____ threaten to expose private secrets unless a victim pays them money.',
     options: ['Vandals', 'Blackmailers', 'Stalkers'],
@@ -205,6 +633,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-v4',
     unitId: 'unit-8',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'The media',
     prompt: 'Several paragraphs of the wartime report were _____ to protect military secrets.',
     options: ['censored', 'advertised', 'forecast'],
@@ -216,6 +645,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-v5',
     unitId: 'unit-8',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'The media',
     prompt: 'Clara is a _____ journalist, so she contributes essays to three different magazines.',
     options: ['biased', 'freelance', 'sensational'],
@@ -227,6 +657,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-v6',
     unitId: 'unit-8',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'The media',
     prompt: 'The historian complained that the tabloid headline was overly dramatic and _____.',
     options: ['accurate', 'objective', 'sensational'],
@@ -234,16 +665,13 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     explanationPt: '"Sensational" refere-se a linguagem exagerada feita para chocar ou atrair cliques.',
     explanationEn: '"Sensational" describes exaggerated language designed to shock rather than inform.',
   },
-
-  // =========================
-  // UNIT 8 — PRONUNCIATION
-  // =========================
   {
     id: 'u8-p1',
     unitId: 'unit-8',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Vowel sounds',
-    prompt: 'Which word has a DIFFERENT vowel sound in the underlined/stressed syllable?',
+    prompt: 'Which word has a DIFFERENT vowel sound in the stressed syllable?',
     options: ['smuggle', 'jury', 'punishment'],
     correctIndex: 1,
     explanationPt: '"Smuggle" e "punishment" têm som /ʌ/, enquanto "jury" tem som /ʊə/ ou /ʊ/.',
@@ -254,6 +682,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-p2',
     unitId: 'unit-8',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Vowel sounds',
     prompt: 'Which word has a DIFFERENT vowel sound?',
     options: ['number', 'business', 'mugger'],
@@ -266,6 +695,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-p3',
     unitId: 'unit-8',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Word stress',
     prompt: 'Which option shows the CORRECT stressed syllable in "investigate"?',
     options: ['IN-ves-ti-gate', 'in-VES-ti-gate', 'in-ves-ti-GATE'],
@@ -278,6 +708,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u8-p4',
     unitId: 'unit-8',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Word stress',
     prompt: 'Which option shows the CORRECT stressed syllable in "commentator"?',
     options: ['COM-men-ta-tor', 'com-MEN-ta-tor', 'com-men-TA-tor'],
@@ -288,12 +719,13 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
   },
 
   // =========================
-  // UNIT 9 — GRAMMAR
+  // UNIT 9 — CONTRAST, PURPOSE, UNCOUNTABLES & BUSINESS (20 items)
   // =========================
   {
     id: 'u9-g1',
     unitId: 'unit-9',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Clauses of purpose',
     prompt: 'The railway company built extra stations _____ serve growing prairie towns.',
     options: ['for', 'in order to', 'so that'],
@@ -305,6 +737,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-g2',
     unitId: 'unit-9',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Clauses of contrast',
     prompt: '_____ it being bitterly cold, the crowd gathered outside the station.',
     options: ['In spite of', 'Although', 'Even though'],
@@ -316,6 +749,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-g3',
     unitId: 'unit-9',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Clauses of purpose',
     prompt: 'She booked the morning train _____ she could reach Edinburgh before noon.',
     options: ['so as', 'so that', 'for'],
@@ -327,6 +761,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-g4',
     unitId: 'unit-9',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Clauses of contrast',
     prompt: '_____ that the harbour was foggy, the ferry departed right on schedule.',
     options: ['Despite the fact', 'Although', 'Even though'],
@@ -338,6 +773,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-g5',
     unitId: 'unit-9',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Negative purpose',
     prompt: 'He walked softly down the corridor _____ wake the sleeping children.',
     options: ['to not', 'so as not to', 'in order not'],
@@ -346,9 +782,42 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     explanationEn: 'For negative purpose, use "so as not to" or "in order not to" + base verb.',
   },
   {
+    id: 'u9-e1',
+    unitId: 'unit-9',
+    category: 'grammar',
+    kind: 'error-spot',
+    topic: 'Error spotting · Purpose',
+    prompt: 'Spot the issue: "I went to the corner market for buying fresh bread."',
+    options: [
+      'Change "for buying" to "to buy"',
+      'Change "went" to "have gone"',
+      'The sentence is already correct',
+    ],
+    correctIndex: 0,
+    explanationPt: 'Não usamos "for + -ing" para explicar por que uma pessoa fez uma ação — usamos "to + verbo" (to buy). ("For + -ing" serve para a função de objetos, como "a knife for cutting bread".)',
+    explanationEn: 'Do not use "for + -ing" to explain a person\'s purpose; use "to + verb" ("to buy"). ("For + -ing" describes the function of objects.)',
+  },
+  {
+    id: 'u9-e2',
+    unitId: 'unit-9',
+    category: 'grammar',
+    kind: 'error-spot',
+    topic: 'Error spotting · Contrast',
+    prompt: 'Spot the issue: "I enjoy history essays. My brother, although, prefers science fiction."',
+    options: [
+      'Change "although" to "however"',
+      'Change "prefers" to "is preferring"',
+      'The sentence is already correct',
+    ],
+    correctIndex: 0,
+    explanationPt: '"Although" não pode aparecer no meio da frase entre vírgulas — nesse papel usamos "however".',
+    explanationEn: '"Although" cannot sit mid-sentence between commas; use "however" instead.',
+  },
+  {
     id: 'u9-g6',
     unitId: 'unit-9',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Uncountable nouns',
     prompt: 'The museum was crowded, but our hotel accommodation _____ quiet and comfortable.',
     options: ['are', 'were', 'was'],
@@ -360,6 +829,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-g7',
     unitId: 'unit-9',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Uncountable nouns',
     prompt: 'There were two _____ left beside the platform bench after the train departed.',
     options: ['luggage', 'luggages', 'pieces of luggage'],
@@ -371,6 +841,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-g8',
     unitId: 'unit-9',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Plural & collective nouns',
     prompt: 'A member of staff _____ going to guide us through the archive shortly.',
     options: ['is', 'are', 'will'],
@@ -378,14 +849,11 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     explanationPt: 'O núcleo do sujeito é singular ("A member"), portanto usa-se "is going to".',
     explanationEn: 'The head noun "A member" is singular, so it takes "is going to".',
   },
-
-  // =========================
-  // UNIT 9 — VOCABULARY
-  // =========================
   {
     id: 'u9-v1',
     unitId: 'unit-9',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Advertising & business',
     prompt: 'Famous athletes are often paid to _____ sportswear brands in television ads.',
     options: ['campaign', 'endorse', 'import'],
@@ -397,6 +865,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-v2',
     unitId: 'unit-9',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Advertising & business',
     prompt: 'Regulators fined the firm for using vague labels that could _____ buyers.',
     options: ['mislead', 'retouch', 'expand'],
@@ -408,6 +877,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-v3',
     unitId: 'unit-9',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Business',
     prompt: 'The bookstore opened a new _____ in Bristol while keeping its head office in London.',
     options: ['chain', 'branch', 'deal'],
@@ -419,6 +889,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-v4',
     unitId: 'unit-9',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Word building',
     prompt: 'Wait a moment — I think the café _____ us; we ordered two teas, not three.',
     options: ['overcharged', 'underpaid', 'undercharged'],
@@ -430,6 +901,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-v5',
     unitId: 'unit-9',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Word building',
     prompt: 'Several _____ students working on their doctorates teach history seminars.',
     options: ['undergraduate', 'postgraduate', 'ex-graduate'],
@@ -441,6 +913,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-v6',
     unitId: 'unit-9',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Word building',
     prompt: 'Bring a _____ coat if you walk along the Thames in November.',
     options: ['waterproof', 'waterless', 'anti-water'],
@@ -448,19 +921,16 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     explanationPt: 'O sufixo "-proof" indica proteção contra algo: "waterproof" = impermeável.',
     explanationEn: 'The suffix "-proof" means resistant to something: "waterproof" keeps rain out.',
   },
-
-  // =========================
-  // UNIT 9 — PRONUNCIATION
-  // =========================
   {
     id: 'u9-p1',
     unitId: 'unit-9',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Vowel sounds',
     prompt: 'Which word has a DIFFERENT vowel sound in the first syllable?',
-    options: ['produce (verb/noun: /ˈprɒd.juːs/)', 'money', 'company'],
+    options: ['produce (noun: /ˈprɒd.juːs/)', 'money', 'company'],
     correctIndex: 0,
-    explanationPt: '"Money" e "company" têm /ʌ/, enquanto "produce" usa /ɒ/ ou /əʊ/.',
+    explanationPt: '"Money" e "company" têm /ʌ/, enquanto "produce" usa /ɒ/.',
     explanationEn: '"Money" and "company" share the /ʌ/ sound, while "produce" has a different vowel.',
     speakText: 'produce, money, company',
   },
@@ -468,6 +938,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-p2',
     unitId: 'unit-9',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Vowel sounds',
     prompt: 'Which word has a DIFFERENT vowel sound?',
     options: ['logo', 'commercial', 'owner'],
@@ -480,6 +951,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-p3',
     unitId: 'unit-9',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Word stress',
     prompt: 'Which option shows the CORRECT stressed syllable in "redundant"?',
     options: ['RE-dun-dant', 're-DUN-dant', 're-dun-DANT'],
@@ -492,6 +964,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u9-p4',
     unitId: 'unit-9',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Word stress',
     prompt: 'Which option shows the CORRECT stressed syllable in "multinational"?',
     options: ['MUL-ti-na-tion-al', 'mul-ti-NA-tion-al', 'mul-ti-na-tion-AL'],
@@ -502,12 +975,13 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
   },
 
   // =========================
-  // UNIT 10 — GRAMMAR
+  // UNIT 10 — QUANTIFIERS, ARTICLES, SCIENCE & WORD PAIRS (18 items)
   // =========================
   {
     id: 'u10-g1',
     unitId: 'unit-10',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Quantifiers',
     prompt: '_____ interested in attending the lecture tonight, so you may have our passes.',
     options: ['None of us are', 'None is', 'No-one of us is'],
@@ -519,6 +993,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-g2',
     unitId: 'unit-10',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Quantifiers',
     prompt: 'Arthur _____ paints nor plays music, yet he reads history every evening.',
     options: ['either', 'neither', 'both'],
@@ -530,17 +1005,19 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-g3',
     unitId: 'unit-10',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Quantifiers',
     prompt: '_____ in the reading group enjoyed the chapter on the Harlem Renaissance.',
     options: ['All', 'Everybody', 'All the people'],
     correctIndex: 1,
-    explanationPt: 'Com verbo no singular ("enjoyed" em referência coletiva simples), "Everybody in..." é a forma natural; "All" sozinho não substitui "Everybody".',
+    explanationPt: '"Everybody in the reading group" é a forma natural; "All" sozinho não substitui "Everybody".',
     explanationEn: '"Everybody in the reading group" is the natural choice; "All" cannot stand alone here for people.',
   },
   {
     id: 'u10-g4',
     unitId: 'unit-10',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Quantifiers',
     prompt: '— Is there any tea left in the pot? — No, there _____.',
     options: ['is no', "isn't any", "isn't none"],
@@ -552,6 +1029,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-g5',
     unitId: 'unit-10',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Articles (Geography)',
     prompt: '_____ Rockies stretch across western Canada and the United States.',
     options: ['The', 'Some', '(–)'],
@@ -563,6 +1041,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-g6',
     unitId: 'unit-10',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Articles (Institutions)',
     prompt: 'The journalist was sent to _____ for refusing to reveal his source.',
     options: ['a prison', 'the prison', 'prison'],
@@ -574,6 +1053,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-g7',
     unitId: 'unit-10',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Articles (Rivers & Streets)',
     prompt: 'We walked down _____ Baker Street before taking a boat along _____ River Thames.',
     options: ['the / (–)', '(–) / the', 'a / the'],
@@ -585,6 +1065,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-g8',
     unitId: 'unit-10',
     category: 'grammar',
+    kind: 'multiple-choice',
     topic: 'Articles (General concepts)',
     prompt: '_____ is one of the easiest everyday materials to recycle.',
     options: ['Paper', 'The paper', 'A paper'],
@@ -592,14 +1073,11 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     explanationPt: 'Substantivos incontáveis no sentido geral não levam artigo ("Paper", "Politics").',
     explanationEn: 'Uncountable nouns used in a general sense take zero article ("Paper").',
   },
-
-  // =========================
-  // UNIT 10 — VOCABULARY
-  // =========================
   {
     id: 'u10-v1',
     unitId: 'unit-10',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Science',
     prompt: 'Finding a naturally occurring element for the first time is called a _____.',
     options: ['invention', 'research', 'discovery'],
@@ -611,6 +1089,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-v2',
     unitId: 'unit-10',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Science & medicine',
     prompt: 'Before a new medicine is approved, it must pass strict _____ with volunteers.',
     options: ['clinical trials', 'clinical experiments', 'pharmaceutical tests'],
@@ -622,6 +1101,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-v3',
     unitId: 'unit-10',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Science & medicine',
     prompt: 'Doctors always warn patients about possible _____ before prescribing a drug.',
     options: ['guinea pigs', 'side effects', 'transfusions'],
@@ -633,6 +1113,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-v4',
     unitId: 'unit-10',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Word pairs',
     prompt: 'I come to this quiet library whenever I need some _____.',
     options: ['peace and quiet', 'quiet and peace', 'quiet or peace'],
@@ -644,6 +1125,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-v5',
     unitId: 'unit-10',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Word pairs',
     prompt: 'Every long friendship has its _____, but patience keeps it strong.',
     options: ['lows and highs', 'ups and downs', 'bits and ends'],
@@ -655,6 +1137,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-v6',
     unitId: 'unit-10',
     category: 'vocabulary',
+    kind: 'multiple-choice',
     topic: 'Word pairs',
     prompt: 'After the storm passed, the hikers returned to the cabin _____.',
     options: ['safe and sound', 'sound and safe', 'safe and well'],
@@ -662,14 +1145,11 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     explanationPt: '"Safe and sound" é a expressão fixa para "são e salvo".',
     explanationEn: '"Safe and sound" is the fixed phrase meaning unharmed after danger.',
   },
-
-  // =========================
-  // UNIT 10 — PRONUNCIATION
-  // =========================
   {
     id: 'u10-p1',
     unitId: 'unit-10',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Vowel sounds',
     prompt: 'Which word has a DIFFERENT first vowel sound?',
     options: ['genes', 'genetics', 'geneticist'],
@@ -682,8 +1162,9 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-p2',
     unitId: 'unit-10',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Consonant sounds',
-    prompt: 'Which word has a DIFFERENT consonant sound in the highlighted middle syllable?',
+    prompt: 'Which word has a DIFFERENT consonant sound in the middle syllable?',
     options: ['transfusion', 'explosion', 'poisoning'],
     correctIndex: 2,
     explanationPt: '"Transfusion" e "explosion" usam /ʒ/, enquanto "poisoning" usa /z/.',
@@ -694,6 +1175,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-p3',
     unitId: 'unit-10',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Word stress',
     prompt: 'Which option shows the CORRECT stressed syllable in "biologist"?',
     options: ['BI-o-lo-gist', 'bi-OL-o-gist', 'bi-o-LO-gist'],
@@ -706,6 +1188,7 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     id: 'u10-p4',
     unitId: 'unit-10',
     category: 'pronunciation',
+    kind: 'multiple-choice',
     topic: 'Word stress',
     prompt: 'Which option shows the CORRECT stressed syllable in "pharmaceutical"?',
     options: ['PHAR-ma-ceu-ti-cal', 'phar-ma-CEU-ti-cal', 'phar-ma-ceu-TI-cal'],
@@ -713,5 +1196,131 @@ export const EXERCISE_ITEMS: ExerciseItem[] = [
     explanationPt: 'A sílaba tônica é CEU: phar-ma-CEU-ti-cal (/ˌfɑː.məˈsjuː.tɪ.kəl/).',
     explanationEn: 'Primary stress falls on the third syllable: phar-ma-CEU-ti-cal.',
     speakText: 'pharmaceutical',
+  },
+
+  // =========================
+  // UNIT PITCH — WORKPLACE PITCHING & DIPLOMATIC ARGUMENTS (8 items)
+  // =========================
+  {
+    id: 'up-c1',
+    unitId: 'unit-pitch',
+    category: 'communication',
+    kind: 'multiple-choice',
+    topic: 'Opening a pitch (Pain point)',
+    prompt: 'Which opening best introduces a workplace bottleneck before proposing a solution?',
+    options: [
+      "We've reached a point where manual code reviews are slowing down releases.",
+      'Our team is terrible at reviewing code and we must fix it immediately!',
+      'I want to buy a new tool today because everyone else uses it.',
+    ],
+    correctIndex: 0,
+    explanationPt: '"We\'ve reached a point where..." descreve o problema com calma e objetividade, sem atacar a equipe.',
+    explanationEn: '"We\'ve reached a point where..." frames the bottleneck objectively without sounding confrontational.',
+  },
+  {
+    id: 'up-c2',
+    unitId: 'unit-pitch',
+    category: 'communication',
+    kind: 'multiple-choice',
+    topic: 'Addressing downsides',
+    prompt: 'Which phrase best acknowledges potential costs or risks before presenting a mitigation?',
+    options: [
+      'I know people always complain about change, so ignore the cost.',
+      "I'm mindful of the fact that setup takes time, but a two-week pilot keeps risk low.",
+      'There are zero downsides to my idea.',
+    ],
+    correctIndex: 1,
+    explanationPt: '"I\'m mindful of the fact that..." mostra maturidade estratégica e antecipa objeções com diplomacia.',
+    explanationEn: '"I\'m mindful of the fact that..." shows balanced judgment and anticipates objections diplomatically.',
+  },
+  {
+    id: 'up-c3',
+    unitId: 'unit-pitch',
+    category: 'communication',
+    kind: 'multiple-choice',
+    topic: 'Soft call to action',
+    prompt: 'Which closing invites collaboration instead of imposing a deadline?',
+    options: [
+      'Approve this budget by Friday morning.',
+      'How do you feel about testing this workflow on our next sprint?',
+      'You have to agree with this proposal right now.',
+    ],
+    correctIndex: 1,
+    explanationPt: '"How do you feel about + -ing?" abre espaço para diálogo e reduz resistência.',
+    explanationEn: '"How do you feel about + -ing?" invites collaboration and lowers resistance.',
+  },
+  {
+    id: 'up-c4',
+    unitId: 'unit-pitch',
+    category: 'communication',
+    kind: 'multiple-choice',
+    topic: 'Framing value',
+    prompt: 'Which sentence clearly links a proposal to a measurable benefit?',
+    options: [
+      'The primary value of this change is that leads receive a reply in 3 minutes instead of 2 hours.',
+      'The benefit will be making everything better somehow.',
+      'This change is good because I like automation.',
+    ],
+    correctIndex: 0,
+    explanationPt: '"The primary value of this change is that..." conecta a ideia a um resultado concreto e mensurável.',
+    explanationEn: '"The primary value of this change is that..." ties the proposal to a concrete, measurable outcome.',
+  },
+  {
+    id: 'up-f1',
+    unitId: 'unit-pitch',
+    category: 'communication',
+    kind: 'fill-blank',
+    topic: 'Pitch phrasing',
+    prompt: "I'd like to put _____ a suggestion regarding how we onboard new engineers.",
+    placeholderPt: 'Digite a partícula (1 palavra)...',
+    placeholderEn: 'Type the missing particle (1 word)...',
+    acceptedAnswers: ['forward'],
+    displayAnswer: 'forward',
+    explanationPt: '"Put forward a suggestion" é uma expressão profissional clássica em inglês para apresentar uma proposta.',
+    explanationEn: '"Put forward a suggestion" is a polished workplace phrasal verb for proposing an idea.',
+  },
+  {
+    id: 'up-e1',
+    unitId: 'unit-pitch',
+    category: 'communication',
+    kind: 'error-spot',
+    topic: 'Error spotting · Pitch grammar',
+    prompt: 'Spot the issue: "The benefit will be help saving five hours every week."',
+    options: [
+      'Change "help saving" to "saving" (or "helping to save")',
+      'Change "every week" to "all weeks"',
+      'The sentence is already correct',
+    ],
+    correctIndex: 0,
+    explanationPt: 'Após "The benefit will be...", use gerúndio diretamente ("saving five hours") ou "helping to save".',
+    explanationEn: 'After "The benefit will be...", use a gerund ("saving five hours") or "helping to save".',
+  },
+  {
+    id: 'up-c5',
+    unitId: 'unit-pitch',
+    category: 'communication',
+    kind: 'multiple-choice',
+    topic: 'Balanced evaluation',
+    prompt: 'When comparing two candidates for a festival headliner, which connector introduces a balanced contrast?',
+    options: ['While Artist A draws larger crowds, Artist B offers stronger live vocals.', 'Because Artist A draws crowds, therefore Artist B.', 'Although Artist A, but Artist B.'],
+    correctIndex: 0,
+    explanationPt: '"While [A], [B]" apresenta uma comparação elegante e equilibrada sem repetir "although ... but".',
+    explanationEn: '"While [A], [B]" expresses a balanced contrast cleanly (never combine "although" and "but").',
+  },
+  {
+    id: 'up-c6',
+    unitId: 'unit-pitch',
+    category: 'communication',
+    kind: 'multiple-choice',
+    topic: 'Diplomatic critique',
+    prompt: 'Which critique of a pitch is both specific and constructive?',
+    options: [
+      'This pitch is bad and makes no sense.',
+      'The proposal explains the benefit well, though it skips the setup cost and timeline.',
+      'Nobody will ever approve this.',
+    ],
+    correctIndex: 1,
+    explanationPt: 'Começar pelo ponto forte e usar "though" para apontar a lacuna específica torna a crítica clara e profissional.',
+    explanationEn: 'Acknowledging a strength before introducing a specific gap with "though" keeps critique constructive.',
   },
 ];

@@ -148,13 +148,15 @@ export function getStoryProgress(storyId: string): number {
   }
 }
 
-export function getExerciseAnswers(): Record<string, number> {
+export type ExerciseAnswerValue = number | string;
+
+export function getExerciseAnswers(): Record<string, ExerciseAnswerValue> {
   try {
     const raw = safeGetItem(STORAGE_KEYS.EXERCISES);
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
     if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-      return parsed as Record<string, number>;
+      return parsed as Record<string, ExerciseAnswerValue>;
     }
     return {};
   } catch {
@@ -162,16 +164,19 @@ export function getExerciseAnswers(): Record<string, number> {
   }
 }
 
-export function saveExerciseAnswer(exerciseId: string, optionIndex: number): Record<string, number> {
+export function saveExerciseAnswer(
+  exerciseId: string,
+  answer: ExerciseAnswerValue,
+): Record<string, ExerciseAnswerValue> {
   const current = getExerciseAnswers();
-  const next = { ...current, [exerciseId]: optionIndex };
+  const next = { ...current, [exerciseId]: answer };
   safeSetItem(STORAGE_KEYS.EXERCISES, JSON.stringify(next));
   return next;
 }
 
-export function resetExerciseAnswers(exerciseIds: string[]): Record<string, number> {
+export function resetExerciseAnswers(exerciseIds: string[]): Record<string, ExerciseAnswerValue> {
   const current = getExerciseAnswers();
-  const next: Record<string, number> = {};
+  const next: Record<string, ExerciseAnswerValue> = {};
   const removeSet = new Set(exerciseIds);
   for (const [key, val] of Object.entries(current)) {
     if (!removeSet.has(key)) {
