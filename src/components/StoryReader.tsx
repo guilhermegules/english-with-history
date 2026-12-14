@@ -83,6 +83,7 @@ export interface StoryReaderProps {
   accent: 'en-CA' | 'en-US' | 'en-GB';
   audioUrl: string;
   timestampsUrl: string;
+  coverImage: string;
   svgIllustration: string;
   segments: StorySegment[];
   vocabulary: VocabEntry[];
@@ -128,7 +129,7 @@ export default function StoryReader(props: StoryReaderProps) {
     accent,
     audioUrl,
     timestampsUrl,
-    svgIllustration,
+    coverImage,
     vocabulary,
     quiz,
     references,
@@ -591,24 +592,31 @@ export default function StoryReader(props: StoryReaderProps) {
 
       {/* Editorial Story Header */}
       <article className="mx-auto max-w-reading px-5 pt-12">
-        <header className="mb-10 text-center">
-          <div
-            className="mx-auto mb-6 max-w-[300px] text-paper-ink/80"
-            dangerouslySetInnerHTML={{ __html: svgIllustration }}
-          />
-          <div className="mb-3 flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-paper-muted">
-            <span>{era}</span>
-            <span>·</span>
-            <span>CEFR {cefr}</span>
-            <span>·</span>
-            <span>
-              {readingTime} {isPt ? 'min de leitura' : 'min read'}
-            </span>
+        <header className="mb-12 text-center">
+          <figure className="mx-auto mb-8 max-w-[540px] overflow-hidden rounded-2xl border border-paper-border bg-[#FAF9F6] p-2.5 shadow-sm">
+            <img
+              src={coverImage}
+              alt={title}
+              className="aspect-[3/2] w-full rounded-xl object-cover"
+            />
+          </figure>
+          <div className="mx-auto max-w-[58ch] rounded-xl bg-paper-bg px-2 pt-1">
+            <div className="mb-3 flex flex-wrap items-center justify-center gap-2 text-xs font-medium uppercase tracking-widest text-paper-muted">
+              <span>{era}</span>
+              <span aria-hidden="true">·</span>
+              <span>CEFR {cefr}</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {readingTime} {isPt ? 'min de leitura' : 'min read'}
+              </span>
+            </div>
+            <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-paper-ink sm:text-4xl">
+              {title}
+            </h1>
+            <p className="mt-3 font-serif text-lg italic leading-relaxed text-paper-muted">
+              {subtitle}
+            </p>
           </div>
-          <h1 className="font-serif text-3xl font-medium tracking-tight text-paper-ink sm:text-4xl">
-            {title}
-          </h1>
-          <p className="mt-3 font-serif text-lg italic text-paper-muted">{subtitle}</p>
         </header>
 
         {/* Synchronized Reading Body */}

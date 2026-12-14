@@ -47,6 +47,7 @@ interface StoryFrontmatter {
   accent: 'en-CA' | 'en-US' | 'en-GB';
   audioUrl: string;
   timestampsUrl: string;
+  coverImage: string;
   svgIllustration: string;
   segments: Segment[];
   vocabulary: VocabularyItem[];
@@ -144,6 +145,13 @@ describe('Quiet Reading Room seed stories schema & editorial invariants', () => 
       expect(data.svgIllustration).toContain('</svg>');
       expect(data.svgIllustration).toContain('currentColor');
       expect(data.svgIllustration).not.toMatch(/[\r\n]/);
+    });
+
+    it('has a custom watercolor coverImage asset on disk', () => {
+      expect(typeof data.coverImage).toBe('string');
+      expect(data.coverImage.startsWith('/images/stories/')).toBe(true);
+      const diskPath = path.join(process.cwd(), 'public', data.coverImage.replace(/^\//, ''));
+      expect(fs.existsSync(diskPath), `Missing coverImage asset: ${diskPath}`).toBe(true);
     });
 
     it('has non-empty bilingual segments with strictly monotonic timestamps', () => {
