@@ -2,31 +2,67 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import StoryReader from '../../../../components/StoryReader';
+import { getStoryPath } from '../../../../lib/i18n';
+import {
+  getNextRecommendedStory,
+  parseStorySlug,
+  type StorySummary,
+} from '../../../../lib/storyUtils';
 
 export async function getStaticPaths() {
   const stories = await getCollection('stories');
+  const summaries: StorySummary[] = stories.map((s) => {
+    const parsed = parseStorySlug(s.slug);
+    return {
+      id: s.slug,
+      countryDir: parsed.countryDir,
+      slug: parsed.slug,
+      title: s.data.title,
+      subtitle: s.data.subtitle,
+      country: s.data.country,
+      tier: s.data.tier,
+      cefr: s.data.cefr,
+      era: s.data.era,
+      readingTime: s.data.readingTime,
+      accent: s.data.accent,
+      svgIllustration: s.data.svgIllustration,
+    };
+  });
+
   return stories.map((story) => {
-    const [country, slug] = story.slug.split('/');
+    const { countryDir: country, slug } = parseStorySlug(story.slug);
+    const recommended = getNextRecommendedStory(summaries, story.slug);
+    const nextStory = recommended
+      ? {
+          href: getStoryPath('pt-br', recommended.countryDir, recommended.slug),
+          title: recommended.title,
+          country: recommended.country,
+          cefr: recommended.cefr,
+          era: recommended.era,
+        }
+      : null;
+
     return {
       params: { country, slug },
-      props: { story, country, slug },
+      props: { story, country, slug, nextStory },
     };
   });
 }
 
-const { story, country, slug } = Astro.props;
+const { story, country, slug, nextStory } = Astro.props;
 ---
 
 <BaseLayout
   title={story.data.title}
   locale="pt-br"
-  alternatePath={`/en/stories/${country}/${slug}`}
+  alternatePath={getStoryPath('en', country, slug)}
 >
   <StoryReader
     client:load
     locale="pt-br"
     storyId={story.slug}
     slug={slug}
+    nextStory={nextStory}
     {...story.data}
   />
 </BaseLayout>
