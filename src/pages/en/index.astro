@@ -1,0 +1,196 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CivicVocabCards from '../../components/CivicVocabCards';
+import StoryCatalog from '../../components/StoryCatalog';
+import { parseStorySlug, type StorySummary } from '../../lib/storyUtils';
+
+const rawStories = await getCollection('stories');
+const stories: StorySummary[] = rawStories.map((story) => {
+  const { countryDir, slug } = parseStorySlug(story.slug);
+  return {
+    id: `${countryDir}/${slug}`,
+    countryDir,
+    slug,
+    title: story.data.title,
+    subtitle: story.data.subtitle,
+    country: story.data.country,
+    tier: story.data.tier,
+    cefr: story.data.cefr,
+    era: story.data.era,
+    readingTime: story.data.readingTime,
+    accent: story.data.accent,
+    coverImage: story.data.coverImage,
+    svgIllustration: story.data.svgIllustration,
+  };
+});
+---
+
+<BaseLayout title="Quiet Reading Room" locale="en" alternatePath="/pt-br/">
+  <!-- Editorial Hero / Owl Theme Header -->
+  <section class="mx-auto max-w-5xl px-5 pt-14 pb-12">
+    <div class="grid items-center gap-10 md:grid-cols-[1.25fr_0.75fr]">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-paper-muted">
+          Quiet Reading Room · EN-CA · EN-US · EN-UK
+        </p>
+        <h1 class="mt-4 font-serif text-4xl font-medium leading-tight text-paper-ink sm:text-5xl">
+          Learn English by reading graded historical stories from Canada, the USA, and the UK.
+        </h1>
+        <p class="mt-5 font-serif text-lg leading-relaxed text-paper-muted">
+          No loud gamification, no countdown timers, no streak anxiety. Absorb grammar, historical vocabulary, and regional accents through calm editorial reading and sentence-synced audio.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="/en/foundations"
+            class="inline-flex items-center rounded-md border border-paper-ink bg-paper-ink px-5 py-2.5 text-sm font-medium text-paper-bg transition hover:opacity-90"
+          >
+            Start with the Foundations →
+          </a>
+          <a
+            href="#stories"
+            class="inline-flex items-center rounded-md border border-paper-border bg-paper-surface px-5 py-2.5 text-sm font-medium text-paper-ink transition hover:border-paper-ink/40"
+          >
+            Browse Stories
+          </a>
+        </div>
+      </div>
+
+      <figure class="mx-auto w-full max-w-[300px]">
+        <div class="overflow-hidden rounded-2xl border border-paper-border bg-[#FAF9F6] p-3 shadow-sm">
+          <img
+            src="/images/owl-mascot.jpg"
+            alt="Watercolor illustration of an owl perched on an oak branch"
+            class="w-full rounded-xl object-cover"
+          />
+        </div>
+        <figcaption class="mt-2.5 text-center font-serif text-xs italic text-paper-muted">
+          The quiet companion of our reading room.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Why the Owl Section -->
+  <section class="border-y border-paper-border bg-paper-surface/50 py-14">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-paper-muted">
+        Our Mascot
+      </p>
+      <h2 class="mt-2 font-serif text-3xl font-medium text-paper-ink">
+        Why is the owl the ideal mascot for quiet learning?
+      </h2>
+      <p class="mt-3 max-w-reading font-serif text-base leading-relaxed text-paper-muted">
+        Most language apps rely on noise, urgency, and constant alerts. We chose the owl for the exact opposite reason: it embodies the calm, unhurried attention that actually makes a new language stick.
+      </p>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-3">
+        <div class="rounded-xl border border-paper-border bg-paper-bg p-5">
+          <h3 class="font-serif text-lg font-medium text-paper-ink">Silent flight, deep focus</h3>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">
+            An owl's feathers soften every wingbeat into silence. Reading without pop-ups or streak pressure frees your mind to absorb real English naturally.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-paper-border bg-paper-bg p-5">
+          <h3 class="font-serif text-lg font-medium text-paper-ink">Patient listening</h3>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">
+            Owls observe and listen carefully before they move. Following synchronized audio sentence by sentence trains your ear for rhythm, accent, and nuance.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-paper-border bg-paper-bg p-5">
+          <h3 class="font-serif text-lg font-medium text-paper-ink">At home across all three lands</h3>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">
+            From Canada's boreal woods to the oak forests of the United States and Britain, the owl shares the very landscapes of the stories you will read here.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Pillar Reading Path -->
+  <section class="mx-auto max-w-5xl px-5 py-16">
+    <div class="max-w-reading">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-paper-muted">
+        Your Reading Path
+      </p>
+      <h2 class="mt-2 font-serif text-3xl font-medium text-paper-ink">
+        Three pillars for calm, natural comprehension
+      </h2>
+    </div>
+
+    <!-- Pillar 1 -->
+    <div class="mt-10 rounded-2xl border border-paper-border bg-paper-surface/40 p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
+            Pillar 1 · Foundations & Varieties (EN-CA / EN-US / EN-UK)
+          </span>
+          <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
+            Narrative tenses, phrasal verbs, and regional differences
+          </h3>
+          <p class="mt-2 max-w-reading text-sm leading-relaxed text-paper-muted">
+            Review Past Simple, Past Continuous, and Past Perfect in historical storytelling, alongside spelling and vocabulary contrasts like <em>colour/color</em>, <em>lift/elevator</em>, and <em>loonie/buck/quid</em> — paired with authoritative grammar references.
+          </p>
+        </div>
+        <a
+          href="/en/foundations"
+          class="inline-flex shrink-0 items-center rounded-md border border-paper-border bg-paper-bg px-4 py-2 text-xs font-medium text-paper-ink transition hover:border-paper-ink/40"
+        >
+          Open Foundations Guide →
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-lg border border-paper-border bg-paper-bg p-4">
+          <p class="text-xs font-semibold uppercase tracking-wide text-paper-muted">Narrative Tenses</p>
+          <p class="mt-1 font-serif text-base text-paper-ink">Past Simple · Continuous · Perfect</p>
+          <p class="mt-1 text-xs text-paper-muted">The grammatical backbone of English historical narratives.</p>
+        </div>
+        <div class="rounded-lg border border-paper-border bg-paper-bg p-4">
+          <p class="text-xs font-semibold uppercase tracking-wide text-paper-muted">Phrasal Verbs</p>
+          <p class="mt-1 font-serif text-base text-paper-ink">set out · break out · pass down</p>
+          <p class="mt-1 text-xs text-paper-muted">High-frequency verbs that recur across history and memoir.</p>
+        </div>
+        <div class="rounded-lg border border-paper-border bg-paper-bg p-4">
+          <p class="text-xs font-semibold uppercase tracking-wide text-paper-muted">EN-CA · EN-US · EN-UK</p>
+          <p class="mt-1 font-serif text-base text-paper-ink">loonie · buck · quid</p>
+          <p class="mt-1 text-xs text-paper-muted">Spelling and everyday terms compared with audio.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pillar 2 -->
+    <div class="mt-12">
+      <div class="mb-6">
+        <span class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
+          Pillar 2 · Historical & Civic Vocabulary (Words in Context)
+        </span>
+        <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
+          Meet essential civic terms before you start reading
+        </h3>
+        <p class="mt-1 max-w-reading text-sm text-paper-muted">
+          Listen to pronunciation, read contextual examples, and bookmark terms straight to your personal vocabulary bank.
+        </p>
+      </div>
+      <CivicVocabCards client:load locale="en" compact={true} />
+    </div>
+
+    <!-- Pillar 3 -->
+    <div id="stories" class="mt-16 scroll-mt-10">
+      <div class="mb-6">
+        <span class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
+          Pillar 3 · Graded Stories (History & Folklore)
+        </span>
+        <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
+          Choose a country, pick a tier, and read at your own pace
+        </h3>
+        <p class="mt-1 max-w-reading text-sm text-paper-muted">
+          Six pilot stories across Canada, the USA, and the UK — complete with on-demand interlinear translations, vocabulary notes, and historical & grammar references.
+        </p>
+      </div>
+      <StoryCatalog client:load locale="en" stories={stories} />
+    </div>
+  </section>
+</BaseLayout>

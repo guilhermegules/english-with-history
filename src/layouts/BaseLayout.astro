@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle';
+import {
+  getFoundationsPath,
+  getVocabularyPath,
+  NAV_LABELS,
+  type Locale,
+} from '../lib/i18n';
+
+interface Props {
+  title: string;
+  locale: Locale;
+  alternatePath: string;
+}
+
+const { title, locale, alternatePath } = Astro.props;
+const labels = NAV_LABELS[locale];
+const isPt = locale === 'pt-br';
+---
+
+<!doctype html>
+<html lang={isPt ? 'pt-BR' : 'en'} data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — Quiet Reading Room</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('qrr_theme');
+        if (t === 'paper' || t === 'sepia' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-paper-bg text-paper-ink">
+    <header class="border-b border-paper-border">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+        <a
+          href={`/${locale}/`}
+          class="flex items-center gap-2.5 font-serif text-lg font-medium tracking-tight text-paper-ink"
+        >
+          <img
+            src="/favicon.png"
+            alt=""
+            width="28"
+            height="28"
+            class="h-7 w-7 object-contain"
+          />
+          <span>{labels.brand}</span>
+        </a>
+
+        <nav class="flex flex-wrap items-center gap-4 text-sm text-paper-muted sm:gap-5">
+          <a href={getFoundationsPath(locale)} class="transition hover:text-paper-ink">
+            {labels.foundations}
+          </a>
+          <a href={`/${locale}/#stories`} class="transition hover:text-paper-ink">
+            {labels.stories}
+          </a>
+          <a href={getVocabularyPath(locale)} class="transition hover:text-paper-ink">
+            {labels.vocabulary}
+          </a>
+          <ThemeToggle client:load />
+          <a
+            href={alternatePath}
+            class="rounded border border-paper-border px-2 py-1 text-xs font-medium uppercase tracking-wide transition hover:border-paper-ink/40 hover:text-paper-ink"
+          >
+            {labels.switchLocale}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-20 border-t border-paper-border py-8">
+      <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-5 text-xs text-paper-muted sm:flex-row">
+        <div class="flex items-center gap-2">
+          <img src="/favicon.png" alt="" width="18" height="18" class="h-4 w-4 object-contain opacity-80" />
+          <span>{labels.footerNote}</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href={getFoundationsPath(locale)} class="hover:text-paper-ink">{labels.foundations}</a>
+          <a href={getVocabularyPath(locale)} class="hover:text-paper-ink">{labels.vocabulary}</a>
+          <a href={alternatePath} class="hover:text-paper-ink">{labels.switchLocale}</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
