@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const stories = await getCollection('stories');
+---
+
+<BaseLayout title="Sala de Leitura Tranquila" locale="pt-br" alternatePath="/en/">
+  <section class="mx-auto max-w-reading px-5 py-16">
+    <p class="text-xs uppercase tracking-[0.2em] text-paper-muted">
+      Protótipo · Stage 1 Spike
+    </p>
+    <h1 class="mt-4 font-serif text-4xl font-medium leading-tight text-paper-ink sm:text-5xl">
+      Aprenda inglês lendo histórias reais do Canadá, dos Estados Unidos e do Reino Unido.
+    </h1>
+    <p class="mt-5 font-serif text-lg leading-relaxed text-paper-muted">
+      Sem gamificação barulhenta. Apenas leitura graduada, áudio sincronizado por frase e notas de vocabulário discretas — no ritmo de uma sala de leitura tranquila.
+    </p>
+
+    <div class="mt-12 border-t border-paper-border pt-8">
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
+        História Piloto do Protótipo
+      </h2>
+      <div class="mt-4 space-y-4">
+        {stories.map((story) => {
+          const [countryDir, slug] = story.slug.split('/');
+          return (
+            <a
+              href={`/pt-br/stories/${countryDir}/${slug}`}
+              class="block rounded-xl border border-paper-border bg-paper-surface/60 p-6 transition hover:border-paper-ink/40"
+            >
+              <div class="flex items-center gap-2 text-xs text-paper-muted">
+                <span class="font-semibold text-country-ca">{story.data.country}</span>
+                <span>·</span>
+                <span>{story.data.cefr}</span>
+                <span>·</span>
+                <span>{story.data.era}</span>
+              </div>
+              <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
+                {story.data.title}
+              </h3>
+              <p class="mt-1 font-serif text-base text-paper-muted">
+                {story.data.subtitle}
+              </p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

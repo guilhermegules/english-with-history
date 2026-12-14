@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import StoryReader from '../../../../components/StoryReader';
+
+export async function getStaticPaths() {
+  const stories = await getCollection('stories');
+  return stories.map((story) => {
+    const [country, slug] = story.slug.split('/');
+    return {
+      params: { country, slug },
+      props: { story, country, slug },
+    };
+  });
+}
+
+const { story, country, slug } = Astro.props;
+---
+
+<BaseLayout
+  title={story.data.title}
+  locale="pt-br"
+  alternatePath={`/en/stories/${country}/${slug}`}
+>
+  <StoryReader
+    client:load
+    locale="pt-br"
+    storyId={story.slug}
+    slug={slug}
+    {...story.data}
+  />
+</BaseLayout>

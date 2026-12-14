@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  locale: 'pt-br' | 'en';
+  alternatePath: string;
+}
+
+const { title, locale, alternatePath } = Astro.props;
+const isPt = locale === 'pt-br';
+---
+
+<!doctype html>
+<html lang={isPt ? 'pt-BR' : 'en'} data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — Quiet Reading Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('qrr_theme');
+        if (t === 'paper' || t === 'sepia' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="bg-paper-bg text-paper-ink">
+    <header class="border-b border-paper-border">
+      <div class="mx-auto flex max-w-4xl items-center justify-between px-5 py-4">
+        <a
+          href={`/${locale}/`}
+          class="font-serif text-lg font-medium tracking-tight text-paper-ink"
+        >
+          {isPt ? 'Sala de Leitura' : 'Quiet Reading Room'}
+        </a>
+        <nav class="flex items-center gap-5 text-sm text-paper-muted">
+          <a href={`/${locale}/`} class="hover:text-paper-ink transition">
+            {isPt ? 'Histórias' : 'Stories'}
+          </a>
+          <a
+            href={alternatePath}
+            class="rounded border border-paper-border px-2 py-0.5 text-xs font-medium uppercase tracking-wide hover:border-paper-ink/40 hover:text-paper-ink transition"
+          >
+            {isPt ? 'EN' : 'PT-BR'}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
