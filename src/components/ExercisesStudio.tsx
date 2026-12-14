@@ -359,7 +359,7 @@ export default function ExercisesStudio({ locale }: ExercisesStudioProps) {
                     }
                     placeholder={isPt ? item.placeholderPt : item.placeholderEn}
                     aria-label={item.topic}
-                    className="flex-1 rounded-lg border border-paper-border bg-paper-surface/60 px-3.5 py-2.5 text-sm text-paper-ink placeholder:text-paper-muted focus:border-paper-ink focus:outline-none"
+                    className="qrr-input flex-1 rounded-lg border px-3.5 py-2.5 text-sm font-medium focus:outline-none"
                   />
                   <div className="flex items-center gap-2">
                     <button
