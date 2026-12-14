@@ -1,4 +1,4 @@
-# Quiet Reading Room *(Sala de Leitura Tranquila)*
+# Inglês com História
 
 A calm, editorial reading room for learning English through short historical stories from **Canada**, the **United States**, and the **United Kingdom** — with regional accents, synchronized sentence-level audio, inline Portuguese translations, and local vocabulary study.
 
@@ -6,7 +6,7 @@ A calm, editorial reading room for learning English through short historical sto
 
 ## Philosophy & the Owl Mascot
 
-Most language apps compete for attention with streaks, countdown timers, leaderboards, and pop-up reminders. **Quiet Reading Room** takes the opposite approach.
+Most language apps compete for attention with streaks, countdown timers, leaderboards, and pop-up reminders. **Inglês com História** takes the opposite approach.
 
 Guided by our quiet owl mascot, the site is designed like a late-evening desk lamp and an open book:
 

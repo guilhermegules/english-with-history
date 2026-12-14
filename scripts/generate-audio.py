@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate regional English narration MP3s and synced segment timestamps for Quiet Reading Room.
+"""Generate regional English narration MP3s and synced segment timestamps for Inglês com História.
 
 Reads story MDX files from ``src/content/stories/<country>/<slug>.mdx``, validates their
 YAML frontmatter and segment list, and synthesizes regional audio via Microsoft Edge TTS:
@@ -380,7 +380,7 @@ async def generate_story_audio(edge_tts: Any, story: StorySpec) -> None:
 
 
 def print_dry_run_summary(stories: list[StorySpec]) -> None:
-    print(f"Quiet Reading Room — Audio Generation Dry Run ({len(stories)} story/stories)")
+    print(f"Inglês com História — Audio Generation Dry Run ({len(stories)} story/stories)")
     print("-" * 72)
     for story in stories:
         rel_audio = story.audio_path.relative_to(REPO_ROOT).as_posix()

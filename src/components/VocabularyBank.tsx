@@ -187,13 +187,13 @@ export default function VocabularyBank({ locale }: VocabularyBankProps) {
   function handleExportJson() {
     if (words.length === 0) return;
     const json = exportVocabToJson(words);
-    triggerFileDownload(json, 'quiet-reading-room-vocabulary.json', 'application/json;charset=utf-8');
+    triggerFileDownload(json, 'ingles-com-historia-vocabulary.json', 'application/json;charset=utf-8');
   }
 
   function handleExportCsv() {
     if (words.length === 0) return;
     const csv = exportVocabToCsv(words);
-    triggerFileDownload(csv, 'quiet-reading-room-vocabulary.csv', 'text/csv;charset=utf-8');
+    triggerFileDownload(csv, 'ingles-com-historia-vocabulary.csv', 'text/csv;charset=utf-8');
   }
 
   const countLabel = isPt

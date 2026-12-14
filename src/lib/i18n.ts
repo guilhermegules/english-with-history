@@ -13,24 +13,24 @@ export interface NavLabels {
 
 export const NAV_LABELS: Record<Locale, NavLabels> = {
   'pt-br': {
-    brand: 'Sala de Leitura',
+    brand: 'Inglês com História',
     home: 'Início',
     foundations: 'Fundamentos',
     stories: 'Histórias',
     exercises: 'Exercícios',
     vocabulary: 'Vocabulário',
     switchLocale: 'EN',
-    footerNote: 'Sala de Leitura Tranquila — Inglês histórico do Canadá, EUA e Reino Unido.',
+    footerNote: 'Inglês com História — Inglês histórico do Canadá, EUA e Reino Unido.',
   },
   en: {
-    brand: 'Quiet Reading Room',
+    brand: 'Inglês com História',
     home: 'Home',
     foundations: 'Foundations',
     stories: 'Stories',
     exercises: 'Exercises',
     vocabulary: 'Vocabulary',
     switchLocale: 'PT-BR',
-    footerNote: 'Quiet Reading Room — Graded historical English from Canada, the USA, and the UK.',
+    footerNote: 'Inglês com História — Graded historical English from Canada, the USA, and the UK.',
   },
 };
 
