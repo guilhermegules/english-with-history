@@ -20,6 +20,7 @@ export const STORAGE_KEYS = {
   SAVED_VOCAB: 'qrr_saved_vocab',
   READ_STORIES: 'qrr_read_stories',
   PROGRESS: 'qrr_story_progress',
+  EXERCISES: 'qrr_exercise_answers',
 } as const;
 
 function getStorage(): Storage | null {
@@ -145,4 +146,38 @@ export function getStoryProgress(storyId: string): number {
   } catch {
     return 0;
   }
+}
+
+export function getExerciseAnswers(): Record<string, number> {
+  try {
+    const raw = safeGetItem(STORAGE_KEYS.EXERCISES);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed as Record<string, number>;
+    }
+    return {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveExerciseAnswer(exerciseId: string, optionIndex: number): Record<string, number> {
+  const current = getExerciseAnswers();
+  const next = { ...current, [exerciseId]: optionIndex };
+  safeSetItem(STORAGE_KEYS.EXERCISES, JSON.stringify(next));
+  return next;
+}
+
+export function resetExerciseAnswers(exerciseIds: string[]): Record<string, number> {
+  const current = getExerciseAnswers();
+  const next: Record<string, number> = {};
+  const removeSet = new Set(exerciseIds);
+  for (const [key, val] of Object.entries(current)) {
+    if (!removeSet.has(key)) {
+      next[key] = val;
+    }
+  }
+  safeSetItem(STORAGE_KEYS.EXERCISES, JSON.stringify(next));
+  return next;
 }

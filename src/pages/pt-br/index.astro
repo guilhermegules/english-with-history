@@ -192,5 +192,55 @@ const stories: StorySummary[] = rawStories.map((story) => {
       </div>
       <StoryCatalog client:load locale="pt-br" stories={stories} />
     </div>
+
+    <!-- B2 Practice Exercises Section -->
+    <div id="exercises" class="mt-16 rounded-2xl border border-paper-border bg-paper-surface/40 p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-paper-muted">
+            Prática B2 · Upper-Intermediate
+          </span>
+          <h3 class="mt-2 font-serif text-2xl font-medium text-paper-ink">
+            Exercícios de Gramática, Vocabulário e Pronúncia
+          </h3>
+          <p class="mt-2 max-w-reading text-sm leading-relaxed text-paper-muted">
+            54 questões organizadas nas Unidades 8, 9 e 10 de preparação B2 — com correção calma e explicação imediata.
+          </p>
+        </div>
+        <a
+          href="/pt-br/exercicios"
+          class="inline-flex shrink-0 items-center rounded-md border border-paper-ink bg-paper-ink px-4 py-2 text-xs font-medium text-paper-bg transition hover:opacity-90"
+        >
+          Abrir Exercícios B2 →
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <a
+          href="/pt-br/exercicios"
+          class="rounded-lg border border-paper-border bg-paper-bg p-4 transition hover:border-paper-ink/40"
+        >
+          <p class="text-xs font-semibold uppercase tracking-wide text-paper-muted">Unit 8 · B2</p>
+          <p class="mt-1 font-serif text-base text-paper-ink">Reporting Verbs & Voz Passiva</p>
+          <p class="mt-1 text-xs text-paper-muted">Verbos de relato, passivas, crime, mídia e sílaba tônica.</p>
+        </a>
+        <a
+          href="/pt-br/exercicios"
+          class="rounded-lg border border-paper-border bg-paper-bg p-4 transition hover:border-paper-ink/40"
+        >
+          <p class="text-xs font-semibold uppercase tracking-wide text-paper-muted">Unit 9 · B2</p>
+          <p class="mt-1 font-serif text-base text-paper-ink">Contraste, Propósito & Incontáveis</p>
+          <p class="mt-1 text-xs text-paper-muted">In spite of, so that, negócios e formação de palavras.</p>
+        </a>
+        <a
+          href="/pt-br/exercicios"
+          class="rounded-lg border border-paper-border bg-paper-bg p-4 transition hover:border-paper-ink/40"
+        >
+          <p class="text-xs font-semibold uppercase tracking-wide text-paper-muted">Unit 10 · B2</p>
+          <p class="mt-1 font-serif text-base text-paper-ink">Quantificadores, Artigos & Ciência</p>
+          <p class="mt-1 text-xs text-paper-muted">Neither/nor, artigo the/Ø, ciência e pares fixos.</p>
+        </a>
+      </div>
+    </div>
   </section>
 </BaseLayout>

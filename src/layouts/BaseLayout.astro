@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle';
 import {
+  getExercisesPath,
   getFoundationsPath,
   getVocabularyPath,
   NAV_LABELS,
@@ -66,6 +67,9 @@ const isPt = locale === 'pt-br';
           <a href={`/${locale}/#stories`} class="transition hover:text-paper-ink">
             {labels.stories}
           </a>
+          <a href={getExercisesPath(locale)} class="transition hover:text-paper-ink">
+            {labels.exercises}
+          </a>
           <a href={getVocabularyPath(locale)} class="transition hover:text-paper-ink">
             {labels.vocabulary}
           </a>
@@ -92,6 +96,7 @@ const isPt = locale === 'pt-br';
         </div>
         <div class="flex items-center gap-4">
           <a href={getFoundationsPath(locale)} class="hover:text-paper-ink">{labels.foundations}</a>
+          <a href={getExercisesPath(locale)} class="hover:text-paper-ink">{labels.exercises}</a>
           <a href={getVocabularyPath(locale)} class="hover:text-paper-ink">{labels.vocabulary}</a>
           <a href={alternatePath} class="hover:text-paper-ink">{labels.switchLocale}</a>
         </div>
